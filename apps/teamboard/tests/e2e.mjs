@@ -326,7 +326,7 @@ await step("templates: new project from a template, save a project as a template
 });
 
 await step("deadline-risk warning opens the project report", async () => {
-  const banner = page.getByRole("status").filter({ hasText: "may miss" });
+  const banner = page.getByRole("link", { name: /may miss/ });
   await banner.waitFor();
   await banner.click();
   await page.waitForURL(/\/report$/);

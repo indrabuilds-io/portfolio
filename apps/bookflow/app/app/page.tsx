@@ -7,7 +7,7 @@ import { ManualBooking, MoveBooking } from "@/components/forms.tsx";
 import { DaySummary } from "@/components/DaySummary.tsx";
 import { insightsFor } from "@/lib/insights-data.ts";
 import { auth } from "@/lib/auth.ts";
-import { bookingsBetween, customerIdByEmail, daysOff, getHours, getSettings, listServices, listStaff, stats } from "@/lib/booking.ts";
+import { bookingById, bookingsBetween, customerIdByEmail, daysOff, getHours, getSettings, listServices, listStaff, stats } from "@/lib/booking.ts";
 import { addDays, formatTime, hhmm, wallDate, wallParts, weekday, zoneLabel, zonedToUtc } from "@/lib/tz.ts";
 import { cancelBookingAction, noShowAction } from "../actions.ts";
 import { OnboardingSlot } from "@/components/onboarding-slot.tsx";
@@ -56,7 +56,9 @@ export default async function Calendar({ searchParams }: { searchParams: Promise
   const startMin = Math.floor(Math.min(8 * 60, ...hours.map((h) => h.start_min), ...bookingMins) / 60) * 60;
   const endMin = Math.ceil(Math.max(18 * 60, ...hours.map((h) => h.end_min), ...bookingMins) / 60) * 60;
   const hourMarks = Array.from({ length: Math.ceil((endMin - startMin) / 60) + 1 }, (_, i) => startMin + i * 60).filter((m) => m <= endMin);
-  const selected = sp.b ? bookingsAll.find((b) => b.id === sp.b && b.status !== "cancelled") : undefined;
+  // a booking just moved to another week keeps its details (and the "Moved" note) open
+  const found = sp.b ? bookingsAll.find((b) => b.id === sp.b) ?? await bookingById(s.workspaceId, sp.b) : undefined;
+  const selected = found && found.status !== "cancelled" ? found : undefined;
   const selectedCustomer = selected ? await customerIdByEmail(s.workspaceId, selected.customer_email) : null;
   const selectedPast = selected ? new Date(selected.starts_at).getTime() < Date.now() : false;
   const selectedLocal = selected ? (() => { const p = wallParts(new Date(selected.starts_at), tz); return `${wallDate(new Date(selected.starts_at), tz)}T${String(p.h).padStart(2, "0")}:${String(p.min).padStart(2, "0")}`; })() : "";

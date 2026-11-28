@@ -192,6 +192,15 @@ export async function bookingsBetween(ws: string, from: Date, to: Date, includeC
   return rows as unknown as Booking[];
 }
 
+/** One booking by id, whatever week it is in (the calendar keeps its details open after a move to another week). */
+export async function bookingById(ws: string, id: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return undefined;
+  const [row] = await sql()`select b.*, s.color, st.name as staff_name from bf_bookings b
+      left join bf_services s on s.id = b.service_id left join bf_staff st on st.id = b.staff_id
+    where b.workspace_id = ${ws} and b.id = ${id}`;
+  return row as unknown as Booking | undefined;
+}
+
 export async function stats(ws: string, tz: string) {
   const today = wallDate(new Date(), tz);
   const dayStart = zonedToUtc(today, 0, tz);
