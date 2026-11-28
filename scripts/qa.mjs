@@ -34,8 +34,38 @@ const widths = [
 const combos = widths.flatMap(([w, o]) => ["light", "dark"].map((t) => [`${w}-${t}`, o, t]))
   .filter(([k]) => !process.env.QA_ONLY || k === process.env.QA_ONLY);
 
+// --crawl (with --demo): also check one page of each detail route linked from the listed pages,
+// e.g. /app/d/<id>, /app/t/1015 — routes whose folder has a [param] and so cannot be listed up front.
+const shape = (p) => p.split("/").map((s) => (/\d|^[0-9a-f-]{16,}$/i.test(s) && s.length > 0 ? ":id" : s)).join("/");
+const linksOn = (page) => page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => new URL(a.href, location.href))
+  .filter((u) => u.origin === location.origin && u.pathname.startsWith("/app/") && !/\/(api|export|download|logout)\b|\.\w{2,4}$/.test(u.pathname))
+  .map((u) => u.pathname));
+// Each demo click makes its own private workspace, so a detail page is kept as {route shape, page that links to it}
+// and found again inside every session.
+const details = [];
+if (args.includes("--crawl")) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(base);
+  await page.getByRole("button", { name: /Try the live demo/ }).first().click();
+  await page.waitForURL(/\/app/, { timeout: 90000 });
+  const seen = new Set(paths.map(shape));
+  const extra = [];
+  const queue = [...paths];
+  for (let i = 0; i < queue.length && i < 60; i++) {
+    const p = queue[i];
+    await page.goto(`${base}${p}`, { waitUntil: "networkidle", timeout: 90000 }).catch(() => {});
+    for (const h of await linksOn(page)) {
+      const s = shape(h);
+      if (!seen.has(s) && s.includes(":id") && extra.length < 20) { seen.add(s); extra.push(h); queue.push(h); details.push({ shape: s, from: shape(p) }); }
+    }
+  }
+  console.log(`crawl: +${extra.length} detail pages: ${details.map((d) => d.shape).join(" ")}`);
+  await ctx.close();
+}
+
 const problems = [];
-const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${what}`); };
+const note =(where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${what}`); };
 
 for (const [combo, opts, theme] of combos) {
   const ctx = await browser.newContext({ ...opts, reducedMotion: "no-preference" });
@@ -46,8 +76,16 @@ for (const [combo, opts, theme] of combos) {
     await page.getByRole("button", { name: /Try the live demo/ }).first().click();
     await page.waitForURL(/\/app/, { timeout: 90000 });
   }
-  for (const p of paths) {
-    const where = `${p} @${combo}`;
+  const actual = new Map(paths.map((p) => [shape(p), p]));
+  for (const d of details) {
+    const from = actual.get(d.from);
+    if (!from) continue;
+    await page.goto(`${base}${from}`, { waitUntil: "networkidle", timeout: 90000 }).catch(() => {});
+    const hit = (await linksOn(page)).find((h) => shape(h) === d.shape);
+    if (hit) actual.set(d.shape, hit); else note(`${d.shape} @${combo}`, `no link found on ${from}`);
+  }
+  for (const p of [...paths, ...details.map((d) => actual.get(d.shape)).filter(Boolean)]) {
+    const where = `${shape(p)} @${combo}`;
     console.log(`• ${where}`);
     const res = await page.goto(`${base}${p}`, { waitUntil: "networkidle", timeout: 90000 });
     if (!res || res.status() >= 400) note(where, `HTTP ${res?.status()}`);

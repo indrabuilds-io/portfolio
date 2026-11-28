@@ -279,8 +279,8 @@ export function Builder({ formId, initial, version: v0, ai = false, groups = [] 
           <span className="label">Add a question</span>
           <div className="palette">
             {FIELD_TYPES.map((t) => (
-              <button key={t} type="button" className="pal" onClick={() => add(t)} aria-label={`Add ${TYPE_INFO[t].label}`}>
-                <Icon name={TYPE_ICON[t]} size={16} /><span><strong>{TYPE_INFO[t].label}</strong><small>{TYPE_INFO[t].hint}</small></span>
+              <button key={t} type="button" className="pal" onClick={() => add(t)}>
+                <Icon name={TYPE_ICON[t]} size={16} /><span><strong><span className="sr-only">Add </span>{TYPE_INFO[t].label}</strong><small>{TYPE_INFO[t].hint}</small></span>
               </button>
             ))}
           </div>
@@ -314,7 +314,7 @@ export function Builder({ formId, initial, version: v0, ai = false, groups = [] 
             <Icon name="check" size={15} /> Save
           </button>
         </div>
-        <div className="card preview" aria-label="Live preview">
+        <div className="card preview" role="region" aria-label="Live preview" tabIndex={0}>
           <div className="preview-tag"><Icon name="eye" size={13} /> Live preview</div>
           <h2 className="pf-title">{d.title || "Untitled form"}</h2>
           {d.description && <p className="muted pf-desc">{d.description}</p>}

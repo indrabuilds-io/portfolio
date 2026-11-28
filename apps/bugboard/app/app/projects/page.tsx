@@ -42,7 +42,7 @@ export default async function Projects() {
               </div>
               <form action={regenerateLinkAction}>
                 <input type="hidden" name="projectId" value={p.id} />
-                <button className="btn btn-ghost btn-sm" aria-label={`Make a new report link for ${p.name}`}>
+                <button className="btn btn-ghost btn-sm" aria-label={`Make a new link (old one stops working): ${p.name}`}>
                   <Icon name="shield" size={14} /> Make a new link (old one stops working)
                 </button>
               </form>

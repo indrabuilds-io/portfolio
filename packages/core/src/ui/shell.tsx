@@ -102,8 +102,8 @@ export function AppShell({
               </div>
             </div>
             {bell !== undefined && (
-              <Link href="/app/notifications" className="btn btn-ghost side-account" aria-label={bellLabel(bell)}>
-                <Icon name="bell" /> Notifications{bell > 0 && <span className="bell-count" aria-hidden="true">{bell > 99 ? "99+" : bell}</span>}
+              <Link href="/app/notifications" className="btn btn-ghost side-account">
+                <Icon name="bell" /> Notifications{bell > 0 && <><span className="sr-only">, </span><span className="bell-count">{bell > 99 ? "99+" : bell}</span><span className="sr-only"> unread</span></>}
               </Link>
             )}
             <Link href="/app/account" className="btn btn-ghost side-account"><Icon name="settings" /> Account</Link>

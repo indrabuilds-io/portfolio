@@ -89,7 +89,7 @@ export default async function Forms() {
       ) : (
         <div className="grid cols-3">
           {forms.map((f) => (
-            <Link key={f.id} href={`/app/f/${f.id}`} className="card form-card lift" aria-label={f.title}>
+            <Link key={f.id} href={`/app/f/${f.id}`} className="card form-card lift">
               <div className="row between">
                 <StatusBadge status={f.status} />
                 <span className="faint">{f.questions} questions</span>

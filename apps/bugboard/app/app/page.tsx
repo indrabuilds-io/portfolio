@@ -143,7 +143,7 @@ export default async function Bugs({ searchParams }: { searchParams: SP }) {
               <BulkBar id="bulk-bugs" noun={["bug", "bugs"]} action={bulkBugsAction}
                 ops={[{ value: "assign_me", label: "Assign to me" }, { value: "high", label: "Priority: high" }, { value: "low", label: "Priority: low" }]} />
               {bugs.map((b) => (
-                <div key={b.id} className="bulk-row"><BulkCheck form="bulk-bugs" id={b.id} label={`${b.key}-${b.number} ${b.title}`} /><Link href={`/app/b/${b.key}-${b.number}`} className="b-row" aria-label={`${b.key}-${b.number} ${b.title}`}>
+                <div key={b.id} className="bulk-row"><BulkCheck form="bulk-bugs" id={b.id} label={`${b.key}-${b.number} ${b.title}`} /><Link href={`/app/b/${b.key}-${b.number}`} className="b-row">
                   <PriorityBadge priority={b.priority} />
                   <div style={{ minWidth: 0, display: "grid", gap: 5 }}>
                     <div className="row" style={{ gap: 8, minWidth: 0 }}>

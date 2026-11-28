@@ -12,6 +12,6 @@ for p in $public $signed; do curl -s -o /dev/null --max-time 120 "$base$p"; done
 mkdir -p ".shots/qa/$port"
 export MSYS_NO_PATHCONV=1
 timeout 1500 node scripts/qa.mjs "$base" $public > ".shots/qa/$port/public.txt" 2>&1
-timeout 2400 node scripts/qa.mjs "$base" --demo $signed > ".shots/qa/$port/app.txt" 2>&1
+timeout 3600 node scripts/qa.mjs "$base" --demo --crawl $signed > ".shots/qa/$port/app.txt" 2>&1
 echo "== $app public"; grep -v "^•" ".shots/qa/$port/public.txt" | sed 's/^.*@[0-9a-z-]*: //' | sort | uniq -c | sort -rn | cut -c1-260 | head -15
 echo "== $app signed-in"; grep -v "^•" ".shots/qa/$port/app.txt" | sed 's/^.*@[0-9a-z-]*: //' | sort | uniq -c | sort -rn | cut -c1-260 | head -20
