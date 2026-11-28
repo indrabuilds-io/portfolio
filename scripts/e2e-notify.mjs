@@ -94,15 +94,15 @@ for (const [app, port] of apps) {
       await db`update core_notifications set read_at = now() where user_id = ${ws.user_id} and workspace_id = ${ws.id}`;
       await add("Test: first"); await add("Test: second");
       await page.goto(`${base}/app`, { waitUntil: "networkidle" });
-      await page.locator(".side").getByRole("link", { name: "Notifications, 2 unread" }).waitFor();
+      await page.locator(".side").getByRole("link", { name: "Notifications 2 unread" }).waitFor();
       await bell().click();
       await page.waitForURL(/\/app\/notifications$/);
       await page.getByRole("button", { name: /^Unread: Test: first/ }).click();
       await page.waitForURL(/\/app\/help$/);
-      await page.locator(".side").getByRole("link", { name: "Notifications, 1 unread" }).waitFor();
+      await page.locator(".side").getByRole("link", { name: "Notifications 1 unread" }).waitFor();
       await page.goto(`${base}/app/notifications`, { waitUntil: "networkidle" });
       await page.getByRole("button", { name: "Mark all as read" }).click();
-      await page.getByRole("button", { name: "Test: second", exact: true }).waitFor();
+      await page.getByRole("button", { name: /^Test: second/ }).waitFor();
       if (await page.getByRole("button", { name: /^Unread:/ }).count()) throw new Error("still unread after Mark all");
       await page.locator(".side").getByRole("link", { name: "Notifications", exact: true }).waitFor();
     });
