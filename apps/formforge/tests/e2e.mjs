@@ -36,7 +36,7 @@ const step = async (name, fn) => {
     await fn();
     console.log("✓", name);
   } catch (e) {
-    console.log("✗", name, "\n ", e.message.split("\n")[0]);
+    console.log("✗", name, "\n ", e.message.split("\n").filter((l) => l.trim() && !/^Call log/.test(l)).slice(0, 3).join(" | "));
     await shot(`fail-${name.replace(/\W+/g, "-")}.png`).catch(() => {});
     process.exitCode = 1;
   }
@@ -482,7 +482,8 @@ await step("duplicate and delete a form", async () => {
   await tab("Share");
   await page.getByRole("button", { name: "Delete this form" }).click();
   await page.waitForURL(/\/app$/);
-  await page.getByRole("link", { name: "Bug bash sign-up (tab 2)", exact: true }).waitFor();
+  // the card's name is its whole visible text ("Live 12 questions <title> …"), so find the title inside it (not the deleted copy)
+  await page.getByRole("link", { name: /Bug bash sign-up \(tab 2\)(?! \(copy\))/ }).waitFor();
   if (await page.getByRole("link", { name: /\(copy\)/ }).count()) throw new Error("deleted copy still listed");
 });
 
