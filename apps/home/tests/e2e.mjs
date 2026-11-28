@@ -128,7 +128,7 @@ await step("case studies: 19 sections each, with tables, test counts, trade-offs
     await ev.getByText("none yet — the product is not public").waitFor();
     const fb = page.locator(sec("User feedback"));
     await fb.getByText("No outside users yet.").waitFor();
-    await fb.getByText("The feedback form opens at launch.").waitFor(); // no form link or email in dev
+    if ((await fb.getByRole("link", { name: /Give feedback/ }).getAttribute("href"))?.startsWith("mailto:indra.builds@gmail.com") !== true) throw new Error(`${slug}: feedback should fall back to the owner email`);
     if (await page.locator(".demo").count()) throw new Error(`${slug}: empty video player shown`);
   }
   await page.goto(`${base}/case-studies/docudesk`, { waitUntil: "networkidle" });
@@ -153,17 +153,19 @@ await step("capabilities list only what the code demonstrates", async () => {
   }
 });
 
-await step("contact: honest about links that are not published yet", async () => {
-  await page.locator("#contact").getByText("The contact form opens once an email address is published").waitFor();
+await step("contact: owner email published, visitor must give theirs", async () => {
+  await page.locator("#contact").getByRole("form", { name: "Contact form" }).waitFor();
+  if (!(await page.locator("#contact").getByLabel("Your email").evaluate((e) => e.required))) throw new Error("visitor email not required");
+  if ((await page.locator("#contact").getByRole("link", { name: "Email", exact: true }).getAttribute("href")) !== "mailto:indra.builds@gmail.com") throw new Error("Email link");
   await page.locator("#contact").getByRole("link", { name: "CV" }).waitFor();
   await page.locator("#feedback").getByRole("heading", { name: "Tried a demo? Tell me what was unclear." }).waitFor();
-  await page.locator("#feedback").getByText("The feedback form opens at launch.").waitFor();
+  await page.locator("#feedback").getByRole("link", { name: /Give feedback/ }).waitFor();
 });
 
 await step("CV page: one printable page from the same facts", async () => {
   await page.goto(`${base}/cv`, { waitUntil: "networkidle" });
   const cv = page.getByRole("article", { name: "Curriculum vitae" });
-  await cv.getByRole("heading", { name: "Indrajeet" }).waitFor();
+  await cv.getByRole("heading", { name: "Indra", exact: true }).waitFor();
   await cv.getByText("AI-Native Full-Stack Developer · Production Web Apps & AI Systems").waitFor(); // CV-only headline (owner wording)
   if ((await cv.locator(".cv-item").count()) !== 11) throw new Error("CV should list the 11 projects");
   // Every project card opens its own live demo in a new tab.

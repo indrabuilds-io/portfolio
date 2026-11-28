@@ -7,7 +7,7 @@
  * Everything below is backed by the code in this repository.
  */
 export const profile = {
-  name: "Indrajeet",
+  name: "Indra",
   role: "AI-Native Full-Stack Developer",
   headline: "Building Intelligent Software That Solves Real Problems.",
   description:
