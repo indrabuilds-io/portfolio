@@ -16,15 +16,16 @@ export function ContactForm({ email }: { email: string }) {
   return (
     <form className="stack contact-form" aria-label="Contact form" onSubmit={(e) => {
       e.preventDefault();
-      if (!name.trim() || !msg.trim()) return setError("Please add your name and a message.");
-      const body = `${msg.trim()}\n\n— ${name.trim()}${from.trim() ? ` (${from.trim()})` : ""}`;
+      if (!name.trim() || !from.trim() || !msg.trim()) return setError("Please add your name, your email and a message.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(from.trim())) return setError("Please check your email address.");
+      const body = `${msg.trim()}\n\n— ${name.trim()} (${from.trim()})`;
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Portfolio: message from ${name.trim()}`)}&body=${encodeURIComponent(body)}`;
     }}>
       <div className="grid cols-2">
-        <label className="field"><span className="label">Your name</span><input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} /></label>
-        <label className="field"><span className="label">Your email (optional)</span><input className="input" type="email" value={from} onChange={(e) => setFrom(e.target.value)} maxLength={160} /></label>
+        <label className="field"><span className="label">Your name</span><input className="input" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} /></label>
+        <label className="field"><span className="label">Your email</span><input className="input" type="email" required autoComplete="email" value={from} onChange={(e) => setFrom(e.target.value)} maxLength={160} /></label>
       </div>
-      <label className="field"><span className="label">Message</span><textarea className="textarea" rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={3000} /></label>
+      <label className="field"><span className="label">Message</span><textarea className="textarea" required rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={3000} /></label>
       {error && <p className="form-error" role="alert">{error}</p>}
       <div><button className="btn btn-primary"><Icon name="mail" size={16} /> Write the email</button></div>
       <p className="faint" style={{ fontSize: 12.5, margin: 0 }}>Opens your email app with this message filled in. Nothing is stored on this site.</p>
