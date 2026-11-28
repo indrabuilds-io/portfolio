@@ -142,13 +142,19 @@ export function ScrollRegions() {
   const path = usePathname();
   useEffect(() => {
     const sync = () => {
-      for (const el of document.querySelectorAll<HTMLElement>(".table-wrap")) {
-        if (el.scrollWidth > el.clientWidth + 1) {
-          if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
-          if (!el.getAttribute("role")) el.setAttribute("role", "region");
-          if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", "Scrollable table");
-        } else if (el.getAttribute("aria-label") === "Scrollable table") {
-          el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label");
+      for (const el of document.querySelectorAll<HTMLElement>(".table-wrap, [data-scroll]")) {
+        const name = el.dataset.scroll || "Scrollable table";
+        if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+          if (el.dataset.scrollAdded !== undefined) continue;
+          const added: string[] = [];
+          if (!el.hasAttribute("tabindex")) { el.tabIndex = 0; added.push("tabindex"); }
+          if (!el.getAttribute("role")) { el.setAttribute("role", "region"); added.push("role"); }
+          if (!el.hasAttribute("aria-label")) { el.setAttribute("aria-label", name); added.push("aria-label"); }
+          el.dataset.scrollAdded = added.join(" ");
+        } else if (el.dataset.scrollAdded !== undefined) {
+          // fits again: undo only what this helper added, never the page's own attributes
+          for (const a of el.dataset.scrollAdded.split(" ").filter(Boolean)) el.removeAttribute(a);
+          delete el.dataset.scrollAdded;
         }
       }
     };

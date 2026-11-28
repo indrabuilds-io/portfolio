@@ -207,7 +207,7 @@ export default async function DatasetPage({ params, searchParams }: Props) {
             <RecipePanel id={d.id} recipe={recipe} compare={recipeView.compare} adds={recipeView.fit.steps.length} skipped={recipeView.fit.skipped}
               rows={recipeView.rows} q={recipeView.q} cancel={cancel} />
           )}
-          <div className="cols" aria-label="Column summary">
+          <div className="cols" data-scroll="Column summary">
             {profiles.map((p) => (
               <div key={p.name} className="col-chip" title={`Examples: ${p.examples.join(", ")}`}>
                 <div className="row" style={{ gap: 6 }}>
@@ -253,7 +253,7 @@ export default async function DatasetPage({ params, searchParams }: Props) {
             </nav>
           </div>
 
-          <div className="card grid-wrap">
+          <div className="card grid-wrap" data-scroll="Data rows">
             <table className="data">
               <thead>
                 <tr><th className="rn">#</th>{t.headers.map((h) => <th key={h}>{h}</th>)}</tr>

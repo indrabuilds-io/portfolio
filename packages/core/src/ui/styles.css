@@ -426,4 +426,4 @@ html { scroll-padding-top: 84px; }
 
 /* U6: grid children may shrink below their content width (otherwise a 390 px phone scrolls sideways). */
 .grid > *, .stack > * { min-width: 0; }
-.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.table-wrap:focus-visible, [data-scroll]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
