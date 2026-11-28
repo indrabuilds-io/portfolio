@@ -418,7 +418,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (max-width: 760px) {
   .pro-head { padding: 28px 22px 22px; }
   .pro-head h1 { font-size: 34px; }
-  .pro-contact { text-align: left; }
+  .pro-contact { text-align: left; justify-items: start; }
   .pro-body { grid-template-columns: 1fr; }
   .pro-side { border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 22px; }
   .pro-main { padding: 24px 22px 30px; }
@@ -459,6 +459,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .pro-avatar { width: 84px; height: 84px; border-radius: 50%; font-size: 34px; }
   .pro-id { flex: 1; min-width: 220px; }
   .pro-role { color: var(--accent-text); }
+  @media (min-width: 761px) { .pro-contact { justify-items: end; } }
   .pro-contact li { display: inline-block; padding: 5px 12px; border-radius: 99px; background: var(--surface-2); }
   .pro-side { background: var(--bg); }
   .pro-nums, .pro-plain { background: var(--surface); border-radius: 14px; padding: 0 14px; gap: 0; box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
