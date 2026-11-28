@@ -90,6 +90,11 @@ for (const [combo, opts, theme] of combos) {
     const res = await page.goto(`${base}${p}`, { waitUntil: "networkidle", timeout: 90000 });
     if (!res || res.status() >= 400) note(where, `HTTP ${res?.status()}`);
     await page.waitForTimeout(1200);
+    // let entrance fades finish, or axe measures half-transparent text (a false contrast failure)
+    await page.evaluate(() => Promise.race([
+      Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]));
 
     // 1) sideways scroll on the page itself (a table inside its own scroll box is fine)
     const wide = await page.evaluate(() => {

@@ -162,14 +162,14 @@
 
 /* Severity, labels, releases */
 .sev { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--line); color: var(--text-2); }
-.sev-blocker { border-color: color-mix(in oklab, var(--bad) 45%, var(--line)); color: var(--bad); background: var(--bad-soft); }
+.sev-blocker { border-color: color-mix(in oklab, var(--bad) 45%, var(--line)); color: light-dark(var(--bad), #ff8580); background: var(--bad-soft); }
 .sev-major { border-color: color-mix(in oklab, var(--warn) 45%, var(--line)); color: light-dark(#92400e, #fbbf24); }
 .lbl { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
   background: light-dark(hsl(var(--h) 80% 94%), hsl(var(--h) 40% 22%)); color: light-dark(hsl(var(--h) 60% 30%), hsl(var(--h) 80% 82%)); }
 a.lbl:hover { text-decoration: underline; }
 .split-r { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); align-items: start; }
 .rel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.rel-list li { display: flex; gap: 8px; align-items: center; font-size: 14px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); flex-wrap: wrap; }
+.rel-list li { min-width: 0; display: flex; gap: 8px; align-items: center; font-size: 14px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); flex-wrap: wrap; }
 @media (max-width: 900px) { .split-r { grid-template-columns: 1fr; } }
 
 /* Annotation and report check */

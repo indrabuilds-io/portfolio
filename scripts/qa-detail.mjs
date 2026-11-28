@@ -21,6 +21,13 @@ if (process.env.DEMO) {
   await page.waitForURL(/\/app/, { timeout: 90000 });
 }
 await page.goto(url, { waitUntil: "networkidle" });
+// FOLLOW=/app/releases/ → open the first link on the page whose path starts with that (demo ids differ per session)
+if (process.env.FOLLOW) {
+  const href = await page.evaluate((pre) => [...document.querySelectorAll("a[href]")].map((a) => new URL(a.href).pathname).find((p) => p.startsWith(pre) && p !== pre), process.env.FOLLOW);
+  if (!href) throw new Error(`no link starting with ${process.env.FOLLOW}`);
+  await page.goto(new URL(url).origin + href, { waitUntil: "networkidle" });
+  console.log(`(followed ${href})`);
+}
 await page.waitForTimeout(Number(process.env.WAIT ?? 4000));
 await page.addScriptTag({ content: readFileSync(path.join(root, "node_modules", "axe-core", "axe.min.js"), "utf8") });
 const v = await page.evaluate(async () => {
