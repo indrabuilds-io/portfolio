@@ -18,8 +18,8 @@ export default async function Locations() {
       <PageHead title="Locations" sub="Where your stock is, and moving it between places." />
       <div className="grid cols-3" style={{ marginBottom: 16 }}>
         {locs.map((l) => (
-          <Link key={l.id} href={`/app/products?loc=${l.id}`} className="card stat lift" aria-label={`Location ${l.name}`}>
-            <div className="stat-label">{l.name}</div>
+          <Link key={l.id} href={`/app/products?loc=${l.id}`} className="card stat lift">
+            <div className="stat-label"><span className="sr-only">Location </span>{l.name}</div>
             <div className="stat-value">{num(l.units)} <span className="faint" style={{ fontSize: 14, fontWeight: 500 }}>units</span></div>
             <p className="faint">{l.products} products · {money(l.value_cents)} at cost</p>
           </Link>

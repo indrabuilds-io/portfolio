@@ -63,7 +63,7 @@ await step("record a part payment on the invoice named in the bank text", async 
 
 await step("ignore bank interest; undo puts a line back to match", async () => {
   await page.goto(`${base}/app/bank`, { waitUntil: "networkidle" });
-  await table().locator("tr", { hasText: "INTEREST PAID" }).getByRole("button", { name: /^Ignore line:/ }).click();
+  await table().locator("tr", { hasText: "INTEREST PAID" }).getByRole("button", { name: /^Not a client payment:/ }).click();
   await poll(() => line("INTEREST PAID"), (r) => r.status === "ignored", "ignored");
   await page.goto(`${base}/app/bank?show=matched`, { waitUntil: "networkidle" });
   await table().locator("tr", { hasText: "FASTER PAYMENT" }).getByRole("button", { name: /^Undo:/ }).click();

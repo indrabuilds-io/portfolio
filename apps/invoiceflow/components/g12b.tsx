@@ -58,7 +58,7 @@ export function LineChoices({ line, suggestions, status, label }: { line: string
           <form action={action}>
             <input type="hidden" name="line" value={line} />
             <input type="hidden" name="do" value="ignore" />
-            <button className="btn btn-ghost btn-sm" aria-label={`Ignore line: ${label}`}>Not a client payment</button>
+            <button className="btn btn-ghost btn-sm" aria-label={`Not a client payment: ${label}`}>Not a client payment</button>
           </form>
         </>
       ) : (

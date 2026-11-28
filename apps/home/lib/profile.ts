@@ -12,7 +12,7 @@ export const profile = {
   headline: "Building Intelligent Software That Solves Real Problems.",
   description:
     "AI-Native Full-Stack Developer building complete, modern web applications with AI-assisted development.",
-  email: "", // set at account setup
+  email: "indra.builds@gmail.com",
   github: "", // set at account setup, e.g. https://github.com/you
   linkedin: "", // set at account setup
   repo: "", // set at account setup: the public repository, e.g. https://github.com/you/portfolio
@@ -84,7 +84,7 @@ export const cv = {
   workWithMe: {
     title: "Work With Me",
     text: "Available worldwide for dedicated monthly retainers and custom AI web builds.",
-    email: "indrajeet@yourdomain.com",
+    email: profile.email,
   },
   /** Highlighted line shown under the Profile paragraph (owner wants it there). */
   tagline: "AI-Native Full-Stack Product Engineer helping businesses and founders launch new web applications, integrate AI workflows, and ship continuous feature updates 5x to 10x faster with AI-assisted development.",
