@@ -103,7 +103,7 @@ export default async function BoardPage({ params, searchParams }: Props) {
             <p className="faint">{board.project.description}</p>
           </div>
         </div>
-        <div className="row" style={{ gap: 14 }}>
+        <div className="row" style={{ gap: 14, flexWrap: "wrap" }}>
           {blockedCount > 0 && <span className="badge badge-bad" title="Tasks waiting for unfinished work">{blockedCount} blocked</span>}
           <div style={{ width: 160 }}>
             <div className="row between faint" style={{ marginBottom: 4 }}><span>Progress</span><strong>{pct}%</strong></div>
@@ -145,7 +145,7 @@ export default async function BoardPage({ params, searchParams }: Props) {
       </header>
 
       {risky > 0 && (
-        <Link href={`/app/p/${id}/report`} className="risk-banner" role="status">
+        <Link href={`/app/p/${id}/report`} className="risk-banner">
           <Icon name="clock" size={15} />
           <span><strong>{risky} task{risky === 1 ? "" : "s"}</strong> may miss {risky === 1 ? "its" : "their"} deadline. See why in the report</span>
           <Icon name="arrowRight" size={14} />

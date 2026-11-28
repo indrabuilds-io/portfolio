@@ -16,7 +16,7 @@ export function Initials({ name, small }: { name: string; small?: boolean }) {
   const h = hue(name);
   return (
     <span className={`person ${small ? "sm" : ""}`} title={name}
-      style={{ background: `hsl(${h} 80% 92% / .9)`, color: `hsl(${h} 60% 32%)` }}>
+      style={{ background: `hsl(${h} 80% 92%)`, color: `hsl(${h} 60% 28%)` }}>
       {initials(name)}
     </span>
   );
@@ -24,7 +24,7 @@ export function Initials({ name, small }: { name: string; small?: boolean }) {
 
 export function PriorityDot({ priority }: { priority: Priority }) {
   const label = priority === "high" ? "High priority" : priority === "medium" ? "Medium priority" : "Low priority";
-  return <span className={`prio prio-${priority}`} title={label} aria-label={label} />;
+  return <span className={`prio prio-${priority}`} role="img" title={label} aria-label={label} />;
 }
 
 /** Days from today (UTC, so server and browser agree) to a YYYY-MM-DD date. */
