@@ -1,0 +1,441 @@
+import Link from "next/link";
+import { cookies } from "next/headers";
+import type { CSSProperties, ReactNode } from "react";
+import type { Session } from "../auth.ts";
+import { AuthForm, NavLinks, ScrollRegions, SubmitButton, ThemeToggle, type NavItem } from "./client.tsx";
+import { CommandButton, CommandCentre, type CommandProps } from "./command.tsx";
+import { formatWhen } from "../prefs-rules.ts";
+import { Icon, type IconName } from "./icons.tsx";
+
+export type Brand = { name: string; icon: IconName; accent: string; accent2: string; tagline: string };
+
+export const portfolioUrl = () => process.env.P10_PORTFOLIO_URL ?? "http://localhost:9800";
+
+/** Root <html> with the app's accent colours and the saved light/dark choice (no script needed). */
+export async function RootHtml({ brand, children }: { brand: Brand; children: ReactNode }) {
+  const t = (await cookies()).get("theme")?.value;
+  const theme = t === "light" || t === "dark" ? t : undefined;
+  const style = { "--accent": brand.accent, "--accent-2": brand.accent2 } as CSSProperties;
+  return (
+    <html lang="en" data-theme={theme} style={style}>
+      <body>
+        <a href="#main" className="skip-link">Skip to content</a>
+        {children}
+      </body>
+    </html>
+  );
+}
+
+export function BrandMark({ brand, size = 32 }: { brand: Brand; size?: number }) {
+  return (
+    <span className="brand-mark" style={{ width: size, height: size }}>
+      <Icon name={brand.icon} size={Math.round(size * 0.55)} />
+    </span>
+  );
+}
+
+const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("");
+
+export function AppShell({
+  brand,
+  nav,
+  session,
+  signOut,
+  command,
+  bell,
+  children,
+}: {
+  brand: Brand;
+  nav: NavItem[];
+  session: Session;
+  signOut: () => Promise<void>;
+  /** Ctrl+K command centre (G2). Leave out to hide it (e.g. when the `command_centre` flag is off). */
+  command?: Omit<CommandProps, "nav">;
+  /** Unread count for apps using the shared notifications (G2e): shows a bell linking to /app/notifications. */
+  bell?: number;
+  children: ReactNode;
+}) {
+  const bellLabel = (n: number) => (n ? `Notifications, ${n} unread` : "Notifications");
+  return (
+    <>
+      <div className="mobile-top">
+        <Link href="/app" className="row" style={{ fontWeight: 700 }}>
+          <BrandMark brand={brand} size={28} />
+          {brand.name}
+        </Link>
+        <div className="row">
+          {command && <CommandButton />}
+          {bell !== undefined && (
+            <Link href="/app/notifications" className="btn btn-ghost btn-icon bell-mobile" aria-label={bellLabel(bell)} title="Notifications">
+              <Icon name="bell" />{bell > 0 && <span className="bell-count" aria-hidden="true">{bell > 99 ? "99+" : bell}</span>}
+            </Link>
+          )}
+          <ThemeToggle />
+          <form action={signOut}>
+            <button className="btn btn-ghost btn-icon" aria-label="Sign out" title="Sign out">
+              <Icon name="logout" />
+            </button>
+          </form>
+        </div>
+      </div>
+      <ScrollRegions />
+      <nav className="mobile-nav" aria-label="Sections">
+        <NavLinks items={nav} />
+      </nav>
+      <div className="shell">
+        <aside className="side">
+          <Link href="/app" className="brand">
+            <BrandMark brand={brand} />
+            {brand.name}
+          </Link>
+          {command && <CommandCentre {...command} nav={nav} />}
+          <nav aria-label="Main" className="stack" style={{ gap: 2 }}>
+            <NavLinks items={nav} />
+          </nav>
+          <div className="side-foot">
+            <div className="who">
+              <span className="avatar">{initials(session.name)}</span>
+              <div style={{ minWidth: 0 }}>
+                <div className="who-name">{session.name}</div>
+                <div className="who-sub">{session.workspaceName}</div>
+              </div>
+            </div>
+            {bell !== undefined && (
+              <Link href="/app/notifications" className="btn btn-ghost side-account" aria-label={bellLabel(bell)}>
+                <Icon name="bell" /> Notifications{bell > 0 && <span className="bell-count" aria-hidden="true">{bell > 99 ? "99+" : bell}</span>}
+              </Link>
+            )}
+            <Link href="/app/account" className="btn btn-ghost side-account"><Icon name="settings" /> Account</Link>
+            <Link href="/app/help" className="btn btn-ghost side-account"><Icon name="chat" /> Help and feedback</Link>
+            <div className="row" style={{ gap: 4 }}>
+              <ThemeToggle />
+              <form action={signOut} style={{ flex: 1 }}>
+                <button className="btn btn-ghost" style={{ width: "100%", justifyContent: "flex-start" }}>
+                  <Icon name="logout" /> Sign out
+                </button>
+              </form>
+            </div>
+          </div>
+        </aside>
+        <main className="main" id="main" tabIndex={-1}>
+          {session.isDemo && (
+            <div className="demo-bar">
+              <Icon name="eye" size={15} />
+              Private demo with sample data · resets after 24 hours
+              <a href={portfolioUrl()}>See all 11 apps</a>
+            </div>
+          )}
+          {session.role === "viewer" && (
+            <div className="demo-bar" role="note">
+              <Icon name="eye" size={15} />
+              View-only access · ask an owner or admin if you need to make changes
+            </div>
+          )}
+          {children}
+        </main>
+      </div>
+    </>
+  );
+}
+
+export function PageHead({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
+  return (
+    <header className="page-head">
+      <div>
+        <h1 className="page-title">{title}</h1>
+        {sub && <p className="page-sub">{sub}</p>}
+      </div>
+      {children && <div className="toolbar">{children}</div>}
+    </header>
+  );
+}
+
+export function Empty({ icon, title, sub, children }: { icon: IconName; title: string; sub?: string; children?: ReactNode }) {
+  return (
+    <div className="empty">
+      <span className="empty-icon"><Icon name={icon} size={24} /></span>
+      <h3 style={{ fontSize: 18 }}>{title}</h3>
+      {sub && <p className="muted">{sub}</p>}
+      {children}
+    </div>
+  );
+}
+
+type AuthAction = (
+  prev: { error?: string; values?: Record<string, string> } | undefined,
+  fd: FormData,
+) => Promise<{ error?: string; values?: Record<string, string> } | undefined>;
+
+export function AuthPage({
+  brand,
+  mode,
+  action,
+  demo,
+}: {
+  brand: Brand;
+  mode: "login" | "signup";
+  action: AuthAction;
+  demo: () => Promise<void>;
+}) {
+  return (
+    <main className="auth-wrap" id="main" tabIndex={-1}>
+      <div className="card auth-card">
+        <Link href="/" className="row" style={{ fontWeight: 700 }}>
+          <BrandMark brand={brand} />
+          {brand.name}
+        </Link>
+        <div>
+          <h1>{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+          <p className="muted" style={{ marginTop: 4 }}>{brand.tagline}</p>
+        </div>
+        <AuthForm mode={mode} action={action} />
+        <div className="divider">or</div>
+        <form action={demo}>
+          <SubmitButton className="btn btn-lg" pending="Opening demo…">
+            <Icon name="eye" /> Try the live demo
+          </SubmitButton>
+        </form>
+        <p className="faint" style={{ textAlign: "center" }}>
+          {mode === "login" ? (
+            <>New here? <Link href="/signup" style={{ color: "var(--accent-text)", fontWeight: 600 }}>Create an account</Link></>
+          ) : (
+            <>Have an account? <Link href="/login" style={{ color: "var(--accent-text)", fontWeight: 600 }}>Sign in</Link></>
+          )}
+        </p>
+      </div>
+    </main>
+  );
+}
+
+/** The account page every app shows at /app/account: details, data download, activity, deletion. */
+export function AccountView({ session, activity, deleteForm, labels, team, security, ai, prefs, timeZone = null }: {
+  session: Session; activity: { action: string; detail: string; created_at: Date }[]; deleteForm: ReactNode; labels: Record<string, string>;
+  team?: ReactNode; security?: ReactNode; ai?: ReactNode; prefs?: ReactNode; timeZone?: string | null;
+}) {
+  const when = (d: Date) => formatWhen(d, timeZone);
+  return (
+    <>
+      <PageHead title="Account" sub="Your details, your data, and how to leave." />
+      <div className="grid cols-2 account-grid">
+        <section className="card card-pad stack" aria-label="Your details">
+          <h2 style={{ fontSize: 16 }}>Your details</h2>
+          <dl className="acct-dl">
+            <dt>Name</dt><dd>{session.name}</dd>
+            <dt>Email</dt><dd>{session.isDemo ? "Demo account" : session.email}</dd>
+            <dt>Workspace</dt><dd>{session.workspaceName}</dd>
+            <dt>Role</dt><dd style={{ textTransform: "capitalize" }}>{session.role}</dd>
+          </dl>
+        </section>
+        <section className="card card-pad stack" aria-label="Your data">
+          <h2 style={{ fontSize: 16 }}>Your data</h2>
+          <p className="muted" style={{ margin: 0 }}>Download everything stored for your workspace as one JSON file. Secrets such as passwords and link tokens are left out.</p>
+          <div><a href="/api/account/export" className="btn"><Icon name="download" size={15} /> Download my data</a></div>
+        </section>
+        <section className="card card-pad stack" aria-label="Account activity">
+          <h2 style={{ fontSize: 16 }}>Recent account activity</h2>
+          {activity.length === 0 ? <p className="faint" style={{ margin: 0 }}>Nothing recorded yet.</p> : (
+            <ul className="acct-log">
+              {activity.map((a, i) => <li key={i}><span>{labels[a.action] ?? a.action}{a.detail ? ` · ${a.detail}` : ""}</span><span className="faint">{when(a.created_at)}</span></li>)}
+            </ul>
+          )}
+        </section>
+        {prefs}
+        {team}
+        {security}
+        {ai}
+        <section className="card card-pad stack danger-zone" aria-label="Delete account">
+          <h2 style={{ fontSize: 16 }}>Delete account</h2>
+          <p className="muted" style={{ margin: 0 }}>Deletes your account. Workspaces where you are the only member are deleted with all their data and files. This cannot be undone.</p>
+          {deleteForm}
+        </section>
+      </div>
+    </>
+  );
+}
+
+export type Feature = { icon: IconName; title: string; text: string };
+export type Faq = { q: string; a: string };
+/** Landing cards show one short sentence (5-second rule); the full text stays in the app's help and README. */
+const firstSentence = (t: string) => { const m = /^(.+?[.!?])(\s|$)/.exec(t.trim()); return m ? m[1]! : t; };
+
+/**
+ * Public landing page shared by all 11 apps (UI/UX plan part 4), short and point-to-point so it is understood in seconds:
+ * hero → who it is for → how it works → features → AI with you in control → trust & privacy → honest pricing → FAQ → final CTA.
+ * Trust and FAQ come from each app's own help content and product notes, so nothing here is invented.
+ */
+export function Landing({
+  brand,
+  headline,
+  highlight,
+  sub,
+  shot,
+  features,
+  stack,
+  demo,
+  signedIn,
+  forWho = [],
+  steps = [],
+  ai,
+  trust = [],
+  faq = [],
+}: {
+  brand: Brand;
+  headline: string;
+  highlight: string;
+  sub: string;
+  shot?: string;
+  features: Feature[];
+  stack: string[];
+  demo: () => Promise<void>;
+  signedIn: boolean;
+  /** Up to 3 short "for …" chips under the hero. */
+  forWho?: string[];
+  /** 3–4 very short steps of the main workflow. */
+  steps?: string[];
+  /** What the AI does, and what stays with the person. */
+  ai?: { does: string; you: string };
+  /** App-specific privacy points (the shared ones are always shown). */
+  trust?: string[];
+  faq?: Faq[];
+}) {
+  // The hero button keeps its name ("Try the live demo"); the closing one differs so each has a unique name.
+  const demoButton = (label = "Try the live demo") => (
+    <form action={demo}>
+      <SubmitButton className="btn btn-primary btn-lg" pending="Opening demo…">
+        {label} <Icon name="arrowRight" />
+      </SubmitButton>
+    </form>
+  );
+  const trustAll = [
+    ...trust,
+    "Your own private workspace; roles for owners, admins, members and viewers.",
+    "Activity history of important changes.",
+    "Download all your data, or delete your account, from the Account page.",
+  ].slice(0, 5);
+  return (
+    <>
+      <header className="l-nav">
+        <Link href="/" className="row" style={{ fontWeight: 700, fontSize: 17 }}>
+          <BrandMark brand={brand} />
+          {brand.name}
+        </Link>
+        <nav className="l-links" aria-label="Page sections">
+          <a href="#how" className="site-link">How it works</a>
+          <a href="#features" className="site-link">Features</a>
+          <a href="#trust" className="site-link">Privacy</a>
+          {faq.length > 0 && <a href="#faq" className="site-link">FAQ</a>}
+        </nav>
+        <div className="row" style={{ gap: 6 }}>
+          <a href={portfolioUrl()} className="btn btn-ghost hide-sm">All apps</a>
+          <ThemeToggle />
+          {signedIn ? (
+            <Link href="/app" className="btn btn-primary btn-sm">Open app</Link>
+          ) : (
+            <Link href="/login" className="btn btn-sm">Sign in</Link>
+          )}
+        </div>
+      </header>
+      <main id="main" tabIndex={-1}>
+        <section className="hero l-wrap">
+          <span className="badge badge-accent"><Icon name="sparkles" size={14} /> {brand.tagline}</span>
+          <h1>
+            {headline} <span className="grad-text">{highlight}</span>
+          </h1>
+          <p className="hero-sub">{sub}</p>
+          <div className="row" style={{ flexWrap: "wrap", justifyContent: "center" }}>
+            {demoButton()}
+            <Link href="/signup" className="btn btn-lg">Create free account</Link>
+          </div>
+          <p className="faint">No sign-up needed for the demo · your own private sample workspace</p>
+          {forWho.length > 0 && (
+            <ul className="for-who" aria-label="Who it is for">
+              {forWho.map((w) => <li key={w}><Icon name="users" size={14} /> {w}</li>)}
+            </ul>
+          )}
+          {shot && (
+            <div className="hero-shot">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={shot} alt={`${brand.name} app screen`} width={2160} height={1350} />
+            </div>
+          )}
+        </section>
+
+        {steps.length > 0 && (
+          <section id="how" className="section l-wrap" aria-labelledby="how-h">
+            <h2 id="how-h" className="section-title">How it works</h2>
+            <ol className="how-steps">
+              {steps.map((st, n) => (
+                <li key={st} className="card how-step"><span className="how-n">{n + 1}</span><span>{st}</span></li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <section id="features" className="section l-wrap" aria-labelledby="feat-h">
+          <h2 id="feat-h" className="section-title">What it does</h2>
+          <div className="grid cols-3">
+            {features.map((f) => (
+              <div key={f.title} className="card feature lift">
+                <span className="feature-icon"><Icon name={f.icon} size={22} /></span>
+                <h3>{f.title}</h3>
+                <p className="muted">{firstSentence(f.text)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {ai && (
+          <section className="section l-wrap" aria-labelledby="ai-h">
+            <h2 id="ai-h" className="section-title">AI helps. You decide.</h2>
+            <div className="grid cols-2 ai-split">
+              <div className="card card-pad stack"><span className="feature-icon"><Icon name="sparkles" size={20} /></span><h3>What the AI does</h3><p className="muted">{ai.does}</p></div>
+              <div className="card card-pad stack"><span className="feature-icon"><Icon name="check" size={20} /></span><h3>What stays with you</h3><p className="muted">{ai.you}</p></div>
+            </div>
+            <p className="faint" style={{ textAlign: "center", marginTop: 12 }}>Works without an AI key too: a built-in method is used, and it says so.</p>
+          </section>
+        )}
+
+        <section id="trust" className="section l-wrap" aria-labelledby="trust-h">
+          <h2 id="trust-h" className="section-title">Private by default</h2>
+          <ul className="trust-list card">
+            {trustAll.map((t) => <li key={t}><Icon name="shield" size={16} /> {t}</li>)}
+          </ul>
+          <div className="price-note card">
+            <strong>Free to try</strong>
+            <span className="muted">The live demo is free and needs no account. This is a portfolio product: it is not sold yet, so there are no paid plans.</span>
+          </div>
+        </section>
+
+        {faq.length > 0 && (
+          <section id="faq" className="section l-wrap" aria-labelledby="faq-h">
+            <h2 id="faq-h" className="section-title">Questions</h2>
+            <div className="faq card">
+              {faq.slice(0, 6).map((f) => (
+                <details key={f.q}><summary>{f.q}</summary><p className="muted">{f.a}</p></details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="section l-wrap" aria-label="Get started">
+          <div className="final-cta card">
+            <h2>See {brand.name} with real sample data.</h2>
+            <p className="muted">One click. Your own private demo. Nothing to install.</p>
+            <div className="row" style={{ justifyContent: "center", flexWrap: "wrap" }}>{demoButton("Open the live demo")}</div>
+          </div>
+        </section>
+
+        <section className="section l-wrap" style={{ paddingTop: 8 }} aria-labelledby="stack-h">
+          <h2 id="stack-h" className="section-title" style={{ fontSize: 20 }}>Built with</h2>
+          <div className="chips">
+            {stack.map((x) => <span key={x} className="chip">{x}</span>)}
+          </div>
+        </section>
+      </main>
+      <footer className="l-foot">
+        {brand.name} is one of 11 apps in my developer portfolio · <a href={portfolioUrl()} style={{ fontWeight: 600 }}>See them all</a>
+      </footer>
+    </>
+  );
+}

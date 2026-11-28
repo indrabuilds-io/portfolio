@@ -1,0 +1,19 @@
+{
+  "name": "docudesk",
+  "version": "1.5.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../scripts/dev.mjs docudesk 9801",
+    "build": "next build",
+    "start": "node ../../scripts/dev.mjs docudesk 9801 --prod",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@p10/core": "*",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "unpdf": "^1.8.1"
+  }
+}

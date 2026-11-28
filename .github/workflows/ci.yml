@@ -1,0 +1,95 @@
+# Continuous integration for the portfolio monorepo.
+# Every push and pull request: lint, typecheck, dependency audit and all unit tests; then, per app, a production
+# build that is started on an embedded PostgreSQL (PGlite) and clicked through by its Playwright browser suite.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm audit --audit-level=high
+      - run: npx vitest run
+
+  build:
+    name: Build and browser-test ${{ matrix.app }}
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: home, port: 9800 }
+          - { app: docudesk, port: 9801 }
+          - { app: helpdesk, port: 9802 }
+          - { app: teamboard, port: 9803 }
+          - { app: clientspace, port: 9804 }
+          - { app: bookflow, port: 9805 }
+          - { app: stockpilot, port: 9806 }
+          - { app: dataclean, port: 9807 }
+          - { app: invoiceflow, port: 9808 }
+          - { app: bugboard, port: 9809 }
+          - { app: formforge, port: 9810 }
+          - { app: outreachos, port: 9811 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w ${{ matrix.app }}
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - name: Start the production build on a fresh embedded database
+        run: |
+          node scripts/dev.mjs ${{ matrix.app }} ${{ matrix.port }} --prod > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:${{ matrix.port }}/ && break; sleep 2; done
+        working-directory: apps/${{ matrix.app }}
+      - run: node apps/${{ matrix.app }}/tests/e2e.mjs http://localhost:${{ matrix.port }}
+      - run: node scripts/perf-budget.mjs http://localhost:${{ matrix.port }}
+      - run: node scripts/e2e-command.mjs ${{ matrix.app }}
+      - run: node scripts/e2e-help.mjs ${{ matrix.app }}
+      - run: node scripts/e2e-ai.mjs ${{ matrix.app }}
+      - run: node scripts/e2e-onboarding.mjs ${{ matrix.app }}
+      - run: node scripts/e2e-notify.mjs ${{ matrix.app }}
+      - run: node scripts/e2e-lists.mjs ${{ matrix.app }}
+      - if: matrix.app == 'docudesk'
+        run: node scripts/e2e-security.mjs docudesk ${{ matrix.port }}
+      - if: matrix.app == 'docudesk'
+        run: node apps/docudesk/tests/e2e-g5.mjs http://localhost:${{ matrix.port }}
+      - if: matrix.app == 'helpdesk'
+        run: node apps/helpdesk/tests/e2e-g6.mjs http://localhost:${{ matrix.port }}
+      - if: matrix.app == 'clientspace'
+        run: node apps/clientspace/tests/e2e-g8.mjs http://localhost:${{ matrix.port }}
+      - if: matrix.app == 'bookflow'
+        run: node apps/bookflow/tests/e2e-g9.mjs http://localhost:${{ matrix.port }}
+      - if: matrix.app == 'teamboard'
+        run: node apps/teamboard/tests/e2e-g7.mjs http://localhost:${{ matrix.port }}
+      - if: matrix.app == 'outreachos'
+        run: node apps/outreachos/tests/e2e-g15.mjs http://localhost:${{ matrix.port }}
+      - if: failure()
+        run: tail -n 200 apps/${{ matrix.app }}/server.log

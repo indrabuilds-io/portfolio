@@ -1,0 +1,17 @@
+{
+  "name": "clientspace",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../scripts/dev.mjs clientspace 9804",
+    "build": "next build",
+    "start": "node ../../scripts/dev.mjs clientspace 9804 --prod",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@p10/core": "*",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

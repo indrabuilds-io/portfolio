@@ -1,0 +1,17 @@
+{
+  "name": "home",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 9800",
+    "build": "next build",
+    "start": "next start -p 9800",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@p10/core": "*",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

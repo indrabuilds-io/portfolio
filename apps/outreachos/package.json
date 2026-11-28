@@ -1,0 +1,17 @@
+{
+  "name": "outreachos",
+  "version": "1.7.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../scripts/dev.mjs outreachos 9811",
+    "build": "next build",
+    "start": "node ../../scripts/dev.mjs outreachos 9811 --prod",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@p10/core": "*",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

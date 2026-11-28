@@ -1,0 +1,17 @@
+{
+  "name": "dataclean",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../scripts/dev.mjs dataclean 9807",
+    "build": "next build",
+    "start": "node ../../scripts/dev.mjs dataclean 9807 --prod",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@p10/core": "*",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

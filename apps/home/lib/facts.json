@@ -1,0 +1,3495 @@
+{
+ "generated": "2026-11-27",
+ "totals": {
+  "tables": 115,
+  "pages": 213,
+  "api": 40,
+  "e2e": 235,
+  "unit": 339,
+  "lines": 45005
+ },
+ "apps": {
+  "docudesk": {
+   "tables": [
+    {
+     "name": "dd_folders",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "created_at",
+      "restricted"
+     ]
+    },
+    {
+     "name": "dd_documents",
+     "columns": [
+      "id",
+      "workspace_id",
+      "folder_id",
+      "title",
+      "file_name",
+      "mime",
+      "size_bytes",
+      "pages",
+      "storage_key",
+      "content",
+      "tags",
+      "uploaded_by",
+      "created_at",
+      "updated_at",
+      "tsv",
+      "trashed_at",
+      "archived_at",
+      "version",
+      "version_note",
+      "sha256",
+      "meta",
+      "category"
+     ]
+    },
+    {
+     "name": "dd_chunks",
+     "columns": [
+      "id",
+      "document_id",
+      "workspace_id",
+      "idx",
+      "page",
+      "body",
+      "tsv"
+     ]
+    },
+    {
+     "name": "dd_activity",
+     "columns": [
+      "id",
+      "workspace_id",
+      "user_id",
+      "document_id",
+      "action",
+      "detail",
+      "created_at"
+     ]
+    },
+    {
+     "name": "dd_favorites",
+     "columns": [
+      "user_id",
+      "document_id",
+      "created_at"
+     ]
+    },
+    {
+     "name": "dd_views",
+     "columns": [
+      "user_id",
+      "document_id",
+      "viewed_at"
+     ]
+    },
+    {
+     "name": "dd_versions",
+     "columns": [
+      "id",
+      "document_id",
+      "workspace_id",
+      "version",
+      "note",
+      "file_name",
+      "mime",
+      "size_bytes",
+      "pages",
+      "storage_key",
+      "sha256",
+      "uploaded_by",
+      "created_at"
+     ]
+    },
+    {
+     "name": "dd_insights",
+     "columns": [
+      "document_id",
+      "workspace_id",
+      "version",
+      "source",
+      "summary",
+      "category",
+      "facts",
+      "created_at"
+     ]
+    },
+    {
+     "name": "dd_shares",
+     "columns": [
+      "token",
+      "document_id",
+      "workspace_id",
+      "created_by",
+      "expires_at",
+      "revoked_at",
+      "views",
+      "created_at"
+     ]
+    },
+    {
+     "name": "dd_settings",
+     "columns": [
+      "workspace_id",
+      "trash_days"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/activity",
+    "/app/ask",
+    "/app/compare",
+    "/app/doc/:id",
+    "/app/help",
+    "/app/notifications",
+    "/app/start",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/s/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/export",
+    "/api/files/:id",
+    "/api/health"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "uploadAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "updateDocAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "deleteDocAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "restoreDocAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "deleteForeverAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "newVersionAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "restoreVersionAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "shareAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "revokeShareAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "emptyTrashAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "archiveAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "favoriteAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "createFolderAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "deleteFolderAction",
+     "section": "Documents",
+     "access": "editor"
+    },
+    {
+     "name": "insightsAction",
+     "section": "Insights",
+     "access": "editor"
+    },
+    {
+     "name": "askAction",
+     "section": "Ask",
+     "access": "editor"
+    },
+    {
+     "name": "bulkDocsAction",
+     "section": "Ask",
+     "access": "editor"
+    },
+    {
+     "name": "setFolderAccessAction",
+     "section": "G5: folder access, trash retention, facts → fields",
+     "access": "editor"
+    },
+    {
+     "name": "setTrashDaysAction",
+     "section": "G5: folder access, trash retention, facts → fields",
+     "access": "editor"
+    },
+    {
+     "name": "saveFactAction",
+     "section": "G5: folder access, trash retention, facts → fields",
+     "access": "editor"
+    }
+   ],
+   "e2e": 21,
+   "unit": 19,
+   "unitFiles": 4,
+   "lines": 3677
+  },
+  "helpdesk": {
+   "tables": [
+    {
+     "name": "hd_tickets",
+     "columns": [
+      "id",
+      "workspace_id",
+      "number",
+      "subject",
+      "status",
+      "priority",
+      "channel",
+      "customer_name",
+      "customer_email",
+      "assignee_id",
+      "tags",
+      "public_token",
+      "created_at",
+      "updated_at",
+      "first_response_at",
+      "solved_at",
+      "category"
+     ]
+    },
+    {
+     "name": "hd_messages",
+     "columns": [
+      "id",
+      "ticket_id",
+      "workspace_id",
+      "kind",
+      "author_id",
+      "author_name",
+      "body",
+      "created_at"
+     ]
+    },
+    {
+     "name": "hd_replies",
+     "columns": [
+      "id",
+      "workspace_id",
+      "title",
+      "body",
+      "created_at"
+     ]
+    },
+    {
+     "name": "hd_customers",
+     "columns": [
+      "id",
+      "workspace_id",
+      "email",
+      "name",
+      "company",
+      "notes",
+      "created_at"
+     ]
+    },
+    {
+     "name": "hd_attachments",
+     "columns": [
+      "id",
+      "workspace_id",
+      "ticket_id",
+      "message_id",
+      "name",
+      "mime",
+      "size_bytes",
+      "storage_key",
+      "created_at"
+     ]
+    },
+    {
+     "name": "hd_articles",
+     "columns": [
+      "id",
+      "workspace_id",
+      "slug",
+      "title",
+      "category",
+      "body",
+      "published",
+      "views",
+      "helpful_yes",
+      "helpful_no",
+      "author_name",
+      "created_at",
+      "updated_at"
+     ]
+    },
+    {
+     "name": "hd_insights",
+     "columns": [
+      "ticket_id",
+      "workspace_id",
+      "message_count",
+      "data",
+      "created_at"
+     ]
+    },
+    {
+     "name": "hd_notifications",
+     "columns": [
+      "id",
+      "workspace_id",
+      "user_id",
+      "ticket_number",
+      "kind",
+      "body",
+      "created_at",
+      "read_at"
+     ]
+    },
+    {
+     "name": "hd_settings",
+     "columns": [
+      "workspace_id",
+      "sla_urgent",
+      "sla_high",
+      "sla_normal",
+      "sla_low"
+     ]
+    },
+    {
+     "name": "hd_templates",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "subject",
+      "body",
+      "priority",
+      "category",
+      "created_at"
+     ]
+    },
+    {
+     "name": "hd_assign_rules",
+     "columns": [
+      "workspace_id",
+      "category",
+      "assignee_id"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/customers",
+    "/app/customers/:id",
+    "/app/help",
+    "/app/kb",
+    "/app/kb/:id",
+    "/app/kb/new",
+    "/app/new",
+    "/app/notifications",
+    "/app/overview",
+    "/app/portal",
+    "/app/replies",
+    "/app/settings",
+    "/app/start",
+    "/app/t/:n",
+    "/app/team",
+    "/forgot",
+    "/help/:ws",
+    "/help/:ws/articles",
+    "/help/:ws/articles/:slug",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup",
+    "/status/:token"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/files/:id",
+    "/api/health"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "replyAction",
+     "section": "Agent actions",
+     "access": "editor"
+    },
+    {
+     "name": "updateTicketAction",
+     "section": "Agent actions",
+     "access": "editor"
+    },
+    {
+     "name": "newTicketAction",
+     "section": "Agent actions",
+     "access": "editor"
+    },
+    {
+     "name": "saveReplyAction",
+     "section": "Agent actions",
+     "access": "editor"
+    },
+    {
+     "name": "deleteReplyAction",
+     "section": "Agent actions",
+     "access": "editor"
+    },
+    {
+     "name": "submitTicketAction",
+     "section": "Public (customers, no sign-in)",
+     "access": "public"
+    },
+    {
+     "name": "customerReplyAction",
+     "section": "Public (customers, no sign-in)",
+     "access": "public"
+    },
+    {
+     "name": "updateCustomerAction",
+     "section": "Customers",
+     "access": "editor"
+    },
+    {
+     "name": "draftReplyAction",
+     "section": "AI draft",
+     "access": "editor"
+    },
+    {
+     "name": "saveArticleAction",
+     "section": "Knowledge base",
+     "access": "editor"
+    },
+    {
+     "name": "deleteArticleAction",
+     "section": "Knowledge base",
+     "access": "editor"
+    },
+    {
+     "name": "articleFeedbackAction",
+     "section": "Knowledge base",
+     "access": "public"
+    },
+    {
+     "name": "suggestForFormAction",
+     "section": "Knowledge base",
+     "access": "public"
+    },
+    {
+     "name": "insightsWithClaudeAction",
+     "section": "Insights, notifications, feedback",
+     "access": "editor"
+    },
+    {
+     "name": "openNotificationAction",
+     "section": "Insights, notifications, feedback",
+     "access": "editor"
+    },
+    {
+     "name": "markAllReadAction",
+     "section": "Insights, notifications, feedback",
+     "access": "editor"
+    },
+    {
+     "name": "rateTicketAction",
+     "section": "Insights, notifications, feedback",
+     "access": "public"
+    },
+    {
+     "name": "bulkTicketsAction",
+     "section": "Insights, notifications, feedback",
+     "access": "editor"
+    },
+    {
+     "name": "saveSlaAction",
+     "section": "G6 settings: reply-time targets, auto-assign rules, templates (owners and admins)",
+     "access": "editor"
+    },
+    {
+     "name": "setRuleAction",
+     "section": "G6 settings: reply-time targets, auto-assign rules, templates (owners and admins)",
+     "access": "editor"
+    },
+    {
+     "name": "saveTemplateAction",
+     "section": "G6 settings: reply-time targets, auto-assign rules, templates (owners and admins)",
+     "access": "editor"
+    },
+    {
+     "name": "deleteTemplateAction",
+     "section": "G6 settings: reply-time targets, auto-assign rules, templates (owners and admins)",
+     "access": "editor"
+    }
+   ],
+   "e2e": 22,
+   "unit": 20,
+   "unitFiles": 5,
+   "lines": 4216
+  },
+  "teamboard": {
+   "tables": [
+    {
+     "name": "tb_projects",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "description",
+      "color",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_columns",
+     "columns": [
+      "id",
+      "project_id",
+      "workspace_id",
+      "name",
+      "position",
+      "is_done"
+     ]
+    },
+    {
+     "name": "tb_tasks",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "column_id",
+      "title",
+      "description",
+      "assignee_id",
+      "due_date",
+      "priority",
+      "labels",
+      "position",
+      "created_by",
+      "created_at",
+      "updated_at",
+      "completed_at",
+      "milestone_id",
+      "repeat",
+      "goal_id",
+      "cycle_id"
+     ]
+    },
+    {
+     "name": "tb_checks",
+     "columns": [
+      "id",
+      "task_id",
+      "workspace_id",
+      "text",
+      "done",
+      "position"
+     ]
+    },
+    {
+     "name": "tb_comments",
+     "columns": [
+      "id",
+      "task_id",
+      "workspace_id",
+      "author_id",
+      "author_name",
+      "body",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_activity",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "task_id",
+      "user_name",
+      "text",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_milestones",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "name",
+      "due_date",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_deps",
+     "columns": [
+      "task_id",
+      "blocked_by_id",
+      "workspace_id",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_attachments",
+     "columns": [
+      "id",
+      "workspace_id",
+      "task_id",
+      "name",
+      "mime",
+      "size_bytes",
+      "storage_key",
+      "uploaded_by",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_notifications",
+     "columns": [
+      "id",
+      "workspace_id",
+      "user_id",
+      "task_id",
+      "project_id",
+      "kind",
+      "body",
+      "created_at",
+      "read_at"
+     ]
+    },
+    {
+     "name": "tb_templates",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "data",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_goals",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "title",
+      "target_date",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_cycles",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "name",
+      "starts_on",
+      "ends_on",
+      "created_at"
+     ]
+    },
+    {
+     "name": "tb_rules",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "column_id",
+      "action",
+      "value",
+      "created_at"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/dashboard",
+    "/app/help",
+    "/app/my",
+    "/app/next",
+    "/app/notifications",
+    "/app/p/:id",
+    "/app/p/:id/report",
+    "/app/start",
+    "/app/team",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/files/:id",
+    "/api/health"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "createProjectAction",
+     "section": "Projects and columns",
+     "access": "editor"
+    },
+    {
+     "name": "addColumnAction",
+     "section": "Projects and columns",
+     "access": "editor"
+    },
+    {
+     "name": "renameColumnAction",
+     "section": "Projects and columns",
+     "access": "editor"
+    },
+    {
+     "name": "createTaskAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "moveTaskAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "updateTaskAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "deleteTaskAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "addCheckAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "toggleCheckAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "deleteCheckAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "commentAction",
+     "section": "Tasks",
+     "access": "editor"
+    },
+    {
+     "name": "addDependencyAction",
+     "section": "Dependencies and milestones",
+     "access": "editor"
+    },
+    {
+     "name": "removeDependencyAction",
+     "section": "Dependencies and milestones",
+     "access": "editor"
+    },
+    {
+     "name": "createMilestoneAction",
+     "section": "Dependencies and milestones",
+     "access": "editor"
+    },
+    {
+     "name": "deleteMilestoneAction",
+     "section": "Dependencies and milestones",
+     "access": "editor"
+    },
+    {
+     "name": "addAttachmentsAction",
+     "section": "Attachments, notifications, templates",
+     "access": "editor"
+    },
+    {
+     "name": "deleteAttachmentAction",
+     "section": "Attachments, notifications, templates",
+     "access": "editor"
+    },
+    {
+     "name": "openNotificationAction",
+     "section": "Attachments, notifications, templates",
+     "access": "editor"
+    },
+    {
+     "name": "markAllReadAction",
+     "section": "Attachments, notifications, templates",
+     "access": "editor"
+    },
+    {
+     "name": "saveTemplateAction",
+     "section": "Attachments, notifications, templates",
+     "access": "editor"
+    },
+    {
+     "name": "draftTasksAction",
+     "section": "Report, AI summary, drafting",
+     "access": "editor"
+    },
+    {
+     "name": "addDraftsAction",
+     "section": "Report, AI summary, drafting",
+     "access": "editor"
+    },
+    {
+     "name": "summaryWithClaudeAction",
+     "section": "Report, AI summary, drafting",
+     "access": "editor"
+    },
+    {
+     "name": "createGoalAction",
+     "section": "G7: goals, cycles, automation rules",
+     "access": "editor"
+    },
+    {
+     "name": "deleteGoalAction",
+     "section": "G7: goals, cycles, automation rules",
+     "access": "editor"
+    },
+    {
+     "name": "createCycleAction",
+     "section": "G7: goals, cycles, automation rules",
+     "access": "editor"
+    },
+    {
+     "name": "deleteCycleAction",
+     "section": "G7: goals, cycles, automation rules",
+     "access": "editor"
+    },
+    {
+     "name": "createRuleAction",
+     "section": "G7: goals, cycles, automation rules",
+     "access": "editor"
+    },
+    {
+     "name": "deleteRuleAction",
+     "section": "G7: goals, cycles, automation rules",
+     "access": "editor"
+    },
+    {
+     "name": "reassignAction",
+     "section": "G7: goals, cycles, automation rules",
+     "access": "editor"
+    }
+   ],
+   "e2e": 27,
+   "unit": 37,
+   "unitFiles": 5,
+   "lines": 4763
+  },
+  "clientspace": {
+   "tables": [
+    {
+     "name": "cs_clients",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "contact_name",
+      "contact_email",
+      "color",
+      "portal_token",
+      "created_at",
+      "portal_expires_at",
+      "restricted"
+     ]
+    },
+    {
+     "name": "cs_files",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "name",
+      "mime",
+      "size_bytes",
+      "storage_key",
+      "from_client",
+      "uploader_name",
+      "created_at",
+      "project_id"
+     ]
+    },
+    {
+     "name": "cs_approvals",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "title",
+      "description",
+      "file_id",
+      "status",
+      "due_date",
+      "version",
+      "decided_by",
+      "decided_at",
+      "created_at",
+      "reminded_at",
+      "project_id"
+     ]
+    },
+    {
+     "name": "cs_comments",
+     "columns": [
+      "id",
+      "approval_id",
+      "workspace_id",
+      "from_client",
+      "author_name",
+      "body",
+      "created_at"
+     ]
+    },
+    {
+     "name": "cs_activity",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "actor",
+      "from_client",
+      "text",
+      "created_at"
+     ]
+    },
+    {
+     "name": "cs_milestones",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "title",
+      "due_date",
+      "done_at",
+      "position",
+      "created_at",
+      "project_id"
+     ]
+    },
+    {
+     "name": "cs_requests",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "title",
+      "note",
+      "due_date",
+      "file_id",
+      "received_at",
+      "created_at",
+      "project_id"
+     ]
+    },
+    {
+     "name": "cs_tasks",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "title",
+      "due_date",
+      "done_at",
+      "done_by",
+      "created_at",
+      "project_id"
+     ]
+    },
+    {
+     "name": "cs_projects",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "name",
+      "status",
+      "created_at"
+     ]
+    },
+    {
+     "name": "cs_brand",
+     "columns": [
+      "workspace_id",
+      "agency_name",
+      "accent",
+      "logo_key",
+      "logo_mime",
+      "updated_at"
+     ]
+    },
+    {
+     "name": "cs_access",
+     "columns": [
+      "client_id",
+      "user_id"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/approvals",
+    "/app/brand",
+    "/app/c/:id",
+    "/app/c/:id/a/:aid",
+    "/app/c/:id/setup",
+    "/app/help",
+    "/app/notifications",
+    "/app/start",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/portal/:token",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/brand/logo",
+    "/api/files/:id",
+    "/api/health",
+    "/api/portal/:token/files/:id",
+    "/api/portal/:token/logo"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "createClientAction",
+     "section": "Agency",
+     "access": "editor"
+    },
+    {
+     "name": "regenerateLinkAction",
+     "section": "Agency",
+     "access": "editor"
+    },
+    {
+     "name": "agencyUploadAction",
+     "section": "Agency",
+     "access": "editor"
+    },
+    {
+     "name": "deleteFileAction",
+     "section": "Agency",
+     "access": "editor"
+    },
+    {
+     "name": "createApprovalAction",
+     "section": "Agency",
+     "access": "editor"
+    },
+    {
+     "name": "newVersionAction",
+     "section": "Agency",
+     "access": "editor"
+    },
+    {
+     "name": "agencyCommentAction",
+     "section": "Agency",
+     "access": "editor"
+    },
+    {
+     "name": "decideAction",
+     "section": "Client portal (no account; secret link)",
+     "access": "public"
+    },
+    {
+     "name": "portalUploadAction",
+     "section": "Client portal (no account; secret link)",
+     "access": "public"
+    },
+    {
+     "name": "addMilestoneAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "toggleMilestoneAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "deleteMilestoneAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "addRequestAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "deleteRequestAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "addTaskAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "deleteTaskAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "setExpiryAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "markRemindedAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "summaryWithClaudeAction",
+     "section": "Progress hub (agency)",
+     "access": "editor"
+    },
+    {
+     "name": "fulfilRequestAction",
+     "section": "Progress hub (client portal)",
+     "access": "public"
+    },
+    {
+     "name": "toggleClientTaskAction",
+     "section": "Progress hub (client portal)",
+     "access": "public"
+    },
+    {
+     "name": "createProjectAction",
+     "section": "G8: projects, access, brand, onboarding",
+     "access": "editor"
+    },
+    {
+     "name": "projectStatusAction",
+     "section": "G8: projects, access, brand, onboarding",
+     "access": "editor"
+    },
+    {
+     "name": "saveAccessAction",
+     "section": "G8: projects, access, brand, onboarding",
+     "access": "editor"
+    },
+    {
+     "name": "saveBrandAction",
+     "section": "G8: projects, access, brand, onboarding",
+     "access": "editor"
+    },
+    {
+     "name": "markSharedAction",
+     "section": "G8: projects, access, brand, onboarding",
+     "access": "editor"
+    },
+    {
+     "name": "welcomedAction",
+     "section": "G8: projects, access, brand, onboarding",
+     "access": "public"
+    }
+   ],
+   "e2e": 16,
+   "unit": 8,
+   "unitFiles": 2,
+   "lines": 3578
+  },
+  "bookflow": {
+   "tables": [
+    {
+     "name": "bf_settings",
+     "columns": [
+      "workspace_id",
+      "business_name",
+      "timezone",
+      "buffer_min",
+      "notice_hours",
+      "horizon_days",
+      "step_min",
+      "cancel_hours"
+     ]
+    },
+    {
+     "name": "bf_services",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "description",
+      "duration_min",
+      "price_cents",
+      "color",
+      "active",
+      "created_at",
+      "capacity"
+     ]
+    },
+    {
+     "name": "bf_hours",
+     "columns": [
+      "id",
+      "workspace_id",
+      "weekday",
+      "start_min",
+      "end_min",
+      "staff_id"
+     ]
+    },
+    {
+     "name": "bf_days_off",
+     "columns": [
+      "workspace_id",
+      "day",
+      "note"
+     ]
+    },
+    {
+     "name": "bf_bookings",
+     "columns": [
+      "id",
+      "workspace_id",
+      "service_id",
+      "service_name",
+      "starts_at",
+      "ends_at",
+      "customer_name",
+      "customer_email",
+      "notes",
+      "status",
+      "source",
+      "token",
+      "created_at",
+      "cancelled_at",
+      "staff_id",
+      "answers"
+     ]
+    },
+    {
+     "name": "bf_staff",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "color",
+      "active",
+      "position",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bf_customers",
+     "columns": [
+      "id",
+      "workspace_id",
+      "email",
+      "name",
+      "notes",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bf_outbox",
+     "columns": [
+      "id",
+      "workspace_id",
+      "booking_id",
+      "kind",
+      "to_email",
+      "subject",
+      "body",
+      "send_after",
+      "cancelled_at",
+      "sent_at",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bf_waitlist",
+     "columns": [
+      "id",
+      "workspace_id",
+      "service_id",
+      "day",
+      "name",
+      "email",
+      "notified_at",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bf_questions",
+     "columns": [
+      "id",
+      "workspace_id",
+      "service_id",
+      "label",
+      "kind",
+      "options",
+      "required",
+      "position",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bf_resources",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "kind",
+      "quantity",
+      "active",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bf_service_resources",
+     "columns": [
+      "service_id",
+      "resource_id"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/customers",
+    "/app/customers/:id",
+    "/app/help",
+    "/app/hours",
+    "/app/list",
+    "/app/messages",
+    "/app/notifications",
+    "/app/resources",
+    "/app/services",
+    "/app/share",
+    "/app/start",
+    "/book/:ws",
+    "/booking/:token",
+    "/booking/:token/change",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/health",
+    "/api/ics/:token"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "saveServiceAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "toggleServiceAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "saveHoursAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "saveSettingsAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "addDayOffAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "removeDayOffAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "cancelBookingAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "manualBookingAction",
+     "section": "Owner",
+     "access": "editor"
+    },
+    {
+     "name": "daysAction",
+     "section": "Public booking (no account)",
+     "access": "public"
+    },
+    {
+     "name": "slotsAction",
+     "section": "Public booking (no account)",
+     "access": "public"
+    },
+    {
+     "name": "bookAction",
+     "section": "Public booking (no account)",
+     "access": "public"
+    },
+    {
+     "name": "cancelOwnBookingAction",
+     "section": "Public booking (no account)",
+     "access": "public"
+    },
+    {
+     "name": "rescheduleDaysAction",
+     "section": "Rescheduling (customer link)",
+     "access": "public"
+    },
+    {
+     "name": "rescheduleSlotsAction",
+     "section": "Rescheduling (customer link)",
+     "access": "public"
+    },
+    {
+     "name": "rescheduleAction",
+     "section": "Rescheduling (customer link)",
+     "access": "public"
+    },
+    {
+     "name": "addStaffAction",
+     "section": "Staff, no-shows, moving, customers (owner)",
+     "access": "editor"
+    },
+    {
+     "name": "toggleStaffAction",
+     "section": "Staff, no-shows, moving, customers (owner)",
+     "access": "editor"
+    },
+    {
+     "name": "moveBookingAction",
+     "section": "Staff, no-shows, moving, customers (owner)",
+     "access": "editor"
+    },
+    {
+     "name": "noShowAction",
+     "section": "Staff, no-shows, moving, customers (owner)",
+     "access": "editor"
+    },
+    {
+     "name": "customerNotesAction",
+     "section": "Staff, no-shows, moving, customers (owner)",
+     "access": "editor"
+    },
+    {
+     "name": "joinWaitlistAction",
+     "section": "Waitlist (public) and day summary (owner)",
+     "access": "public"
+    },
+    {
+     "name": "daySummaryWithClaudeAction",
+     "section": "Waitlist (public) and day summary (owner)",
+     "access": "editor"
+    },
+    {
+     "name": "addQuestionAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "editor"
+    },
+    {
+     "name": "deleteQuestionAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "editor"
+    },
+    {
+     "name": "moveQuestionAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "editor"
+    },
+    {
+     "name": "saveResourceAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "editor"
+    },
+    {
+     "name": "toggleResourceAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "editor"
+    },
+    {
+     "name": "serviceNeedsAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "editor"
+    },
+    {
+     "name": "suggestAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "public"
+    },
+    {
+     "name": "rescheduleSuggestAction",
+     "section": "G9: questions, resources, suggestions",
+     "access": "public"
+    }
+   ],
+   "e2e": 21,
+   "unit": 25,
+   "unitFiles": 4,
+   "lines": 3965
+  },
+  "stockpilot": {
+   "tables": [
+    {
+     "name": "sp_suppliers",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "email",
+      "lead_days",
+      "created_at"
+     ]
+    },
+    {
+     "name": "sp_products",
+     "columns": [
+      "id",
+      "workspace_id",
+      "sku",
+      "name",
+      "category",
+      "unit",
+      "cost_cents",
+      "price_cents",
+      "reorder_point",
+      "reorder_qty",
+      "supplier_id",
+      "archived",
+      "created_at",
+      "parent_id"
+     ]
+    },
+    {
+     "name": "sp_movements",
+     "columns": [
+      "id",
+      "workspace_id",
+      "product_id",
+      "qty",
+      "kind",
+      "reason",
+      "order_id",
+      "user_name",
+      "created_at",
+      "location_id",
+      "batch_id"
+     ]
+    },
+    {
+     "name": "sp_orders",
+     "columns": [
+      "id",
+      "workspace_id",
+      "kind",
+      "number",
+      "status",
+      "supplier_id",
+      "customer",
+      "note",
+      "expected_on",
+      "created_at",
+      "opened_at",
+      "done_at",
+      "location_id"
+     ]
+    },
+    {
+     "name": "sp_order_lines",
+     "columns": [
+      "id",
+      "order_id",
+      "workspace_id",
+      "product_id",
+      "qty",
+      "unit_cents",
+      "batch_code"
+     ]
+    },
+    {
+     "name": "sp_locations",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "position",
+      "created_at"
+     ]
+    },
+    {
+     "name": "sp_transfers",
+     "columns": [
+      "id",
+      "workspace_id",
+      "number",
+      "from_location",
+      "to_location",
+      "note",
+      "user_name",
+      "created_at"
+     ]
+    },
+    {
+     "name": "sp_returns",
+     "columns": [
+      "id",
+      "workspace_id",
+      "product_id",
+      "location_id",
+      "order_id",
+      "qty",
+      "condition",
+      "reason",
+      "customer",
+      "user_name",
+      "created_at"
+     ]
+    },
+    {
+     "name": "sp_batches",
+     "columns": [
+      "id",
+      "workspace_id",
+      "product_id",
+      "code",
+      "expires_on",
+      "created_at"
+     ]
+    },
+    {
+     "name": "sp_counts",
+     "columns": [
+      "id",
+      "workspace_id",
+      "number",
+      "location_id",
+      "status",
+      "user_name",
+      "created_at",
+      "applied_at"
+     ]
+    },
+    {
+     "name": "sp_count_lines",
+     "columns": [
+      "count_id",
+      "product_id",
+      "ledger",
+      "counted"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/counts",
+    "/app/counts/:id",
+    "/app/demand",
+    "/app/help",
+    "/app/locations",
+    "/app/notifications",
+    "/app/orders",
+    "/app/orders/:id",
+    "/app/products",
+    "/app/products/:id",
+    "/app/products/scan",
+    "/app/start",
+    "/app/suppliers",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/export",
+    "/api/health"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "saveProductAction",
+     "section": "Products",
+     "access": "editor"
+    },
+    {
+     "name": "adjustAction",
+     "section": "Products",
+     "access": "editor"
+    },
+    {
+     "name": "archiveAction",
+     "section": "Products",
+     "access": "editor"
+    },
+    {
+     "name": "supplierAction",
+     "section": "Suppliers",
+     "access": "editor"
+    },
+    {
+     "name": "newOrderAction",
+     "section": "Orders",
+     "access": "editor"
+    },
+    {
+     "name": "reorderAction",
+     "section": "Orders",
+     "access": "editor"
+    },
+    {
+     "name": "lineAction",
+     "section": "Orders",
+     "access": "editor"
+    },
+    {
+     "name": "advanceAction",
+     "section": "Orders",
+     "access": "editor"
+    },
+    {
+     "name": "addLocationAction",
+     "section": "Locations, transfers, returns",
+     "access": "editor"
+    },
+    {
+     "name": "transferAction",
+     "section": "Locations, transfers, returns",
+     "access": "editor"
+    },
+    {
+     "name": "returnAction",
+     "section": "Locations, transfers, returns",
+     "access": "editor"
+    },
+    {
+     "name": "startCountAction",
+     "section": "Stock counts and lots",
+     "access": "editor"
+    },
+    {
+     "name": "saveCountAction",
+     "section": "Stock counts and lots",
+     "access": "editor"
+    },
+    {
+     "name": "lineBatchAction",
+     "section": "Stock counts and lots",
+     "access": "editor"
+    },
+    {
+     "name": "bulkProductsAction",
+     "section": "Stock counts and lots",
+     "access": "editor"
+    },
+    {
+     "name": "addVariantsAction",
+     "section": "G10: variants",
+     "access": "editor"
+    }
+   ],
+   "e2e": 21,
+   "unit": 22,
+   "unitFiles": 3,
+   "lines": 3551
+  },
+  "dataclean": {
+   "tables": [
+    {
+     "name": "dc_datasets",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "file_name",
+      "headers",
+      "rows",
+      "steps",
+      "created_at",
+      "updated_at"
+     ]
+    },
+    {
+     "name": "dc_recipes",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "steps",
+      "headers",
+      "created_at"
+     ]
+    },
+    {
+     "name": "dc_history",
+     "columns": [
+      "id",
+      "workspace_id",
+      "dataset_id",
+      "kind",
+      "detail",
+      "user_name",
+      "steps",
+      "rows_after",
+      "created_at"
+     ]
+    },
+    {
+     "name": "dc_upload_parts",
+     "columns": [
+      "upload_id",
+      "workspace_id",
+      "idx",
+      "total",
+      "bytes",
+      "created_at"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/d/:id",
+    "/app/d/:id/compare",
+    "/app/d/:id/history",
+    "/app/d/:id/map",
+    "/app/d/:id/report",
+    "/app/help",
+    "/app/notifications",
+    "/app/start",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/export/:id",
+    "/api/health",
+    "/api/report/:id"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "uploadAction",
+     "section": "Datasets",
+     "access": "editor"
+    },
+    {
+     "name": "uploadPartAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "mapColumnsAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "restoreAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "addStepAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "addStepFormAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "removeStepAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "clearStepsAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "renameAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "deleteAction",
+     "section": "G11: chunked upload, mapping, history",
+     "access": "editor"
+    },
+    {
+     "name": "applyPreviewAction",
+     "section": "Preview, recipes",
+     "access": "editor"
+    },
+    {
+     "name": "saveRecipeAction",
+     "section": "Preview, recipes",
+     "access": "editor"
+    },
+    {
+     "name": "applyRecipeAction",
+     "section": "Preview, recipes",
+     "access": "editor"
+    },
+    {
+     "name": "deleteRecipeAction",
+     "section": "Preview, recipes",
+     "access": "editor"
+    }
+   ],
+   "e2e": 17,
+   "unit": 35,
+   "unitFiles": 3,
+   "lines": 3298
+  },
+  "invoiceflow": {
+   "tables": [
+    {
+     "name": "iv_settings",
+     "columns": [
+      "workspace_id",
+      "business_name",
+      "address",
+      "email",
+      "tax_id",
+      "payment_details",
+      "default_tax",
+      "terms_days",
+      "prefix",
+      "currency",
+      "estimate_prefix",
+      "credit_prefix"
+     ]
+    },
+    {
+     "name": "iv_clients",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "email",
+      "address",
+      "created_at",
+      "currency"
+     ]
+    },
+    {
+     "name": "iv_invoices",
+     "columns": [
+      "id",
+      "workspace_id",
+      "number",
+      "client_id",
+      "issue_date",
+      "due_date",
+      "base",
+      "notes",
+      "token",
+      "sent_at",
+      "viewed_at",
+      "created_at",
+      "kind",
+      "related_id",
+      "accepted_at",
+      "declined_at",
+      "schedule_id",
+      "currency"
+     ]
+    },
+    {
+     "name": "iv_lines",
+     "columns": [
+      "id",
+      "invoice_id",
+      "workspace_id",
+      "position",
+      "description",
+      "qty",
+      "unit_cents",
+      "tax_rate"
+     ]
+    },
+    {
+     "name": "iv_payments",
+     "columns": [
+      "id",
+      "invoice_id",
+      "workspace_id",
+      "amount_cents",
+      "paid_on",
+      "method",
+      "created_at",
+      "receipt_id"
+     ]
+    },
+    {
+     "name": "iv_expenses",
+     "columns": [
+      "id",
+      "workspace_id",
+      "spent_on",
+      "vendor",
+      "category",
+      "amount_cents",
+      "note",
+      "created_at"
+     ]
+    },
+    {
+     "name": "iv_reminders",
+     "columns": [
+      "id",
+      "workspace_id",
+      "invoice_id",
+      "step",
+      "status",
+      "subject",
+      "body",
+      "user_name",
+      "done_on",
+      "created_at"
+     ]
+    },
+    {
+     "name": "iv_activity",
+     "columns": [
+      "id",
+      "workspace_id",
+      "invoice_id",
+      "client_id",
+      "kind",
+      "text",
+      "user_name",
+      "created_at"
+     ]
+    },
+    {
+     "name": "iv_schedules",
+     "columns": [
+      "id",
+      "workspace_id",
+      "template_id",
+      "every_months",
+      "anchor_day",
+      "next_on",
+      "active",
+      "created_at"
+     ]
+    },
+    {
+     "name": "iv_templates",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "notes",
+      "lines",
+      "created_at"
+     ]
+    },
+    {
+     "name": "iv_receipts",
+     "columns": [
+      "id",
+      "workspace_id",
+      "client_id",
+      "currency",
+      "amount_cents",
+      "paid_on",
+      "method",
+      "user_name",
+      "created_at"
+     ]
+    },
+    {
+     "name": "iv_bank_imports",
+     "columns": [
+      "id",
+      "workspace_id",
+      "file_name",
+      "currency",
+      "added",
+      "duplicates",
+      "skipped",
+      "user_name",
+      "created_at"
+     ]
+    },
+    {
+     "name": "iv_bank_lines",
+     "columns": [
+      "id",
+      "workspace_id",
+      "import_id",
+      "booked_on",
+      "description",
+      "amount_cents",
+      "currency",
+      "status",
+      "payment_id",
+      "decided_by",
+      "decided_at"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/activity",
+    "/app/bank",
+    "/app/clients",
+    "/app/clients/:id",
+    "/app/credits",
+    "/app/estimates",
+    "/app/expenses",
+    "/app/help",
+    "/app/invoices",
+    "/app/invoices/:id",
+    "/app/notifications",
+    "/app/recurring",
+    "/app/reminders",
+    "/app/reports",
+    "/app/settings",
+    "/app/start",
+    "/forgot",
+    "/i/:token",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/health",
+    "/api/pdf/:id",
+    "/api/public-pdf/:token",
+    "/api/report"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "newInvoiceAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "saveDraftAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "sendAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "voidAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "deleteDraftAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "duplicateAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "paymentAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "deletePaymentAction",
+     "section": "Invoices",
+     "access": "editor"
+    },
+    {
+     "name": "clientAction",
+     "section": "Clients, expenses, settings",
+     "access": "editor"
+    },
+    {
+     "name": "expenseAction",
+     "section": "Clients, expenses, settings",
+     "access": "editor"
+    },
+    {
+     "name": "deleteExpenseAction",
+     "section": "Clients, expenses, settings",
+     "access": "editor"
+    },
+    {
+     "name": "settingsAction",
+     "section": "Clients, expenses, settings",
+     "access": "editor"
+    },
+    {
+     "name": "reminderAction",
+     "section": "Payment tracker",
+     "access": "editor"
+    },
+    {
+     "name": "newEstimateAction",
+     "section": "Estimates, credit notes, recurring",
+     "access": "editor"
+    },
+    {
+     "name": "estimateDecisionAction",
+     "section": "Estimates, credit notes, recurring",
+     "access": "editor"
+    },
+    {
+     "name": "publicAcceptAction",
+     "section": "Estimates, credit notes, recurring",
+     "access": "public"
+    },
+    {
+     "name": "newCreditAction",
+     "section": "Estimates, credit notes, recurring",
+     "access": "editor"
+    },
+    {
+     "name": "scheduleAction",
+     "section": "Estimates, credit notes, recurring",
+     "access": "editor"
+    },
+    {
+     "name": "scheduleControlAction",
+     "section": "Estimates, credit notes, recurring",
+     "access": "editor"
+    },
+    {
+     "name": "saveTemplateAction",
+     "section": "G12a: templates and one payment across several invoices",
+     "access": "editor"
+    },
+    {
+     "name": "fromTemplateAction",
+     "section": "G12a: templates and one payment across several invoices",
+     "access": "editor"
+    },
+    {
+     "name": "deleteTemplateAction",
+     "section": "G12a: templates and one payment across several invoices",
+     "access": "editor"
+    },
+    {
+     "name": "receiptAction",
+     "section": "G12a: templates and one payment across several invoices",
+     "access": "editor"
+    },
+    {
+     "name": "importStatementAction",
+     "section": "G12b: bank statement matching",
+     "access": "editor"
+    },
+    {
+     "name": "bankLineAction",
+     "section": "G12b: bank statement matching",
+     "access": "editor"
+    },
+    {
+     "name": "readBillAction",
+     "section": "G12c: read a supplier's bill into a proposed expense",
+     "access": "editor"
+    }
+   ],
+   "e2e": 24,
+   "unit": 39,
+   "unitFiles": 6,
+   "lines": 4883
+  },
+  "bugboard": {
+   "tables": [
+    {
+     "name": "bb_projects",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "key",
+      "color",
+      "report_token",
+      "next_number",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bb_bugs",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "number",
+      "title",
+      "description",
+      "steps",
+      "expected",
+      "actual",
+      "environment",
+      "priority",
+      "status",
+      "resolution",
+      "duplicate_of",
+      "assignee_id",
+      "reporter_name",
+      "reporter_email",
+      "from_form",
+      "created_at",
+      "updated_at",
+      "closed_at",
+      "severity",
+      "labels",
+      "found_in",
+      "fixed_in",
+      "regression",
+      "page_url"
+     ]
+    },
+    {
+     "name": "bb_files",
+     "columns": [
+      "id",
+      "workspace_id",
+      "bug_id",
+      "name",
+      "mime",
+      "size_bytes",
+      "storage_key",
+      "uploader_name",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bb_events",
+     "columns": [
+      "id",
+      "workspace_id",
+      "bug_id",
+      "actor",
+      "kind",
+      "body",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bb_releases",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "version",
+      "released_on",
+      "created_at"
+     ]
+    },
+    {
+     "name": "bb_templates",
+     "columns": [
+      "id",
+      "workspace_id",
+      "project_id",
+      "name",
+      "steps",
+      "expected",
+      "actual",
+      "environment",
+      "created_at"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/b/:ref",
+    "/app/help",
+    "/app/new",
+    "/app/notifications",
+    "/app/overview",
+    "/app/projects",
+    "/app/releases",
+    "/app/releases/:id",
+    "/app/start",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/report/:token",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/files/:id",
+    "/api/health"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "createBugAction",
+     "section": "Team",
+     "access": "editor"
+    },
+    {
+     "name": "moveAction",
+     "section": "Team",
+     "access": "editor"
+    },
+    {
+     "name": "metaAction",
+     "section": "Team",
+     "access": "editor"
+    },
+    {
+     "name": "commentAction",
+     "section": "Team",
+     "access": "editor"
+    },
+    {
+     "name": "attachAction",
+     "section": "Team",
+     "access": "editor"
+    },
+    {
+     "name": "createProjectAction",
+     "section": "Team",
+     "access": "editor"
+    },
+    {
+     "name": "regenerateLinkAction",
+     "section": "Team",
+     "access": "editor"
+    },
+    {
+     "name": "publicReportAction",
+     "section": "Public report form (no account; secret link per project)",
+     "access": "public"
+    },
+    {
+     "name": "triageAction",
+     "section": "AI triage",
+     "access": "editor"
+    },
+    {
+     "name": "applyPriorityAction",
+     "section": "AI triage",
+     "access": "editor"
+    },
+    {
+     "name": "createReleaseAction",
+     "section": "Releases",
+     "access": "editor"
+    },
+    {
+     "name": "markReleasedAction",
+     "section": "Releases",
+     "access": "editor"
+    },
+    {
+     "name": "askReporterAction",
+     "section": "Report check",
+     "access": "editor"
+    },
+    {
+     "name": "aiReportCheckAction",
+     "section": "Report check",
+     "access": "editor"
+    },
+    {
+     "name": "bulkBugsAction",
+     "section": "Report check",
+     "access": "editor"
+    },
+    {
+     "name": "saveTemplateAction",
+     "section": "G13: reproduction templates, suggested severity/labels",
+     "access": "editor"
+    },
+    {
+     "name": "deleteTemplateAction",
+     "section": "G13: reproduction templates, suggested severity/labels",
+     "access": "editor"
+    },
+    {
+     "name": "applySuggestionAction",
+     "section": "G13: reproduction templates, suggested severity/labels",
+     "access": "editor"
+    }
+   ],
+   "e2e": 22,
+   "unit": 38,
+   "unitFiles": 6,
+   "lines": 4132
+  },
+  "formforge": {
+   "tables": [
+    {
+     "name": "ff_forms",
+     "columns": [
+      "id",
+      "workspace_id",
+      "title",
+      "description",
+      "thank_you",
+      "status",
+      "token",
+      "fields",
+      "views",
+      "next_number",
+      "created_at",
+      "updated_at",
+      "webhook_url",
+      "webhook_secret",
+      "notify_emails",
+      "retention_days",
+      "purged",
+      "access",
+      "password_hash"
+     ]
+    },
+    {
+     "name": "ff_submissions",
+     "columns": [
+      "id",
+      "workspace_id",
+      "form_id",
+      "number",
+      "answers",
+      "created_at",
+      "status"
+     ]
+    },
+    {
+     "name": "ff_summaries",
+     "columns": [
+      "form_id",
+      "field_id",
+      "answers",
+      "result",
+      "created_at"
+     ]
+    },
+    {
+     "name": "ff_files",
+     "columns": [
+      "id",
+      "workspace_id",
+      "form_id",
+      "submission_id",
+      "field_id",
+      "name",
+      "mime",
+      "size_bytes",
+      "storage_key",
+      "created_at"
+     ]
+    },
+    {
+     "name": "ff_deliveries",
+     "columns": [
+      "id",
+      "workspace_id",
+      "form_id",
+      "submission_number",
+      "url",
+      "status",
+      "ok",
+      "error",
+      "ms",
+      "created_at"
+     ]
+    },
+    {
+     "name": "ff_outbox",
+     "columns": [
+      "id",
+      "workspace_id",
+      "form_id",
+      "to_list",
+      "subject",
+      "body",
+      "created_at",
+      "sent_at"
+     ]
+    },
+    {
+     "name": "ff_groups",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "fields",
+      "created_at"
+     ]
+    },
+    {
+     "name": "ff_routes",
+     "columns": [
+      "id",
+      "workspace_id",
+      "form_id",
+      "position",
+      "rule",
+      "created_at"
+     ]
+    },
+    {
+     "name": "ff_response_events",
+     "columns": [
+      "id",
+      "workspace_id",
+      "submission_id",
+      "actor",
+      "kind",
+      "body",
+      "created_at"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/f/:id",
+    "/app/f/:id/r/:n",
+    "/app/help",
+    "/app/notifications",
+    "/app/start",
+    "/f/:token",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/files/:id",
+    "/api/forms/:id/csv",
+    "/api/health"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "createFormAction",
+     "section": "Builder",
+     "access": "editor"
+    },
+    {
+     "name": "saveDesignAction",
+     "section": "Builder",
+     "access": "editor"
+    },
+    {
+     "name": "statusAction",
+     "section": "Builder",
+     "access": "editor"
+    },
+    {
+     "name": "regenerateLinkAction",
+     "section": "Builder",
+     "access": "editor"
+    },
+    {
+     "name": "duplicateAction",
+     "section": "Builder",
+     "access": "editor"
+    },
+    {
+     "name": "deleteFormAction",
+     "section": "Builder",
+     "access": "editor"
+    },
+    {
+     "name": "deleteSubmissionAction",
+     "section": "Builder",
+     "access": "editor"
+    },
+    {
+     "name": "publicSubmitAction",
+     "section": "Public form",
+     "access": "public"
+    },
+    {
+     "name": "summarizeAction",
+     "section": "AI summary",
+     "access": "editor"
+    },
+    {
+     "name": "deliverySettingsAction",
+     "section": "Delivery settings",
+     "access": "editor"
+    },
+    {
+     "name": "describeFormAction",
+     "section": "AI: form from a description, better wording",
+     "access": "editor"
+    },
+    {
+     "name": "improveQuestionAction",
+     "section": "AI: form from a description, better wording",
+     "access": "editor"
+    },
+    {
+     "name": "accessAction",
+     "section": "G14a: private forms and reusable groups",
+     "access": "editor"
+    },
+    {
+     "name": "unlockAction",
+     "section": "G14a: private forms and reusable groups",
+     "access": "public"
+    },
+    {
+     "name": "saveGroupAction",
+     "section": "G14a: private forms and reusable groups",
+     "access": "editor"
+    },
+    {
+     "name": "deleteGroupAction",
+     "section": "G14a: private forms and reusable groups",
+     "access": "editor"
+    },
+    {
+     "name": "routeAddAction",
+     "section": "G14b: routing rules, response pipeline, tags",
+     "access": "editor"
+    },
+    {
+     "name": "routeDeleteAction",
+     "section": "G14b: routing rules, response pipeline, tags",
+     "access": "editor"
+    },
+    {
+     "name": "responseMoveAction",
+     "section": "G14b: routing rules, response pipeline, tags",
+     "access": "editor"
+    },
+    {
+     "name": "responseAssignAction",
+     "section": "G14b: routing rules, response pipeline, tags",
+     "access": "editor"
+    },
+    {
+     "name": "responseTagsAction",
+     "section": "G14b: routing rules, response pipeline, tags",
+     "access": "editor"
+    }
+   ],
+   "e2e": 22,
+   "unit": 47,
+   "unitFiles": 8,
+   "lines": 4314
+  },
+  "outreachos": {
+   "tables": [
+    {
+     "name": "oo_profile",
+     "columns": [
+      "workspace_id",
+      "name",
+      "headline",
+      "location",
+      "timezone",
+      "years_experience",
+      "github_url",
+      "portfolio_url",
+      "summary",
+      "updated_at",
+      "daily_limit"
+     ]
+    },
+    {
+     "name": "oo_skills",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "level",
+      "evidence",
+      "created_at"
+     ]
+    },
+    {
+     "name": "oo_projects",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "description",
+      "live_url",
+      "github_url",
+      "tech",
+      "position",
+      "created_at"
+     ]
+    },
+    {
+     "name": "oo_jobs",
+     "columns": [
+      "id",
+      "workspace_id",
+      "title",
+      "company",
+      "location",
+      "remote",
+      "salary",
+      "seniority",
+      "min_years",
+      "skills",
+      "description",
+      "source_url",
+      "source",
+      "fingerprint",
+      "status",
+      "created_at",
+      "updated_at",
+      "prep_notes",
+      "source_id",
+      "posted_on",
+      "company_id"
+     ]
+    },
+    {
+     "name": "oo_stage_history",
+     "columns": [
+      "id",
+      "workspace_id",
+      "job_id",
+      "from_stage",
+      "to_stage",
+      "note",
+      "at"
+     ]
+    },
+    {
+     "name": "oo_reminders",
+     "columns": [
+      "id",
+      "workspace_id",
+      "job_id",
+      "text",
+      "due_date",
+      "auto",
+      "done_at",
+      "created_at"
+     ]
+    },
+    {
+     "name": "oo_contacts",
+     "columns": [
+      "id",
+      "workspace_id",
+      "job_id",
+      "name",
+      "role",
+      "company",
+      "email",
+      "link",
+      "notes",
+      "created_at"
+     ]
+    },
+    {
+     "name": "oo_drafts",
+     "columns": [
+      "id",
+      "workspace_id",
+      "job_id",
+      "kind",
+      "body",
+      "approved_at",
+      "updated_at"
+     ]
+    },
+    {
+     "name": "oo_replies",
+     "columns": [
+      "id",
+      "workspace_id",
+      "job_id",
+      "body",
+      "kind",
+      "evidence",
+      "received_at"
+     ]
+    },
+    {
+     "name": "oo_offers",
+     "columns": [
+      "job_id",
+      "workspace_id",
+      "amount",
+      "currency",
+      "period",
+      "contract",
+      "hours",
+      "leave_days",
+      "benefits",
+      "deadline",
+      "notes",
+      "updated_at"
+     ]
+    },
+    {
+     "name": "oo_sources",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "url",
+      "kind",
+      "terms_checked",
+      "terms_note",
+      "checked_at",
+      "created_at"
+     ]
+    },
+    {
+     "name": "oo_companies",
+     "columns": [
+      "id",
+      "workspace_id",
+      "name",
+      "website",
+      "background",
+      "hiring",
+      "verified",
+      "verify_note",
+      "created_at"
+     ]
+    },
+    {
+     "name": "oo_rounds",
+     "columns": [
+      "id",
+      "workspace_id",
+      "job_id",
+      "name",
+      "kind",
+      "scheduled_on",
+      "outcome",
+      "notes",
+      "created_at"
+     ]
+    },
+    {
+     "name": "oo_practice",
+     "columns": [
+      "id",
+      "workspace_id",
+      "job_id",
+      "question",
+      "seconds",
+      "limit_seconds",
+      "notes",
+      "created_at"
+     ]
+    }
+   ],
+   "pages": [
+    "/",
+    "/app",
+    "/app/account",
+    "/app/companies",
+    "/app/companies/:id",
+    "/app/contacts",
+    "/app/help",
+    "/app/jobs/:id",
+    "/app/jobs/new",
+    "/app/notifications",
+    "/app/offers",
+    "/app/pipeline",
+    "/app/profile",
+    "/app/sources",
+    "/app/start",
+    "/forgot",
+    "/invite/:token",
+    "/login",
+    "/reset/:token",
+    "/signup"
+   ],
+   "api": [
+    "/api/account/export",
+    "/api/health"
+   ],
+   "actions": [
+    {
+     "name": "signInAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signUpAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "demoAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "signOutAction",
+     "section": "Sign-in",
+     "access": "public"
+    },
+    {
+     "name": "addJobAction",
+     "section": "Jobs",
+     "access": "editor"
+    },
+    {
+     "name": "importCsvAction",
+     "section": "Jobs",
+     "access": "editor"
+    },
+    {
+     "name": "deleteJobAction",
+     "section": "Jobs",
+     "access": "editor"
+    },
+    {
+     "name": "saveProfileAction",
+     "section": "Profile",
+     "access": "editor"
+    },
+    {
+     "name": "addSkillAction",
+     "section": "Profile",
+     "access": "editor"
+    },
+    {
+     "name": "updateSkillAction",
+     "section": "Profile",
+     "access": "editor"
+    },
+    {
+     "name": "deleteSkillAction",
+     "section": "Profile",
+     "access": "editor"
+    },
+    {
+     "name": "saveProjectAction",
+     "section": "Profile",
+     "access": "editor"
+    },
+    {
+     "name": "deleteProjectAction",
+     "section": "Profile",
+     "access": "editor"
+    },
+    {
+     "name": "confirmEligibilityAction",
+     "section": "Eligibility",
+     "access": "editor"
+    },
+    {
+     "name": "moveStageAction",
+     "section": "Pipeline, reminders, contacts",
+     "access": "editor"
+    },
+    {
+     "name": "addReminderAction",
+     "section": "Pipeline, reminders, contacts",
+     "access": "editor"
+    },
+    {
+     "name": "toggleReminderAction",
+     "section": "Pipeline, reminders, contacts",
+     "access": "editor"
+    },
+    {
+     "name": "deleteReminderAction",
+     "section": "Pipeline, reminders, contacts",
+     "access": "editor"
+    },
+    {
+     "name": "addContactAction",
+     "section": "Pipeline, reminders, contacts",
+     "access": "editor"
+    },
+    {
+     "name": "deleteContactAction",
+     "section": "Pipeline, reminders, contacts",
+     "access": "editor"
+    },
+    {
+     "name": "generateDraftAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "saveDraftAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "approveDraftAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "addReplyAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "deleteReplyAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "savePrepAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "saveOfferAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "quickMoveAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "quickReminderAction",
+     "section": "Drafts, replies, prep, offers",
+     "access": "editor"
+    },
+    {
+     "name": "addSourceAction",
+     "section": "Sources",
+     "access": "editor"
+    },
+    {
+     "name": "setTermsAction",
+     "section": "Sources",
+     "access": "editor"
+    },
+    {
+     "name": "deleteSourceAction",
+     "section": "Sources",
+     "access": "editor"
+    },
+    {
+     "name": "importFeedAction",
+     "section": "Sources",
+     "access": "editor"
+    },
+    {
+     "name": "bulkJobsAction",
+     "section": "Sources",
+     "access": "editor"
+    },
+    {
+     "name": "saveCompanyAction",
+     "section": "G15a: companies, posting date, daily limit",
+     "access": "editor"
+    },
+    {
+     "name": "setPostedOnAction",
+     "section": "G15a: companies, posting date, daily limit",
+     "access": "editor"
+    },
+    {
+     "name": "setDailyLimitAction",
+     "section": "G15a: companies, posting date, daily limit",
+     "access": "editor"
+    },
+    {
+     "name": "addRoundAction",
+     "section": "G15b: rounds and practice",
+     "access": "editor"
+    },
+    {
+     "name": "roundOutcomeAction",
+     "section": "G15b: rounds and practice",
+     "access": "editor"
+    },
+    {
+     "name": "deleteRoundAction",
+     "section": "G15b: rounds and practice",
+     "access": "editor"
+    },
+    {
+     "name": "savePracticeAction",
+     "section": "G15b: rounds and practice",
+     "access": "editor"
+    }
+   ],
+   "e2e": 22,
+   "unit": 49,
+   "unitFiles": 8,
+   "lines": 4628
+  }
+ }
+}
