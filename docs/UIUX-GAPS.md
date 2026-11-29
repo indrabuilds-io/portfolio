@@ -66,7 +66,7 @@ planned ones labelled); S12 trust & security (from each app's real features); S1
 - InvoiceFlow (5/8): recent payments, recurring, reminders due.  StockPilot (6/8): suppliers, discrepancies.
 - BookFlow (7/8): resources.
 
-### U6 Motion, mobile and accessibility QA ☐
+### U6 Motion, mobile and accessibility QA ☑ (2026-11-29: QA crawl on all 11 apps + home, static and detail pages; all changed suites + FormForge + home e2e green)
 Purposeful transitions (dialogs, drawers, toasts, page), mobile-specific navigation and tables on every screen, axe +
 keyboard pass on every page, screenshots at 3 widths in both themes; fix what fails.
 
