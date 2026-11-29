@@ -21,17 +21,29 @@ for (const app of readdirSync(path.join(root, "apps"))) {
   if (app === "home") {
     // The portfolio's "Pearl" mark (owner's pick, logo 02): pearl-white tile, graphite bracketed-serif "I",
     // drawn as a path so it needs no font. Also used by the page's avatar mark (home.css .me-avatar -> /icon.svg).
-    writeFileSync(path.join(root, "apps", app, "app", "icon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e6eb"/></linearGradient>
+    // Two iOS-style variants that swap with the theme so the mark always contrasts with the page:
+    //   light page -> "onyx" (dark tile, white I); dark page -> "pearl" (white tile, graphite I).
+    const I = "M22.5 15.5H41.5V17.8C38.4 18 35.9 18.7 35.2 20.9V43.1C35.9 45.3 38.4 46 41.5 46.2V48.5H22.5V46.2C25.6 46 28.1 45.3 28.8 43.1V20.9C28.1 18.7 25.6 18 22.5 17.8Z";
+    const defs = `<linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e6eb"/></linearGradient>
     <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset="1" stop-color="#1d1d21"/></linearGradient>
+    <linearGradient id="onyx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b41"/><stop offset="1" stop-color="#0f0f12"/></linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdce2"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+    const pearl = `<g class="pearl"><rect width="64" height="64" rx="14.3" fill="url(#pearl)"/><rect x=".5" y=".5" width="63" height="63" rx="13.8" fill="none" stroke="#000" stroke-opacity=".08"/><path fill="url(#ink)" d="${I}"/></g>`;
+    const onyx = `<g class="onyx"><rect width="64" height="64" rx="14.3" fill="url(#onyx)"/><rect width="64" height="64" rx="14.3" fill="url(#sheen)"/><rect x=".5" y=".5" width="63" height="63" rx="13.8" fill="none" stroke="#fff" stroke-opacity=".1"/><path fill="url(#snow)" d="${I}"/></g>`;
+    const svgOf = (body, style = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${style}
+  <defs>
+    ${defs}
   </defs>
-  <rect width="64" height="64" rx="14.3" fill="url(#pearl)"/>
-  <rect x=".5" y=".5" width="63" height="63" rx="13.8" fill="none" stroke="#000" stroke-opacity=".08"/>
-  <path fill="url(#ink)" d="M22.5 15.5H41.5V17.8C38.4 18 35.9 18.7 35.2 20.9V43.1C35.9 45.3 38.4 46 41.5 46.2V48.5H22.5V46.2C25.6 46 28.1 45.3 28.8 43.1V20.9C28.1 18.7 25.6 18 22.5 17.8Z"/>
+  ${body}
 </svg>
-`);
-    console.log(`✓ ${app.padEnd(12)} pearl`);
+`;
+    writeFileSync(path.join(root, "apps", app, "public", "mark-pearl.svg"), svgOf(pearl));
+    writeFileSync(path.join(root, "apps", app, "public", "mark-onyx.svg"), svgOf(onyx));
+    // Tab icon follows the browser's own light/dark setting.
+    writeFileSync(path.join(root, "apps", app, "app", "icon.svg"), svgOf(`${onyx}\n  ${pearl}`,
+      `\n  <style>.pearl{display:none}@media (prefers-color-scheme: dark){.pearl{display:inline}.onyx{display:none}}</style>`));
+    console.log(`✓ ${app.padEnd(12)} onyx (light) / pearl (dark)`);
     continue;
   } else {
     const brandFile = path.join(root, "apps", app, "lib", "brand.ts");
