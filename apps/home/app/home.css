@@ -461,6 +461,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media screen {
   .pro-head { align-items: center; }
   .pro-avatar { width: 84px; height: 84px; border-radius: 50%; font-size: 34px; }
+  /* CV page: always the pearl mark, in light and dark (owner request). !important beats the theme swap rules above. */
+  .pro-avatar { background-image: url("/mark-pearl.svg") !important; }
   .pro-id { flex: 1; min-width: 220px; }
   .pro-role { color: var(--accent-text); }
   @media (min-width: 761px) { .pro-contact { justify-items: end; } }
