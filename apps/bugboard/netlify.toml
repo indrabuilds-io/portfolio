@@ -1,0 +1,3 @@
+# Netlify: run the official Next.js adapter for this app (sites are made by scripts/netlify-setup.mjs).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
