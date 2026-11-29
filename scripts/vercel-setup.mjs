@@ -35,6 +35,8 @@ for (const app of only.length ? only : APPS) {
     rootDirectory: `apps/${app}`,
     sourceFilesOutsideRootDirectory: true,
     nodeVersion: "22.x",
+    // npm workspaces: install from the repo root so shared devDependencies (typescript, ...) exist.
+    installCommand: "cd ../.. && npm install --no-audit --no-fund",
   };
   if (!project) {
     project = await vercel("POST", "/v11/projects", {

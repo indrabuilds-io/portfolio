@@ -18,7 +18,7 @@ const apps = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const browser = await chromium.launch({ executablePath: localChrome() });
 let failed = 0;
 for (const app of apps) {
-  const url = `https://indrabuilds-${app}.netlify.app`;
+  const url = (process.env.SMOKE_URL ?? "https://indrabuilds-{app}.netlify.app").replace("{app}", app);
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
   const errors = [];
