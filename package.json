@@ -12,7 +12,6 @@
     "lint": "eslint ."
   },
   "devDependencies": {
-    "@netlify/plugin-nextjs": "^5.16.9",
     "@next/eslint-plugin-next": "^16.4.6",
     "@types/node": "^20",
     "@types/react": "^19",

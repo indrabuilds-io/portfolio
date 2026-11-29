@@ -1,7 +1,7 @@
 // Creates (or updates) the 12 Vercel projects for this repo, their environment variables and domains.
 // Account: indrabuilds-io (Hobby). Homepage on indrabuilds.com, apps on <app>.indrabuilds.com.
 // Usage: node scripts/vercel-setup.mjs     (reads .env.live, prints no secrets)
-import { liveEnv } from "./netlify-api.mjs";
+import { liveEnv } from "./live-env.mjs";
 import { vercel } from "./vercel-api.mjs";
 
 const REPO = "indrabuilds-io/portfolio";

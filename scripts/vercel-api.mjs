@@ -1,6 +1,6 @@
 // Tiny Vercel API helper. Reads VERCEL_TOKEN from .env.live and never prints it.
 // Usage: node scripts/vercel-api.mjs GET /v2/user
-import { liveEnv } from "./netlify-api.mjs";
+import { liveEnv } from "./live-env.mjs";
 
 export async function vercel(method, path, body, tries = 0) {
   const res = await fetch(`https://api.vercel.com${path}`, {

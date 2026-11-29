@@ -4,10 +4,17 @@
 1. **Supabase** — one project. Copy the *transaction pooler* connection string → `DATABASE_URL`.
    Create one private storage bucket per app (`docudesk`, `helpdesk`, …). Copy the project URL → `SUPABASE_URL` and the
    service role key → `SUPABASE_SERVICE_ROLE_KEY` (server only, never in the browser).
-2. **Vercel** — one project per app, root directory `apps/<name>`, framework Next.js, install command `npm ci` at the repo root.
+2. **Vercel** — one project per app, root directory `apps/<name>`, framework Next.js, install command `cd ../.. && npm install` (repo root; `npm ci` fails on Linux because the Windows lock file lacks Linux-only optional packages).
    Environment variables per app: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `P10_PORTFOLIO_URL`,
    optional `ANTHROPIC_API_KEY`; BookFlow also `P10_URL_BOOKFLOW`. The portfolio site (`apps/home`) gets `P10_URL_<APP>` for each app.
 3. **Domain** — subdomain per app (`docudesk.example.com` …) or paths; point DNS at Vercel. HSTS is sent in production.
+
+**Live setup (2026-11-29):** Vercel account `indrabuilds-io` (Hobby), 12 projects `portfolio-<app>`, homepage on
+`https://indrabuilds.com`, apps on `https://<app>.indrabuilds.com`. GoDaddy DNS: `A @ 216.198.79.1`, `CNAME www` and
+`CNAME *` → `cname.vercel-dns.com`. Scripts (read the git-ignored `.env.live`, print no secrets):
+`scripts/vercel-setup.mjs` (projects, settings, domains), `scripts/vercel-deploy.mjs [app…]` (deploy main),
+`scripts/vercel-status.mjs`, `scripts/live-smoke.mjs` (Try demo on every live app), `scripts/check-live.mjs`,
+`scripts/make-buckets.mjs`.
 4. **First start** runs every migration automatically (core + app). Open each app once, then click **Try demo**.
 5. **Uptime** — add a free uptime check on `https://<app>/api/health` every 5 minutes (also keeps the free database awake).
 6. **Before announcing** — run the full test once against production: each app's `tests/e2e.mjs <url>`,
