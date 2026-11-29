@@ -12,7 +12,8 @@ export const APPS = [
   "stockpilot", "dataclean", "invoiceflow", "bugboard", "formforge", "outreachos",
 ];
 export const siteName = (app) => (app === "home" ? PREFIX : `${PREFIX}-${app}`);
-export const siteUrl = (app) => `https://${siteName(app)}.netlify.app`;
+// The homepage lives on the owner's domain (GoDaddy DNS: A @ 75.2.60.5, CNAME www -> indrabuilds.netlify.app).
+export const siteUrl = (app) => (app === "home" ? "https://indrabuilds.com" : `https://${siteName(app)}.netlify.app`);
 
 const env = liveEnv();
 const dbUrl = env.DATABASE_URL.replace("[YOUR-PASSWORD]", encodeURIComponent(env.DB_PASSWORD ?? ""));
