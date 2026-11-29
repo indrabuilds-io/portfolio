@@ -22,6 +22,7 @@ for (const app of readdirSync(path.join(root, "apps"))) {
     // The portfolio's "Pearl" mark (owner's pick, logo 02): pearl-white tile, graphite bracketed-serif "I",
     // drawn as a path so it needs no font. Also used by the page's avatar mark (home.css .me-avatar -> /icon.svg).
     // Two iOS-style variants that swap with the theme so the mark always contrasts with the page:
+    // Round badge (owner asked for a circle).
     //   light page -> "onyx" (dark tile, white I); dark page -> "pearl" (white tile, graphite I).
     const I = "M22.5 15.5H41.5V17.8C38.4 18 35.9 18.7 35.2 20.9V43.1C35.9 45.3 38.4 46 41.5 46.2V48.5H22.5V46.2C25.6 46 28.1 45.3 28.8 43.1V20.9C28.1 18.7 25.6 18 22.5 17.8Z";
     const defs = `<linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e6eb"/></linearGradient>
@@ -29,8 +30,8 @@ for (const app of readdirSync(path.join(root, "apps"))) {
     <linearGradient id="onyx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3b41"/><stop offset="1" stop-color="#0f0f12"/></linearGradient>
     <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdce2"/></linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
-    const pearl = `<g class="pearl"><rect width="64" height="64" rx="14.3" fill="url(#pearl)"/><rect x=".5" y=".5" width="63" height="63" rx="13.8" fill="none" stroke="#000" stroke-opacity=".08"/><path fill="url(#ink)" d="${I}"/></g>`;
-    const onyx = `<g class="onyx"><rect width="64" height="64" rx="14.3" fill="url(#onyx)"/><rect width="64" height="64" rx="14.3" fill="url(#sheen)"/><rect x=".5" y=".5" width="63" height="63" rx="13.8" fill="none" stroke="#fff" stroke-opacity=".1"/><path fill="url(#snow)" d="${I}"/></g>`;
+    const pearl = `<g class="pearl"><circle cx="32" cy="32" r="32" fill="url(#pearl)"/><circle cx="32" cy="32" r="31.5" fill="none" stroke="#000" stroke-opacity=".08"/><path fill="url(#ink)" d="${I}"/></g>`;
+    const onyx = `<g class="onyx"><circle cx="32" cy="32" r="32" fill="url(#onyx)"/><circle cx="32" cy="32" r="32" fill="url(#sheen)"/><circle cx="32" cy="32" r="31.5" fill="none" stroke="#fff" stroke-opacity=".1"/><path fill="url(#snow)" d="${I}"/></g>`;
     const svgOf = (body, style = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${style}
   <defs>
     ${defs}

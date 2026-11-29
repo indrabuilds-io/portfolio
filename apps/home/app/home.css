@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 /* Avatar */
 /* The Indra mark, iOS style: onyx (dark tile, white I) on light pages, pearl (white tile, dark I) on dark pages.
    Files come from scripts/make-icons.mjs. The letter stays in the HTML for text-only readers but is not painted. */
-.me-avatar { width: 52px; height: 52px; border-radius: 22.3%; display: grid; place-items: center; color: transparent; font-weight: 700; font-size: 20px; background: url("/mark-onyx.svg") center / cover no-repeat; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 8px 18px -8px rgb(0 0 0 / .28); flex: none; user-select: none; }
+.me-avatar { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: transparent; font-weight: 700; font-size: 20px; background: url("/mark-onyx.svg") center / cover no-repeat; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 8px 18px -8px rgb(0 0 0 / .28); flex: none; user-select: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .me-avatar { background-image: url("/mark-pearl.svg"); } }
 :root[data-theme="dark"] .me-avatar { background-image: url("/mark-pearl.svg"); }
 .me-sm { width: 30px; height: 30px; font-size: 14px; }
@@ -460,7 +460,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 /* CV Pro + iOS touches (screen only; print keeps the plain professional sheet) */
 @media screen {
   .pro-head { align-items: center; }
-  .pro-avatar { width: 84px; height: 84px; border-radius: 22.3%; font-size: 34px; }
+  .pro-avatar { width: 84px; height: 84px; border-radius: 50%; font-size: 34px; }
   .pro-id { flex: 1; min-width: 220px; }
   .pro-role { color: var(--accent-text); }
   @media (min-width: 761px) { .pro-contact { justify-items: end; } }
