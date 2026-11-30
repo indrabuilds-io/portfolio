@@ -24,9 +24,11 @@ const caps = ["Backend & APIs", "Database design", "Auth & security", "AI featur
 const flag = products.filter((p) => p.featured);
 const other = products.filter((p) => !p.featured);
 const stats = [["11", "Live products"], [String(facts.totals.tables), "Database tables"], [`${tests}`, "Automated tests"], ["11/11", "Working demos"]];
-const introA = "I build complete web products — data, server, interface and tests";
-const introB = "and ship new features 5× to 10× faster with AI-assisted development.";
-const intro = `${introA}, ${introB}`;
+// Owner wording (apps/home/lib/profile.ts): the tagline is the big line, the summary is the Profile paragraph.
+const cut = cv.tagline.indexOf(" integrate");
+const introA = cut > 0 ? cv.tagline.slice(0, cut) : cv.tagline;
+const introB = cut > 0 ? cv.tagline.slice(cut + 1) : "";
+const intro = cv.tagline;
 const firstSentence = (s) => s.split(/(?<=\.)\s/)[0];
 const appTests = (s) => facts.apps[s].e2e + facts.apps[s].unit;
 
@@ -37,34 +39,36 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;width:210mm;height:297mm;padding:15mm 15mm 12mm;font-family:"Segoe UI Variable Text","Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;font-size:9.4pt;line-height:1.45;color:#1d1d1f;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;width:210mm;height:297mm;padding:13mm 15mm 8mm;font-family:"Segoe UI Variable Text","Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;font-size:9.4pt;line-height:1.45;color:#1d1d1f;background:#fff;display:flex;flex-direction:column;overflow:hidden}
 .disp{font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Display",sans-serif}
 .top{display:flex;align-items:center;gap:14px}
 .top h1{margin:0;font-size:27pt;font-weight:650;letter-spacing:-.025em;line-height:1}
 .top .role{margin:6px 0 0;white-space:nowrap;font-size:10.5pt;color:#6e6e73;font-weight:450}
 .contact{margin-left:auto;text-align:right;font-size:8.6pt;color:#6e6e73;line-height:1.6;white-space:nowrap}
 .contact b{color:#1d1d1f;font-weight:550}
-.intro{margin:24px 0 0;font-size:13pt;line-height:1.38;font-weight:500;letter-spacing:-.012em;color:#1d1d1f;max-width:168mm}
+.intro{margin:18px 0 10px;font-size:12pt;line-height:1.38;font-weight:500;letter-spacing:-.012em;color:#1d1d1f;max-width:168mm}
 .intro span{color:#86868b}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 0}
+.sum{margin:0;font-size:9.1pt;line-height:1.55;color:#3a3a3c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
 .stat{background:#f5f5f7;border-radius:14px;padding:10px 13px 9px}
 .stat b{display:block;font-size:19pt;font-weight:650;letter-spacing:-.03em;line-height:1.05;color:#1d1d1f}
 .stat span{font-size:8pt;color:#6e6e73}
-h2{margin:24px 0 10px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#86868b}
+h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#86868b}
 .pills{display:flex;flex-wrap:wrap;gap:5px}
 .pill{border-radius:999px;padding:3px 10px;font-size:8.4pt;background:#f5f5f7;color:#1d1d1f}
 .pill.k{background:#1d1d1f;color:#fff}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.card{border:0.75px solid #e5e5ea;border-radius:16px;padding:14px 15px 13px;display:flex;flex-direction:column;gap:5px}
+.card{border:0.75px solid #e5e5ea;border-radius:16px;padding:12px 14px 11px;display:flex;flex-direction:column;gap:5px}
 .ch{display:flex;align-items:center;gap:9px}
 .dot{width:26px;height:26px;border-radius:8px;flex:none}
 .ch b{font-size:11pt;font-weight:620;letter-spacing:-.01em;display:block;line-height:1.15}
 .ch small{font-size:7.9pt;color:#86868b}
 .card p{margin:0;color:#3a3a3c;font-size:8.8pt}
 .sig{font-size:8.5pt;font-weight:550;color:#0066cc}
-.lnk{margin-top:auto;font-size:8pt;color:#86868b}
-.more{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-.m{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:0.75px solid #ececf0;gap:8px}
+.cf{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lnk{font-size:8pt;color:#86868b;white-space:nowrap}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:6px}
+.m{display:flex;justify-content:space-between;align-items:baseline;padding:5.5px 0;border-bottom:0.75px solid #ececf0;gap:8px}
 .m b{font-weight:580;font-size:9.2pt}.m span{color:#86868b;font-size:8.3pt;margin-left:5px}
 .m i{font-style:normal;color:#0066cc;font-size:8pt;white-space:nowrap}
 .end{margin-top:auto;margin-bottom:0;background:linear-gradient(180deg,#2a2a2f,#121215);color:#fff;border-radius:18px;padding:15px 18px;display:flex;align-items:center;gap:16px}
@@ -74,18 +78,19 @@ h2{margin:24px 0 10px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tr
 .foot{display:flex;justify-content:space-between;margin-top:8px;font-size:7.8pt;color:#86868b}
 </style></head><body>
 <header class="top">${mark}<div><h1 class="disp">${esc(profile.name)}</h1><p class="role">${esc(cv.headline)}</p></div>
-<div class="contact"><b>${esc(profile.email)}</b><br>${site}<br>${gh}${li ? `<br>${esc(li)}` : ""}<br>India · Remote, any time zone</div></header>
-<p class="intro disp">${esc(introA)} <span>— ${esc(introB)}</span></p>
+<div class="contact"><b>${esc(profile.email)}</b><br>${site}<br>${gh}${li ? `<br>${esc(li)}` : ""}<br>India · Remote, any time zone<br>Languages: ${esc(cv.languages.join(", "))}</div></header>
+<p class="intro disp">${esc(introA)} <span>${esc(introB)}</span></p>
+<h2>Profile</h2>
+<p class="sum">${esc(cv.summary)}</p>
 <section class="stats">${stats.map(([n, l]) => `<div class="stat"><b class="disp">${n}</b><span>${l}</span></div>`).join("")}</section>
 <h2>Skills</h2>
 <div class="pills">${coreStack.map((s) => `<span class="pill k">${esc(s)}</span>`).join("")}${caps.map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
 <h2>Flagship products</h2>
 <section class="cards">${flag.map((p) => `<div class="card"><div class="ch"><span class="dot" style="background:linear-gradient(135deg,${p.accent},${p.accent2})"></span><div><b class="disp">${esc(p.name)}</b><small>${esc(p.category)}</small></div></div>
-<p>${esc(firstSentence(p.short))}</p><span class="sig">✦ ${esc(p.signature.name)}</span><span class="lnk">${url(p.slug)} · ${appTests(p.slug)} tests</span></div>`).join("")}</section>
+<p>${esc(firstSentence(p.short))}</p><div class="cf"><span class="sig">✦ ${esc(p.signature.name)}</span><span class="lnk">${url(p.slug)}</span></div></div>`).join("")}</section>
 <h2>More products</h2>
 <section class="more">${other.map((p) => `<div class="m"><div><b>${esc(p.name)}</b><span>${esc(p.category)}</span></div><i>${url(p.slug)}</i></div>`).join("")}<div class="m"><div><b>Source code</b><span>All 11</span></div><i>${esc(repoShort)}</i></div></section>
 <section class="end"><div><h3 class="disp">${esc(cv.workWithMe.title)}</h3><p>${esc(cv.workWithMe.text)}</p></div><span class="mail">${esc(profile.email)}</span></section>
-<div class="foot"><span>Languages: ${esc(cv.languages.join(", "))}</span><span>Every product has a live demo at ${site}</span></div>
 </body></html>`;
 if (prev) writeFileSync(path.join(prev, "cv.html"), html);
 const { chromium } = createRequire(path.join(repo, "package.json"))("playwright");
@@ -105,14 +110,16 @@ const F = "Segoe UI";
 const t = (text, o = {}) => new TextRun({ text, font: F, ...o });
 const GREY = "6E6E73", LIGHT = "86868B", BLUE = "0066CC";
 const TAB = 9638;
-const H = (text) => new Paragraph({ keepNext: true, spacing: { before: 280, after: 100 }, children: [t(text.toUpperCase(), { bold: true, size: 16, color: LIGHT, characterSpacing: 30 })] });
+const H = (text) => new Paragraph({ keepNext: true, spacing: { before: 200, after: 80 }, children: [t(text.toUpperCase(), { bold: true, size: 16, color: LIGHT, characterSpacing: 30 })] });
 const P = (children, o = {}) => new Paragraph({ spacing: { after: 60 }, ...o, children });
 const row = (a, b, c) => P([t(a, { bold: true, size: 19 }), t(`   ${b}`, { size: 17, color: LIGHT }), t(`\t${c}`, { size: 17, color: BLUE })], { spacing: { after: 50 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] });
 const kids = [
   P([t(profile.name, { bold: true, size: 52 })], { spacing: { after: 40 } }),
   P([t(cv.headline, { size: 21, color: GREY })], { spacing: { after: 60 } }),
-  P([t([profile.email, site, gh, li, "India · Remote, any time zone"].filter(Boolean).join("   ·   "), { size: 17, color: GREY })], { spacing: { after: 200 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "E5E5EA", space: 8 } } }),
-  P([t(intro, { size: 24 })], { spacing: { after: 120 } }),
+  P([t([profile.email, site, gh, li, "India · Remote, any time zone", `Languages: ${cv.languages.join(", ")}`].filter(Boolean).join("   ·   "), { size: 17, color: GREY })], { spacing: { after: 200 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "E5E5EA", space: 8 } } }),
+  P([t(intro, { size: 24, bold: true })], { spacing: { after: 120 } }),
+  H("Profile"),
+  P([t(cv.summary, { size: 19, color: "3A3A3C" })], { spacing: { after: 120 } }),
   P([t(stats.map(([n, l]) => `${n} ${l.toLowerCase()}`).join("   ·   "), { bold: true, size: 19 })]),
   H("Skills"),
   P([t(coreStack.join("  ·  "), { bold: true, size: 19 })], { spacing: { after: 30 } }),
@@ -128,16 +135,15 @@ kids.push(H("More products"));
 for (const p of other) kids.push(row(p.name, p.category, url(p.slug)));
 kids.push(row("Source code", "All 11", repoShort));
 kids.push(H(cv.workWithMe.title), P([t(cv.workWithMe.text, { size: 19 })], { spacing: { after: 30 } }), P([t(profile.email, { bold: true, size: 19 })]));
-kids.push(H("Languages"), P([t(cv.languages.join(", "), { size: 19 })]));
 const doc = new Document({
   creator: profile.name, title: `${profile.name} CV`,
   styles: { default: { document: { run: { font: F, size: 19 } } } },
-  sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, bottom: 900, left: 1134, right: 1134 } } }, children: kids }],
+  sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 850, bottom: 700, left: 1134, right: 1134 } } }, children: kids }],
 });
 writeFileSync(path.join(out, "Indra-CV.docx"), await Packer.toBuffer(doc));
 
 // ---------- TXT ----------
-const L = [profile.name, cv.headline, [profile.email, site, gh, li, "India · Remote, any time zone"].filter(Boolean).join(" | "), "", intro, "", stats.map(([n, l]) => `${n} ${l.toLowerCase()}`).join(" · "), "",
+const L = [profile.name, cv.headline, [profile.email, site, gh, li, "India · Remote, any time zone"].filter(Boolean).join(" | "), "", intro, "", "PROFILE", cv.summary, "", stats.map(([n, l]) => `${n} ${l.toLowerCase()}`).join(" · "), "",
   "SKILLS", coreStack.join(", "), caps.join(", "), "", "FLAGSHIP PRODUCTS",
   ...flag.flatMap((p) => [`${p.name} (${p.category}) — ${url(p.slug)}`, firstSentence(p.short), `Signature: ${p.signature.name} · ${appTests(p.slug)} tests`, ""]),
   "MORE PRODUCTS", ...other.map((p) => `${p.name} (${p.category}) — ${url(p.slug)}`), `Source code — ${repoShort}`, "",
