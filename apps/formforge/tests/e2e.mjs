@@ -138,7 +138,10 @@ await step("builder: new blank form, add questions, live preview, save", async (
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await see("All changes saved");
   await page.reload();
-  if ((await page.getByLabel("Question 2 options").inputValue()) !== "Monday\nWednesday\nFriday") throw new Error("options not saved");
+  // Poll: on a slow machine the builder may still be hydrating right after reload. The message shows what was there.
+  const opts = page.getByLabel("Question 2 options");
+  await page.waitForFunction((el) => el?.value === "Monday\nWednesday\nFriday", await opts.elementHandle(), { timeout: 10000 })
+    .catch(async () => { throw new Error(`options not saved: ${JSON.stringify(await opts.inputValue())}`); });
   if ((await page.getByLabel("Form title").inputValue()) !== "Bug bash sign-up") throw new Error("title not saved");
 });
 

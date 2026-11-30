@@ -173,7 +173,7 @@ await step("now the sales order ships: stock goes down", async () => {
 await step("batches: received lot appears, shipping takes the earliest expiry", async () => {
   await onHand("Swiss Water Decaf 1 kg");
   const b = page.getByRole("region", { name: "Batches" });
-  await b.locator(".row", { hasText: "DEC-2611" }).getByText("18").waitFor(); // 20 received with lot DEC-2611, 2 shipped on SO-5002
+  await b.locator(".row", { hasText: "DEC-2611" }).getByText("18", { exact: true }).first().waitFor(); // exact: a date like "18 Dec" must not match; 20 received with lot DEC-2611, 2 shipped on SO-5002
   await onHand("Kenya AA 250 g");
   await page.getByRole("region", { name: "Batches" }).locator(".row", { hasText: "KEN-2610" }).getByText(/Expires soon/).first().waitFor(); // the lot is split across store and warehouse
   await shot("batches.png");

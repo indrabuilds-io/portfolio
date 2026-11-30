@@ -70,6 +70,8 @@ jobs:
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:${{ matrix.port }}/ && break; sleep 2; done
         working-directory: apps/${{ matrix.app }}
       - run: node apps/${{ matrix.app }}/tests/e2e.mjs http://localhost:${{ matrix.port }}
+        env:
+          P10_SKIP_DEMOS: ${{ matrix.app == 'home' && '1' || '' }} # one app per job: the other demos are not running here
       - run: node scripts/perf-budget.mjs http://localhost:${{ matrix.port }}
       - run: node scripts/e2e-command.mjs ${{ matrix.app }}
       - run: node scripts/e2e-help.mjs ${{ matrix.app }}
