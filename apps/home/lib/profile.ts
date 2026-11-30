@@ -94,6 +94,8 @@ export const cv = {
   /** Real user or business results only, each one you could prove if asked (plan Part 16.4). Empty = section hidden. */
   impact: [] as string[],
   education: [] as { title: string; place: string; period: string }[],
+  /** Expertise row (owner 2026-11-30): first on the CV page and the downloadable CV (scripts/make-cv-files.mjs). */
+  expertise: ["Full-Stack Development", "AI-Native Development", "Product Engineering", "AI Integrations", "Prompt Engineering", "RAG & AI Search", "SaaS Architecture"],
   languages: ["English"],
 };
 

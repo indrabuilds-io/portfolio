@@ -44,6 +44,7 @@ export default function CvPage() {
             </section>
             <section id="cv-skills">
               <h2>Skills</h2>
+              <div className="one-skill-row"><span className="one-label">Expertise</span><ul className="pro-tags" aria-label="Expertise">{cv.expertise.map((x) => <li key={x}>{x}</li>)}</ul></div>
               <div className="one-skill-row"><span className="one-label">Core stack</span><ul className="pro-tags" aria-label="Core">{coreStack.map((x) => <li key={x}>{x}</li>)}</ul></div>
               <div className="one-skill-row"><span className="one-label">Capabilities</span><ul className="one-caps" aria-label="Demonstrated">{capabilities.filter((c) => !coreStack.includes(c.name)).map((c) => <li key={c.name}>{c.name}</li>)}</ul></div>
             </section>
