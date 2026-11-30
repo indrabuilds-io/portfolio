@@ -31,6 +31,8 @@ const introB = cut > 0 ? cv.tagline.slice(cut + 1) : "";
 const intro = cv.tagline;
 const firstSentence = (s) => s.split(/(?<=\.)\s/)[0];
 const appTests = (s) => facts.apps[s].e2e + facts.apps[s].unit;
+// Each app's own iOS-style icon (apps/<app>/app/icon.svg, made by scripts/make-icons.mjs), embedded in the PDF.
+const appIcon = (slug) => `data:image/svg+xml;base64,${readFileSync(path.join(repo, "apps", slug, "app/icon.svg")).toString("base64")}`;
 
 // ---------- PDF ----------
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -39,18 +41,19 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;width:210mm;height:297mm;padding:13mm 15mm 8mm;font-family:"Segoe UI Variable Text","Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;font-size:9.4pt;line-height:1.45;color:#1d1d1f;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+body{margin:0;width:210mm;height:296mm;padding:13mm 15mm 8mm;font-family:"Segoe UI Variable Text","Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;font-size:9.4pt;line-height:1.45;color:#1d1d1f;background:#fff;display:flex;flex-direction:column;overflow:hidden}
 .disp{font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Display",sans-serif}
 .top{display:flex;align-items:center;gap:14px}
+.top>svg{flex:none}
 .top h1{margin:0;font-size:27pt;font-weight:650;letter-spacing:-.025em;line-height:1}
-.top .role{margin:6px 0 0;white-space:nowrap;font-size:10.5pt;color:#6e6e73;font-weight:450}
-.contact{margin-left:auto;text-align:right;font-size:8.6pt;color:#6e6e73;line-height:1.6;white-space:nowrap}
+.top .role{margin:6px 0 0;white-space:nowrap;font-size:10pt;color:#6e6e73;font-weight:450}
+.contact{margin-left:auto;text-align:right;font-size:8.2pt;color:#6e6e73;line-height:1.6;white-space:nowrap}
 .contact b{color:#1d1d1f;font-weight:550}
 .intro{margin:18px 0 10px;font-size:12pt;line-height:1.38;font-weight:500;letter-spacing:-.012em;color:#1d1d1f;max-width:168mm}
 .intro span{color:#86868b}
-.sum{margin:0;font-size:9.1pt;line-height:1.55;color:#3a3a3c}
+.sum{margin:0;font-size:9.1pt;line-height:1.5;color:#3a3a3c}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
-.stat{background:#f5f5f7;border-radius:14px;padding:10px 13px 9px}
+.stat{background:#f5f5f7;border-radius:14px;padding:8px 13px 7px}
 .stat b{display:block;font-size:19pt;font-weight:650;letter-spacing:-.03em;line-height:1.05;color:#1d1d1f}
 .stat span{font-size:8pt;color:#6e6e73}
 h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#86868b}
@@ -60,15 +63,15 @@ h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .card{border:0.75px solid #e5e5ea;border-radius:16px;padding:12px 14px 11px;display:flex;flex-direction:column;gap:5px}
 .ch{display:flex;align-items:center;gap:9px}
-.dot{width:26px;height:26px;border-radius:8px;flex:none}
+.ic{width:30px;height:30px;border-radius:7px;flex:none;box-shadow:0 1px 2px rgb(0 0 0 / .12),0 3px 8px -2px rgb(0 0 0 / .14)}
 .ch b{font-size:11pt;font-weight:620;letter-spacing:-.01em;display:block;line-height:1.15}
 .ch small{font-size:7.9pt;color:#86868b}
 .card p{margin:0;color:#3a3a3c;font-size:8.8pt}
 .sig{font-size:8.5pt;font-weight:550;color:#0066cc}
 .cf{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.lnk{font-size:8pt;color:#86868b;white-space:nowrap}
+.lnk{font-size:8.3pt;color:#0066cc;font-weight:500;white-space:nowrap}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:6px}
-.m{display:flex;justify-content:space-between;align-items:baseline;padding:5.5px 0;border-bottom:0.75px solid #ececf0;gap:8px}
+.m{display:flex;justify-content:space-between;align-items:baseline;padding:4.5px 0;border-bottom:0.75px solid #ececf0;gap:8px}
 .m b{font-weight:580;font-size:9.2pt}.m span{color:#86868b;font-size:8.3pt;margin-left:5px}
 .m i{font-style:normal;color:#0066cc;font-size:8pt;white-space:nowrap}
 .end{margin-top:auto;margin-bottom:0;background:linear-gradient(180deg,#2a2a2f,#121215);color:#fff;border-radius:18px;padding:15px 18px;display:flex;align-items:center;gap:16px}
@@ -78,7 +81,7 @@ h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 .foot{display:flex;justify-content:space-between;margin-top:8px;font-size:7.8pt;color:#86868b}
 </style></head><body>
 <header class="top">${mark}<div><h1 class="disp">${esc(profile.name)}</h1><p class="role">${esc(cv.headline)}</p></div>
-<div class="contact"><b>${esc(profile.email)}</b><br>${site}<br>${gh}${li ? `<br>${esc(li)}` : ""}<br>India · Remote, any time zone<br>Languages: ${esc(cv.languages.join(", "))}</div></header>
+<div class="contact"><b>${esc(profile.email)}</b><br>${site}<br>${gh}${li ? `<br>${esc(li)}` : ""}<br>India · Remote, any time zone · ${esc(cv.languages.join(", "))}</div></header>
 <p class="intro disp">${esc(introA)} <span>${esc(introB)}</span></p>
 <h2>Profile</h2>
 <p class="sum">${esc(cv.summary)}</p>
@@ -86,7 +89,7 @@ h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 <h2>Skills</h2>
 <div class="pills">${coreStack.map((s) => `<span class="pill k">${esc(s)}</span>`).join("")}${caps.map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
 <h2>Flagship products</h2>
-<section class="cards">${flag.map((p) => `<div class="card"><div class="ch"><span class="dot" style="background:linear-gradient(135deg,${p.accent},${p.accent2})"></span><div><b class="disp">${esc(p.name)}</b><small>${esc(p.category)}</small></div></div>
+<section class="cards">${flag.map((p) => `<div class="card"><div class="ch"><img class="ic" alt="" src="${appIcon(p.slug)}"><div><b class="disp">${esc(p.name)}</b><small>${esc(p.category)}</small></div></div>
 <p>${esc(firstSentence(p.short))}</p><div class="cf"><span class="sig">✦ ${esc(p.signature.name)}</span><span class="lnk">${url(p.slug)}</span></div></div>`).join("")}</section>
 <h2>More products</h2>
 <section class="more">${other.map((p) => `<div class="m"><div><b>${esc(p.name)}</b><span>${esc(p.category)}</span></div><i>${url(p.slug)}</i></div>`).join("")}<div class="m"><div><b>Source code</b><span>All 11</span></div><i>${esc(repoShort)}</i></div></section>
@@ -98,7 +101,10 @@ const browser = await chromium.launch({ channel: "chrome" });
 const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
 await page.setContent(html, { waitUntil: "load" });
 await page.pdf({ path: path.join(out, "Indra-CV.pdf"), width: "210mm", height: "297mm", printBackground: true, preferCSSPageSize: true });
+await page.emulateMedia({ media: "print" });
 const overflow = await page.evaluate(() => document.body.scrollHeight - document.body.clientHeight);
+const pdfPages = Number(/\/Count (\d+)/.exec(readFileSync(path.join(out, "Indra-CV.pdf"), "latin1"))?.[1]);
+console.log("pdf pages:", pdfPages, pdfPages === 1 ? "" : "  <-- must be 1: tighten the layout");
 if (prev) await page.screenshot({ path: path.join(prev, "preview.png") });
 await browser.close();
 console.log("overflow px:", overflow);
