@@ -66,7 +66,7 @@ jobs:
       - run: npx playwright install --with-deps chromium-headless-shell
       - name: Start the production build on a fresh embedded database
         run: |
-          node scripts/dev.mjs ${{ matrix.app }} ${{ matrix.port }} --prod > server.log 2>&1 &
+          node ../../scripts/dev.mjs ${{ matrix.app }} ${{ matrix.port }} --prod > server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:${{ matrix.port }}/ && break; sleep 2; done
         working-directory: apps/${{ matrix.app }}
       - run: node apps/${{ matrix.app }}/tests/e2e.mjs http://localhost:${{ matrix.port }}
