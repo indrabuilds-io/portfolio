@@ -20,7 +20,7 @@ const tests = facts.totals.e2e + facts.totals.unit;
 const gh = profile.github.replace(/^https?:\/\//, "");
 const li = profile.linkedin ? profile.linkedin.replace(/^https?:\/\/(www\.)?/, "") : "";
 const repoShort = profile.repo.replace(/^https?:\/\//, "");
-const caps = ["Full-Stack Development", "AI-Native Development", "AI Integrations", "Backend & APIs", "Database design", "Auth & security", "Automated testing", "CI/CD", "Accessible UI"];
+const caps = ["Full-Stack Development", "AI-Native Development", "Product Engineering", "AI Integrations", "Prompt Engineering", "RAG & AI Search", "SaaS Architecture", "Backend & APIs", "Database design", "Auth & security", "Automated testing", "CI/CD", "Accessible UI"];
 const flag = products.filter((p) => p.featured);
 const other = products.filter((p) => !p.featured);
 const stats = [["11", "Live products"], [String(facts.totals.tables), "Database tables"], [`${tests}`, "Automated tests"], ["11/11", "Working demos"]];
@@ -87,7 +87,7 @@ h2{margin:14px 0 7px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 <p class="sum">${esc(cv.summary)}</p>
 <section class="stats">${stats.map(([n, l]) => `<div class="stat"><b class="disp">${n}</b><span>${l}</span></div>`).join("")}</section>
 <h2>Skills</h2>
-<div class="pills">${[...caps.slice(0, 3), ...coreStack, ...caps.slice(3)].map((s) => `<span class="pill k">${esc(s)}</span>`).join("")}</div>
+<div class="pills">${[...caps.slice(0, 7), ...coreStack, ...caps.slice(7)].map((s) => `<span class="pill k">${esc(s)}</span>`).join("")}</div>
 <h2>Flagship products</h2>
 <section class="cards">${flag.map((p) => `<div class="card"><div class="ch"><img class="ic" alt="" src="${appIcon(p.slug)}"><div><b class="disp">${esc(p.name)}</b><small>${esc(p.category)}</small></div></div>
 <p>${esc(firstSentence(p.short))}</p><div class="cf"><span class="sig">✦ ${esc(p.signature.name)}</span><span class="lnk">${url(p.slug)}</span></div></div>`).join("")}</section>
