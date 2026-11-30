@@ -568,7 +568,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .cv-nav-list li:nth-child(3) .cv-nav-ic { background: #ff9500; }
 .cv-nav-list li:nth-child(4) .cv-nav-ic { background: #34c759; }
 .cv-nav-list li:nth-child(5) .cv-nav-ic { background: #ff2d55; }
+.cv-nav-print { display: grid; gap: 6px; justify-items: center; }
 .cv-nav-print .btn { width: 100%; justify-content: center; }
+.cv-nav-word { font-size: 12.5px; font-weight: 500; color: var(--accent-text); padding: 2px 6px; border-radius: 6px; }
+.cv-nav-word:hover { text-decoration: underline; }
 @media (max-width: 980px) {
   .cv-layout { grid-template-columns: 1fr; gap: 14px; }
   .cv-nav { top: 64px; z-index: 5; grid-template-columns: 1fr; gap: 8px; padding: 8px 0; background: color-mix(in oklab, var(--bg) 92%, transparent); backdrop-filter: blur(12px); }

@@ -187,11 +187,18 @@ await step("CV page: one printable page from the same facts", async () => {
   if ((await cv.getByLabel("Other projects").locator(".cv-item").count()) !== 7) throw new Error("CV should list 7 other projects");
   if (await cv.getByText("Verified impact").count()) throw new Error("empty impact section shown");
   if (await cv.getByText("Experience", { exact: true }).count()) throw new Error("empty experience section shown");
-  await page.getByRole("button", { name: "Print or save as PDF" }).waitFor();
+  // The CV downloads as the 1-page PDF and as Word (made by scripts/make-cv-files.mjs), served by this site.
+  const pdfLink = page.getByRole("link", { name: "Download CV (PDF)" });
+  await pdfLink.waitFor();
+  for (const [name, type] of [["Download CV (PDF)", "application/pdf"], ["or Word (.docx)", "officedocument.wordprocessingml"]]) {
+    const href = await page.getByRole("link", { name }).getAttribute("href");
+    const r = await page.request.get(new URL(href, base).href);
+    if (!r.ok() || !(r.headers()["content-type"] ?? "").includes(type) || (await r.body()).length < 5000) throw new Error(`${name}: ${r.status()} ${r.headers()["content-type"]}`);
+  }
   await shot("cv.png");
   await page.emulateMedia({ media: "print" });
   if (await page.locator(".site-nav").isVisible()) throw new Error("navigation prints");
-  if (await page.getByRole("button", { name: "Print or save as PDF" }).isVisible()) throw new Error("print button prints");
+  if (await pdfLink.isVisible()) throw new Error("download button prints");
   await page.emulateMedia({ media: "screen" });
 });
 

@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@p10/core/ui/icons.tsx";
-import { PrintButton } from "@/components/contact.tsx";
 
 const ITEMS = [
   { id: "cv-profile", label: "Profile", icon: "users" },
@@ -60,7 +59,10 @@ export function CvNav() {
           </li>
         ))}
       </ul>
-      <div className="cv-nav-print"><PrintButton /></div>
+      <div className="cv-nav-print">
+        <a href="/Indra-CV.pdf" download className="btn btn-primary"><Icon name="download" size={16} /> Download CV (PDF)</a>
+        <a href="/Indra-CV.docx" download className="cv-nav-word">or Word (.docx)</a>
+      </div>
     </nav>
   );
 }

@@ -32,7 +32,3 @@ export function ContactForm({ email }: { email: string }) {
     </form>
   );
 }
-
-export function PrintButton() {
-  return <button type="button" className="btn btn-primary no-print" onClick={() => window.print()}><Icon name="download" size={16} /> Print or save as PDF</button>;
-}
