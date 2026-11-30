@@ -9,7 +9,9 @@ import type { Answers, Field } from "./fields.ts";
 /** Per-form delivery settings: signed webhooks, notification emails, and how long answers are kept. */
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const devLocal = () => process.env.NODE_ENV !== "production";
+// Local webhook addresses (localhost) are allowed only in development, or when CI tests the production build with its
+// own throwaway receiver (FF_TEST_LOCAL_WEBHOOKS=1, set only in .github/workflows/ci.yml — never on the live site).
+const devLocal = () => process.env.NODE_ENV !== "production" || process.env.FF_TEST_LOCAL_WEBHOOKS === "1";
 export const newSecret = () => `whsec_${randomBytes(24).toString("base64url")}`;
 
 type FormLite = { id: string; workspace_id: string; title: string; fields: Field[]; webhook_url: string; webhook_secret: string; notify_emails: string[] };

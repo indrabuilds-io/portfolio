@@ -69,6 +69,8 @@ jobs:
           node ../../scripts/dev.mjs ${{ matrix.app }} ${{ matrix.port }} --prod > server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:${{ matrix.port }}/ && break; sleep 2; done
         working-directory: apps/${{ matrix.app }}
+        env:
+          FF_TEST_LOCAL_WEBHOOKS: "1" # FormForge test webhooks go to a receiver on this runner (localhost)
       - run: node apps/${{ matrix.app }}/tests/e2e.mjs http://localhost:${{ matrix.port }}
         env:
           P10_SKIP_DEMOS: ${{ matrix.app == 'home' && '1' || '' }} # one app per job: the other demos are not running here
