@@ -72,9 +72,9 @@ tfoot td { border-top: 1px solid var(--line); }
 .trend-falling { background: color-mix(in oklab, var(--warn) 18%, var(--surface)); color: light-dark(#8a5a00, #fbbf24); }
 .trend-new { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--accent-text); }
 .trend-steady, .trend-no-sales { background: var(--surface-2); color: var(--text-2); }
-.bars { display: block; }
-.bars rect { fill: color-mix(in oklab, var(--accent) 70%, var(--surface)); }
-.bars rect.now { fill: color-mix(in oklab, var(--accent) 30%, var(--surface)); }
+svg.bars { display: block; }
+svg.bars rect { fill: color-mix(in oklab, var(--accent) 70%, var(--surface)); }
+svg.bars rect.now { fill: color-mix(in oklab, var(--accent) 30%, var(--surface)); }
 .variant-row td:first-child { padding-left: 34px; }
 
 /* U5: suppliers on the way + stock counts */
