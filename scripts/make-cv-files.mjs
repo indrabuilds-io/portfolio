@@ -116,7 +116,7 @@ const F = "Segoe UI";
 const t = (text, o = {}) => new TextRun({ text, font: F, ...o });
 const GREY = "6E6E73", LIGHT = "86868B", BLUE = "0066CC";
 const TAB = 9638;
-const H = (text) => new Paragraph({ keepNext: true, spacing: { before: 200, after: 80 }, children: [t(text.toUpperCase(), { bold: true, size: 16, color: LIGHT, characterSpacing: 30 })] });
+const H = (text) => new Paragraph({ keepNext: true, spacing: { before: 170, after: 70 }, children: [t(text.toUpperCase(), { bold: true, size: 16, color: LIGHT, characterSpacing: 30 })] });
 const P = (children, o = {}) => new Paragraph({ spacing: { after: 60 }, ...o, children });
 const row = (a, b, c) => P([t(a, { bold: true, size: 19 }), t(`   ${b}`, { size: 17, color: LIGHT }), t(`\t${c}`, { size: 17, color: BLUE })], { spacing: { after: 50 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] });
 const kids = [
@@ -133,9 +133,9 @@ const kids = [
   H("Flagship products"),
 ];
 for (const p of flag) {
-  kids.push(P([t(p.name, { bold: true, size: 22 }), t(`   ${p.category}`, { size: 17, color: LIGHT }), t(`\t${url(p.slug)}`, { size: 17, color: BLUE })], { keepNext: true, spacing: { before: 100, after: 20 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] }));
+  kids.push(P([t(p.name, { bold: true, size: 22 }), t(`   ${p.category}`, { size: 17, color: LIGHT }), t(`\t${url(p.slug)}`, { size: 17, color: BLUE })], { keepNext: true, spacing: { before: 60, after: 10 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] }));
   kids.push(P([t(firstSentence(p.short), { size: 19, color: "3A3A3C" })], { keepNext: true, spacing: { after: 20 } }));
-  kids.push(P([t(`✦ ${p.signature.name}`, { size: 18, bold: true, color: BLUE }), t(`   ·   ${appTests(p.slug)} tests`, { size: 17, color: LIGHT })], { spacing: { after: 80 } }));
+  kids.push(P([t(`✦ ${p.signature.name}`, { size: 18, bold: true, color: BLUE }), t(`   ·   ${appTests(p.slug)} tests`, { size: 17, color: LIGHT })], { spacing: { after: 40 } }));
 }
 kids.push(H("More products"));
 for (const p of other) kids.push(row(p.name, p.category, url(p.slug)));
