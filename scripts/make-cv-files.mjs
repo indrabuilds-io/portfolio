@@ -128,8 +128,7 @@ const kids = [
   P([t(cv.summary, { size: 19, color: "3A3A3C" })], { spacing: { after: 120 } }),
   P([t(stats.map(([n, l]) => `${n} ${l.toLowerCase()}`).join("   ·   "), { bold: true, size: 19 })]),
   H("Skills"),
-  P([t(coreStack.join("  ·  "), { bold: true, size: 19 })], { spacing: { after: 30 } }),
-  P([t(caps.join("  ·  "), { size: 19, color: GREY })]),
+  P([t([...caps.slice(0, 7), ...coreStack, ...caps.slice(7)].join("  ·  "), { size: 19 })]),
   H("Flagship products"),
 ];
 for (const p of flag) {
@@ -140,7 +139,7 @@ for (const p of flag) {
 kids.push(H("More products"));
 for (const p of other) kids.push(row(p.name, p.category, url(p.slug)));
 kids.push(row("Source code", "All 11", repoShort));
-kids.push(H(cv.workWithMe.title), P([t(cv.workWithMe.text, { size: 19 })], { spacing: { after: 30 } }), P([t(profile.email, { bold: true, size: 19 })]));
+kids.push(H(cv.workWithMe.title), P([t(`${cv.workWithMe.text}  `, { size: 19 }), t(profile.email, { bold: true, size: 19 })]));
 const doc = new Document({
   creator: profile.name, title: `${profile.name} CV`,
   styles: { default: { document: { run: { font: F, size: 19 } } } },
