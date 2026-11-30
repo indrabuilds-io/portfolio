@@ -46,8 +46,9 @@ body{margin:0;width:210mm;height:296mm;padding:13mm 15mm 8mm;font-family:"Segoe 
 .top{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:0.75px solid #d2d2d7}
 .top>svg{flex:none}
 .top h1{margin:0;font-size:27pt;font-weight:650;letter-spacing:-.025em;line-height:1}
-.top .role{margin:6px 0 0;white-space:nowrap;font-size:10pt;color:#6e6e73;font-weight:450}
-.contact{margin-left:auto;text-align:right;font-size:8.2pt;color:#6e6e73;line-height:1.6;white-space:nowrap}
+.top .role{margin:6px 0 0;white-space:nowrap;font-size:10pt;color:#3a3a3c;font-weight:500}
+.contact{margin-left:auto;text-align:right;font-size:8.2pt;color:#3a3a3c;line-height:1.6;white-space:nowrap}
+a{color:inherit;text-decoration:none}
 .contact b{color:#1d1d1f;font-weight:550}
 .intro{margin:14px 0 8px;font-size:12pt;line-height:1.38;font-weight:500;letter-spacing:-.012em;color:#1d1d1f;max-width:168mm}
 .intro span{color:#86868b}
@@ -55,8 +56,8 @@ body{margin:0;width:210mm;height:296mm;padding:13mm 15mm 8mm;font-family:"Segoe 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
 .stat{background:#f5f5f7;border-radius:14px;padding:7px 13px 6px}
 .stat b{display:block;font-size:19pt;font-weight:650;letter-spacing:-.03em;line-height:1.05;color:#1d1d1f}
-.stat span{font-size:8pt;color:#6e6e73}
-h2{margin:14px 0 7px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#86868b}
+.stat span{font-size:8pt;color:#48484a}
+h2{margin:14px 0 7px;font-size:8pt;font-weight:650;letter-spacing:.11em;text-transform:uppercase;color:#3a3a3c}
 .pills{display:flex;flex-wrap:wrap;gap:5px}
 .pill{border-radius:999px;padding:3px 10px;font-size:8.4pt;background:#f5f5f7;color:#1d1d1f}
 .pill.k{background:#1d1d1f;color:#fff}
@@ -65,14 +66,14 @@ h2{margin:14px 0 7px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 .ch{display:flex;align-items:center;gap:9px}
 .ic{width:30px;height:30px;border-radius:7px;flex:none;box-shadow:0 1px 2px rgb(0 0 0 / .12),0 3px 8px -2px rgb(0 0 0 / .14)}
 .ch b{font-size:11pt;font-weight:620;letter-spacing:-.01em;display:block;line-height:1.15}
-.ch small{font-size:7.9pt;color:#86868b}
+.ch small{font-size:7.9pt;color:#636366}
 .card p{margin:0;color:#3a3a3c;font-size:8.8pt}
 .sig{font-size:8.5pt;font-weight:550;color:#0066cc}
 .cf{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .lnk{font-size:8.3pt;color:#0066cc;font-weight:500;white-space:nowrap}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:6px}
 .m{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:0.75px solid #ececf0;gap:8px}
-.m b{font-weight:580;font-size:9.2pt}.m span{color:#86868b;font-size:8.3pt;margin-left:5px}
+.m b{font-weight:580;font-size:9.2pt}.m span{color:#636366;font-size:8.3pt;margin-left:5px}
 .m i{font-style:normal;color:#0066cc;font-size:8pt;white-space:nowrap}
 .end{margin-top:auto;margin-bottom:0;background:linear-gradient(180deg,#2a2a2f,#121215);color:#fff;border-radius:18px;padding:15px 18px;display:flex;align-items:center;gap:16px}
 .end h3{margin:0;font-size:12.5pt;font-weight:620;letter-spacing:-.01em}
@@ -81,7 +82,7 @@ h2{margin:14px 0 7px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 .foot{display:flex;justify-content:space-between;margin-top:8px;font-size:7.8pt;color:#86868b}
 </style></head><body>
 <header class="top">${mark}<div><h1 class="disp">${esc(profile.name)}</h1><p class="role">${esc(cv.headline)}</p></div>
-<div class="contact"><b>${esc(profile.email)}</b><br>${site}<br>${gh}${li ? `<br>${esc(li)}` : ""}<br>India · Remote, any time zone · ${esc(cv.languages.join(", "))}</div></header>
+<div class="contact"><b><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></b><br><a href="https://${site}">${site}</a><br><a href="${esc(profile.github)}">${gh}</a>${li ? `<br><a href="${esc(profile.linkedin)}">${esc(li)}</a>` : ""}<br>India · Remote, any time zone · ${esc(cv.languages.join(", "))}</div></header>
 <p class="intro disp">${esc(introA)} <span>${esc(introB)}</span></p>
 <h2>Profile</h2>
 <p class="sum">${esc(cv.summary)}</p>
@@ -90,10 +91,10 @@ h2{margin:14px 0 7px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 <div class="pills">${[...caps.slice(0, 7), ...coreStack, ...caps.slice(7)].map((s) => `<span class="pill k">${esc(s)}</span>`).join("")}</div>
 <h2>Flagship products</h2>
 <section class="cards">${flag.map((p) => `<div class="card"><div class="ch"><img class="ic" alt="" src="${appIcon(p.slug)}"><div><b class="disp">${esc(p.name)}</b><small>${esc(p.category)}</small></div></div>
-<p>${esc(firstSentence(p.short))}</p><div class="cf"><span class="sig">✦ ${esc(p.signature.name)}</span><span class="lnk">${url(p.slug)}</span></div></div>`).join("")}</section>
+<p>${esc(firstSentence(p.short))}</p><div class="cf"><span class="sig">✦ ${esc(p.signature.name)}</span><a class="lnk" href="https://${url(p.slug)}">${url(p.slug)}</a></div></div>`).join("")}</section>
 <h2>More products</h2>
-<section class="more">${other.map((p) => `<div class="m"><div><b>${esc(p.name)}</b><span>${esc(p.category)}</span></div><i>${url(p.slug)}</i></div>`).join("")}<div class="m"><div><b>Source code</b><span>All 11</span></div><i>${esc(repoShort)}</i></div></section>
-<section class="end"><div><h3 class="disp">${esc(cv.workWithMe.title)}</h3><p>${esc(cv.workWithMe.text)}</p></div><span class="mail">${esc(profile.email)}</span></section>
+<section class="more">${other.map((p) => `<div class="m"><div><b>${esc(p.name)}</b><span>${esc(p.category)}</span></div><i><a href="https://${url(p.slug)}">${url(p.slug)}</a></i></div>`).join("")}<div class="m"><div><b>Source code</b><span>All 11</span></div><i><a href="${esc(profile.repo)}">${esc(repoShort)}</a></i></div></section>
+<section class="end"><div><h3 class="disp">${esc(cv.workWithMe.title)}</h3><p>${esc(cv.workWithMe.text)}</p></div><a class="mail" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></section>
 </body></html>`;
 if (prev) writeFileSync(path.join(prev, "cv.html"), html);
 const { chromium } = createRequire(path.join(repo, "package.json"))("playwright");
@@ -111,18 +112,24 @@ console.log("overflow px:", overflow);
 
 // ---------- DOCX (same words, simple clean layout that job sites read well) ----------
 const d = createRequire(path.join(repo, "package.json"))("docx");
-const { Document, Packer, Paragraph, TextRun, TabStopType, BorderStyle } = d;
+const { Document, Packer, Paragraph, TextRun, TabStopType, BorderStyle, ExternalHyperlink } = d;
 const F = "Segoe UI";
 const t = (text, o = {}) => new TextRun({ text, font: F, ...o });
-const GREY = "6E6E73", LIGHT = "86868B", BLUE = "0066CC";
+const GREY = "3A3A3C", LIGHT = "636366", BLUE = "0066CC";
 const TAB = 9638;
-const H = (text) => new Paragraph({ keepNext: true, spacing: { before: 170, after: 70 }, children: [t(text.toUpperCase(), { bold: true, size: 16, color: LIGHT, characterSpacing: 30 })] });
+/** A clickable link (opens on click in Word, PDF viewers and job sites that keep links). */
+const A = (text, link, o = {}) => new ExternalHyperlink({ link, children: [t(text, o)] });
+const web = (host) => `https://${host}`;
+const H = (text) => new Paragraph({ keepNext: true, spacing: { before: 170, after: 70 }, children: [t(text.toUpperCase(), { bold: true, size: 16, color: GREY, characterSpacing: 30 })] });
 const P = (children, o = {}) => new Paragraph({ spacing: { after: 60 }, ...o, children });
-const row = (a, b, c) => P([t(a, { bold: true, size: 19 }), t(`   ${b}`, { size: 17, color: LIGHT }), t(`\t${c}`, { size: 17, color: BLUE })], { spacing: { after: 50 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] });
+const row = (a, b, c, link) => P([t(a, { bold: true, size: 19 }), t(`   ${b}`, { size: 17, color: LIGHT }), t("\t"), A(c, link, { size: 17, color: BLUE })], { spacing: { after: 50 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] });
+const dot = () => t("   ·   ", { size: 17, color: GREY });
 const kids = [
   P([t(profile.name, { bold: true, size: 52 })], { spacing: { after: 40 } }),
   P([t(cv.headline, { size: 21, color: GREY })], { spacing: { after: 60 } }),
-  P([t([profile.email, site, gh, li, "India · Remote, any time zone", `Languages: ${cv.languages.join(", ")}`].filter(Boolean).join("   ·   "), { size: 17, color: GREY })], { spacing: { after: 200 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "E5E5EA", space: 8 } } }),
+  P([A(profile.email, `mailto:${profile.email}`, { size: 17, color: GREY }), dot(), A(site, web(site), { size: 17, color: GREY }), dot(), A(gh, profile.github, { size: 17, color: GREY }),
+    ...(li ? [dot(), A(li, profile.linkedin, { size: 17, color: GREY })] : []), dot(), t(`India · Remote, any time zone   ·   Languages: ${cv.languages.join(", ")}`, { size: 17, color: GREY })],
+    { spacing: { after: 200 }, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: "D2D2D7", space: 8 } } }),
   P([t(intro, { size: 24, bold: true })], { spacing: { after: 120 } }),
   H("Profile"),
   P([t(cv.summary, { size: 19, color: "3A3A3C" })], { spacing: { after: 120 } }),
@@ -132,14 +139,14 @@ const kids = [
   H("Flagship products"),
 ];
 for (const p of flag) {
-  kids.push(P([t(p.name, { bold: true, size: 22 }), t(`   ${p.category}`, { size: 17, color: LIGHT }), t(`\t${url(p.slug)}`, { size: 17, color: BLUE })], { keepNext: true, spacing: { before: 60, after: 10 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] }));
+  kids.push(P([t(p.name, { bold: true, size: 22 }), t(`   ${p.category}`, { size: 17, color: LIGHT }), t("\t"), A(url(p.slug), web(url(p.slug)), { size: 17, color: BLUE })], { keepNext: true, spacing: { before: 60, after: 10 }, tabStops: [{ type: TabStopType.RIGHT, position: TAB }] }));
   kids.push(P([t(firstSentence(p.short), { size: 19, color: "3A3A3C" })], { keepNext: true, spacing: { after: 20 } }));
   kids.push(P([t(`✦ ${p.signature.name}`, { size: 18, bold: true, color: BLUE }), t(`   ·   ${appTests(p.slug)} tests`, { size: 17, color: LIGHT })], { spacing: { after: 40 } }));
 }
 kids.push(H("More products"));
-for (const p of other) kids.push(row(p.name, p.category, url(p.slug)));
-kids.push(row("Source code", "All 11", repoShort));
-kids.push(H(cv.workWithMe.title), P([t(`${cv.workWithMe.text}  `, { size: 19 }), t(profile.email, { bold: true, size: 19 })]));
+for (const p of other) kids.push(row(p.name, p.category, url(p.slug), web(url(p.slug))));
+kids.push(row("Source code", "All 11", repoShort, profile.repo));
+kids.push(H(cv.workWithMe.title), P([t(`${cv.workWithMe.text}  `, { size: 19 }), A(profile.email, `mailto:${profile.email}`, { bold: true, size: 19 })]));
 const doc = new Document({
   creator: profile.name, title: `${profile.name} CV`,
   styles: { default: { document: { run: { font: F, size: 19 } } } },
