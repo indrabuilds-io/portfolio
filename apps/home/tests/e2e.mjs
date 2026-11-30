@@ -187,6 +187,9 @@ await step("CV page: one printable page from the same facts", async () => {
   if ((await cv.getByLabel("Other projects").locator(".cv-item").count()) !== 7) throw new Error("CV should list 7 other projects");
   if (await cv.getByText("Verified impact").count()) throw new Error("empty impact section shown");
   if (await cv.getByText("Experience", { exact: true }).count()) throw new Error("empty experience section shown");
+  // Contact web addresses open in a new tab (GitHub always; the portfolio address once it is set).
+  const contact = await cv.locator(".pro-contact a").evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href"), target: a.target })));
+  if (!contact.some((c) => c.href?.includes("github.com")) || contact.some((c) => !c.href?.startsWith("mailto:") && c.target !== "_blank")) throw new Error(`CV contact links: ${JSON.stringify(contact)}`);
   // The CV downloads as the 1-page PDF and as Word (made by scripts/make-cv-files.mjs), served by this site.
   const pdfLink = page.getByRole("link", { name: "Download CV (PDF)" });
   await pdfLink.waitFor();

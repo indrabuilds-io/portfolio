@@ -10,7 +10,14 @@ export const metadata = { title: `CV · ${profile.name}` };
 
 /** A one-page CV built from the same facts as the site. Sections without content are left out. */
 export default function CvPage() {
-  const links = [profile.site && `Portfolio: ${profile.site.replace(/^https?:\/\//, "")}`, profile.email && `Email: ${profile.email}`, profile.github && `GitHub: ${profile.github}`, profile.linkedin && `LinkedIn: ${profile.linkedin}`].filter(Boolean);
+  // Contact pills: every web address is a link that opens in a new tab; the email opens the mail app.
+  const short = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const links = [
+    profile.site && { label: "Portfolio", text: short(profile.site), href: profile.site },
+    profile.email && { label: "Email", text: profile.email, href: `mailto:${profile.email}` },
+    profile.github && { label: "GitHub", text: short(profile.github), href: profile.github },
+    profile.linkedin && { label: "LinkedIn", text: short(profile.linkedin), href: profile.linkedin },
+  ].filter((x): x is { label: string; text: string; href: string } => !!x);
   const flagships = products.filter((p) => p.featured);
   const others = products.filter((p) => !p.featured);
   const where = (p: (typeof products)[number]) => {
@@ -30,7 +37,17 @@ export default function CvPage() {
               <h1>{profile.name}</h1>
               <p className="pro-role">{cv.headline}</p>
             </div>
-            <ul className="pro-contact">{[cv.location, ...links].map((x) => <li key={String(x)}>{x}</li>)}</ul>
+            <ul className="pro-contact">
+              <li>{cv.location}</li>
+              {links.map((l) => (
+                <li key={l.label}>
+                  {l.label}:{" "}
+                  {l.href.startsWith("mailto:")
+                    ? <a href={l.href} className="pro-contact-link">{l.text}</a>
+                    : <a href={l.href} target="_blank" rel="noopener" className="pro-contact-link">{l.text}</a>}
+                </li>
+              ))}
+            </ul>
           </header>
           <div className="pro-one">
             <section id="cv-profile"><h2>Profile</h2><p className="pro-summary">{cv.summary}</p><p className="pro-tagline">{cv.tagline}</p></section>
