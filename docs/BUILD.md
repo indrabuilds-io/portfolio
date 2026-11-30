@@ -39,7 +39,7 @@ Spend guard: 20 AI calls per workspace per hour, 300 per server per day. User te
 Domain → Vercel project per app (root dir `apps/<name>`) on subdomains → one Supabase project:
 `DATABASE_URL` (pooler), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (private bucket per app), `P10_PORTFOLIO_URL`, `P10_URL_<APP>` on home.
 Optional `ANTHROPIC_API_KEY` for DocuDesk AI answers (works free without it). Add a free uptime ping so Supabase does not pause.
-Fill name/email/GitHub/LinkedIn in `apps/home/lib/profile.ts`. Git repo + GitHub account later (owner's choice, not thereploi).
+Fill name/email/GitHub/LinkedIn in `apps/home/lib/profile.ts`. Git repo + GitHub account later.
 Portfolio site extras (G4), all in `apps/home/lib/profile.ts` or as env vars on home: `P10_URL_HOME` (site link on the CV);
 `P10_FEEDBACK_URL` = share link of a short public "Portfolio feedback" form made in your own FormForge (falls back to email);
 `P10_VIDEO_DOCUDESK` / `_HELPDESK` / `_TEAMBOARD` / `_OUTREACHOS` = 2–3 min demo videos (YouTube, Loom, Vimeo or .mp4/.webm; empty = hidden).

@@ -1,7 +1,7 @@
 # Master Building Plan — V1 audit and build tracker
 
 Source of truth: the owner's plan
-`C:\Users\Indrajeet\Downloads\for job 10 in 1 webapps AI-NATIVE DEVELOPER PORTFOLIO\MATER BUILDING PLAN AI-NATIVE DEVELOPER PORTFOLIO.txt`
+The owner's master building plan (a private text file, not in this repository).
 (24 parts, 11 products). This file is Part 19 "Priority 1 — Existing V1 Audit" plus the Part 21 tracker.
 
 Labels (Part 19): **KEEP** works and matches the plan · **FIX** exists but has a gap · **ADD** missing, small ·
