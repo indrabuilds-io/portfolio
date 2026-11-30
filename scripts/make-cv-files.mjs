@@ -20,7 +20,7 @@ const tests = facts.totals.e2e + facts.totals.unit;
 const gh = profile.github.replace(/^https?:\/\//, "");
 const li = profile.linkedin ? profile.linkedin.replace(/^https?:\/\/(www\.)?/, "") : "";
 const repoShort = profile.repo.replace(/^https?:\/\//, "");
-const caps = ["Backend & APIs", "Database design", "Auth & security", "AI features", "Automated testing", "CI/CD", "Accessible UI"];
+const caps = ["Full-Stack Development", "AI-Native Development", "AI Integrations", "Backend & APIs", "Database design", "Auth & security", "Automated testing", "CI/CD", "Accessible UI"];
 const flag = products.filter((p) => p.featured);
 const other = products.filter((p) => !p.featured);
 const stats = [["11", "Live products"], [String(facts.totals.tables), "Database tables"], [`${tests}`, "Automated tests"], ["11/11", "Working demos"]];
@@ -43,25 +43,25 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;width:210mm;height:296mm;padding:13mm 15mm 8mm;font-family:"Segoe UI Variable Text","Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;font-size:9.4pt;line-height:1.45;color:#1d1d1f;background:#fff;display:flex;flex-direction:column;overflow:hidden}
 .disp{font-family:"Segoe UI Variable Display","Segoe UI",-apple-system,"SF Pro Display",sans-serif}
-.top{display:flex;align-items:center;gap:14px}
+.top{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:0.75px solid #d2d2d7}
 .top>svg{flex:none}
 .top h1{margin:0;font-size:27pt;font-weight:650;letter-spacing:-.025em;line-height:1}
 .top .role{margin:6px 0 0;white-space:nowrap;font-size:10pt;color:#6e6e73;font-weight:450}
 .contact{margin-left:auto;text-align:right;font-size:8.2pt;color:#6e6e73;line-height:1.6;white-space:nowrap}
 .contact b{color:#1d1d1f;font-weight:550}
-.intro{margin:18px 0 10px;font-size:12pt;line-height:1.38;font-weight:500;letter-spacing:-.012em;color:#1d1d1f;max-width:168mm}
+.intro{margin:14px 0 8px;font-size:12pt;line-height:1.38;font-weight:500;letter-spacing:-.012em;color:#1d1d1f;max-width:168mm}
 .intro span{color:#86868b}
-.sum{margin:0;font-size:9.1pt;line-height:1.5;color:#3a3a3c}
+.sum{margin:0;font-size:9.1pt;line-height:1.46;color:#3a3a3c}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
-.stat{background:#f5f5f7;border-radius:14px;padding:8px 13px 7px}
+.stat{background:#f5f5f7;border-radius:14px;padding:7px 13px 6px}
 .stat b{display:block;font-size:19pt;font-weight:650;letter-spacing:-.03em;line-height:1.05;color:#1d1d1f}
 .stat span{font-size:8pt;color:#6e6e73}
-h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#86868b}
+h2{margin:14px 0 7px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:#86868b}
 .pills{display:flex;flex-wrap:wrap;gap:5px}
 .pill{border-radius:999px;padding:3px 10px;font-size:8.4pt;background:#f5f5f7;color:#1d1d1f}
 .pill.k{background:#1d1d1f;color:#fff}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.card{border:0.75px solid #e5e5ea;border-radius:16px;padding:12px 14px 11px;display:flex;flex-direction:column;gap:5px}
+.card{border:0.75px solid #e5e5ea;border-radius:16px;padding:11px 14px 10px;display:flex;flex-direction:column;gap:5px}
 .ch{display:flex;align-items:center;gap:9px}
 .ic{width:30px;height:30px;border-radius:7px;flex:none;box-shadow:0 1px 2px rgb(0 0 0 / .12),0 3px 8px -2px rgb(0 0 0 / .14)}
 .ch b{font-size:11pt;font-weight:620;letter-spacing:-.01em;display:block;line-height:1.15}
@@ -71,7 +71,7 @@ h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 .cf{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .lnk{font-size:8.3pt;color:#0066cc;font-weight:500;white-space:nowrap}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-bottom:6px}
-.m{display:flex;justify-content:space-between;align-items:baseline;padding:4.5px 0;border-bottom:0.75px solid #ececf0;gap:8px}
+.m{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:0.75px solid #ececf0;gap:8px}
 .m b{font-weight:580;font-size:9.2pt}.m span{color:#86868b;font-size:8.3pt;margin-left:5px}
 .m i{font-style:normal;color:#0066cc;font-size:8pt;white-space:nowrap}
 .end{margin-top:auto;margin-bottom:0;background:linear-gradient(180deg,#2a2a2f,#121215);color:#fff;border-radius:18px;padding:15px 18px;display:flex;align-items:center;gap:16px}
@@ -87,7 +87,7 @@ h2{margin:17px 0 8px;font-size:8pt;font-weight:600;letter-spacing:.11em;text-tra
 <p class="sum">${esc(cv.summary)}</p>
 <section class="stats">${stats.map(([n, l]) => `<div class="stat"><b class="disp">${n}</b><span>${l}</span></div>`).join("")}</section>
 <h2>Skills</h2>
-<div class="pills">${coreStack.map((s) => `<span class="pill k">${esc(s)}</span>`).join("")}${caps.map((s) => `<span class="pill">${esc(s)}</span>`).join("")}</div>
+<div class="pills">${[...caps.slice(0, 3), ...coreStack, ...caps.slice(3)].map((s) => `<span class="pill k">${esc(s)}</span>`).join("")}</div>
 <h2>Flagship products</h2>
 <section class="cards">${flag.map((p) => `<div class="card"><div class="ch"><img class="ic" alt="" src="${appIcon(p.slug)}"><div><b class="disp">${esc(p.name)}</b><small>${esc(p.category)}</small></div></div>
 <p>${esc(firstSentence(p.short))}</p><div class="cf"><span class="sig">✦ ${esc(p.signature.name)}</span><span class="lnk">${url(p.slug)}</span></div></div>`).join("")}</section>
