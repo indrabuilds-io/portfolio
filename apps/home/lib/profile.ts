@@ -13,9 +13,9 @@ export const profile = {
   description:
     "AI-Native Full-Stack Developer building complete, modern web applications with AI-assisted development.",
   email: "indra.builds@gmail.com",
-  github: "", // set at account setup, e.g. https://github.com/you
+  github: "https://github.com/indrabuilds-io",
   linkedin: "", // set at account setup
-  repo: "", // set at account setup: the public repository, e.g. https://github.com/you/portfolio
+  repo: "https://github.com/indrabuilds-io/portfolio",
   location: "India · open to remote work in any time zone",
   /** This portfolio's own address, shown on the CV. Set at launch (or with P10_URL_HOME). */
   site: process.env.P10_URL_HOME ?? "",
