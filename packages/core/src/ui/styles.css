@@ -249,7 +249,7 @@ backdrop-filter: blur(18px);
 
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 /* iOS Large Title: big, bold and tight, with a calm grey line under it. */
-.page-title { font-size: 38px; font-weight: 750; letter-spacing: -0.034em; line-height: 1.08; text-wrap: balance; }
+.page-title { font-size: 42px; font-weight: 750; letter-spacing: -0.034em; line-height: 1.08; text-wrap: balance; }
 .page-sub { color: var(--text-2); margin-top: 6px; font-size: 15.5px; letter-spacing: -0.006em; }
 .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .grid { display: grid; gap: 16px; }
@@ -297,7 +297,7 @@ backdrop-filter: blur(18px); border-bottom: 1px solid var(--line);
 }
 .l-wrap { width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
 .hero { padding: 88px 0 40px; text-align: center; display: grid; justify-items: center; gap: 20px; }
-.hero h1 { font-size: clamp(44px, 7.2vw, 96px); font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; max-width: 15ch; }
+.hero h1 { font-size: clamp(48px, 8.2vw, 112px); font-weight: 700; letter-spacing: -0.048em; line-height: 1; max-width: 15ch; }
 .hero-sub { font-size: 19px; color: var(--text-2); max-width: 46ch; }
 .grad-text { color: var(--accent); }
 .hero-shot {
@@ -338,7 +338,7 @@ backdrop-filter: blur(18px);
   .demo-bar { font-size: 12px; padding: 6px 12px; border-radius: 12px; }
   .demo-bar svg { display: none; }
   .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
-  .page-title { font-size: 31px; letter-spacing: -0.03em; }
+  .page-title { font-size: 34px; letter-spacing: -0.03em; }
   .hero { padding-top: 56px; }
 }
 @media (min-width: 901px) { .mobile-nav { display: none; } }
