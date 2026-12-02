@@ -190,7 +190,7 @@ export default function Home() {
                 <article key={p.slug} id={`p-${p.slug}`} className="card prod lift" style={vars(p)} aria-label={`${p.name} product`}>
                   <div className="prod-shot">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/${p.slug}.png`} alt={`${p.name} screen`} width={1440} height={900} loading="lazy" />
+                    <img src={`/suite/${p.slug}.webp`} alt={`${p.name} screen`} width={720} height={476} loading="lazy" />
                   </div>
                   <div className="prod-body">
                     <div className="prod-top">

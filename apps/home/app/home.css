@@ -939,3 +939,76 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .suite-panel .lx-suite-all { gap: 20px; }
   .suite-panel .lx-suite-all > li { flex-basis: calc((100% - 5 * 20px) / 6); }
 }
+
+/* ===== Home "All 11 products": Apple / iOS upgrade ===== */
+/* The jump bar as an iPhone dock: frosted capsule, glossy gradient icons that rise on hover. */
+.dock {
+  gap: 6px; padding: 16px 18px; border-radius: 34px;
+  background: light-dark(rgb(255 255 255 / 0.62), rgb(44 44 46 / 0.55));
+  backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08)), inset 0 1px 0 rgb(255 255 255 / 0.5), 0 24px 50px -30px rgb(0 0 0 / 0.35);
+}
+.dock-ic {
+  position: relative; width: 58px; height: 58px; border-radius: 16px;
+  background: linear-gradient(150deg, var(--ca), var(--cb, var(--ca)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 18px -10px var(--ca);
+  transition: transform 0.45s var(--ease-spring, ease), box-shadow 0.45s var(--ease-spring, ease);
+}
+.dock-ic::after { content: ""; position: absolute; inset: 0 0 50%; border-radius: inherit; background: linear-gradient(rgb(255 255 255 / 0.22), transparent); pointer-events: none; }
+.dock-app:hover .dock-ic { transform: translateY(-6px) scale(1.1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 14px 26px -12px var(--ca); }
+.dock-app:active .dock-ic { transform: scale(0.94); }
+.dock-name { font-size: 12px; color: var(--text-2); }
+
+/* Cards: 3 per row with the last row centred (3 + 3 + 3 + 2). */
+@media (min-width: 901px) {
+  .all-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+  .all-grid > .prod { flex: 0 0 calc((100% - 2 * 22px) / 3); }
+}
+.all-grid .prod {
+  border-radius: 28px; border: 1px solid light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08)); background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -28px rgb(0 0 0 / 0.3);
+  transition: transform 0.55s var(--ease-spring, ease), box-shadow 0.55s var(--ease-spring, ease);
+}
+.all-grid .prod:hover { transform: translateY(-6px); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 30px 60px -30px color-mix(in oklab, var(--ca) 55%, rgb(0 0 0 / 0.5)); }
+/* The app's real screen on its own colours. */
+.all-grid .prod-shot {
+  height: 210px; padding: 26px 0 0 26px;
+  background:
+    radial-gradient(90% 100% at 0% 0%, color-mix(in oklab, var(--ca) 50%, transparent), transparent 70%),
+    radial-gradient(90% 100% at 100% 100%, color-mix(in oklab, var(--cb, var(--ca)) 45%, transparent), transparent 70%),
+    color-mix(in oklab, var(--ca) 16%, #fff);
+}
+.all-grid .prod-shot img {
+  width: 150%; border: 0; border-radius: 12px 0 0 0;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 18px 40px -16px rgb(0 0 0 / 0.35);
+  transform-origin: 0 0; transition: transform 0.9s var(--ease-spring, ease);
+}
+.all-grid .prod:hover .prod-shot img { transform: scale(1.04); }
+.all-grid .prod-body { padding: 22px 24px 22px; gap: 14px; }
+.all-grid .prod-top { gap: 14px; }
+.all-grid .prod-top .app-icon {
+  width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(150deg, var(--ca), var(--cb, var(--ca)));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 18px -10px var(--ca);
+}
+.all-grid .prod h3 { font-size: 21px; letter-spacing: -0.022em; }
+.all-grid .prod-top .cat { font-size: 13px; font-weight: 500; }
+.all-grid .prod-short { font-size: 15px; line-height: 1.55; color: var(--text-2); }
+/* The signature feature as a soft tinted pill. */
+.all-grid .sig {
+  justify-self: start; padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 13px;
+  background: color-mix(in oklab, var(--ca) 11%, transparent);
+}
+/* Buttons as iOS capsules: the demo filled, the rest soft grey. */
+.all-grid .prod .btn-sm { height: 36px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; }
+.all-grid .prod .btn-sm:not(.btn-primary) { border-color: transparent; background: light-dark(rgb(118 118 128 / 0.1), rgb(118 118 128 / 0.22)); box-shadow: none; }
+.all-grid .prod .btn-sm:not(.btn-primary):hover { background: light-dark(rgb(118 118 128 / 0.16), rgb(118 118 128 / 0.3)); }
+/* Details as an iOS disclosure row. */
+.all-grid .more { border-top: 1px solid light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08)); padding-top: 12px; }
+.all-grid .more > summary { width: 100%; justify-content: space-between; font-weight: 500; color: var(--text-2); }
+@media (max-width: 900px) {
+  .all-grid .prod { border-radius: 24px; }
+  .all-grid .prod-shot { height: 190px; }
+}
+/* Three capsules fit on one line: slightly tighter, arrows dropped (the labels already say where they go). */
+.all-grid .prod .btn-sm { padding: 0 14px; font-size: 13px; gap: 6px; }
+.all-grid .prod .btn-primary svg, .all-grid .prod a[href^="/case-studies"] svg { display: none; }
