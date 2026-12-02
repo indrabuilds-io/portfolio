@@ -864,8 +864,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 }
 .cs-n { background: oklch(from var(--ca, var(--accent)) min(l, 0.5) c h); }
 
-/* Home: all 11 app cards, rows of 4 with the last row centred (4 + 4 + 3). */
+/* Home: all 11 app cards in two calm rows (6 + 5, the second centred), compact like an iOS app shelf. */
 @media (min-width: 901px) {
-  .lx-suite-all { display: flex; flex-wrap: wrap; justify-content: center; }
-  .lx-suite-all > li { flex: 0 0 calc((100% - 3 * 18px) / 4); }
+  .lx-suite-all { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .lx-suite-all > li { flex: 0 0 calc((100% - 5 * 16px) / 6); }
+  .lx-suite-all .lx-suite-card { border-radius: 22px; }
+  .lx-suite-all .lx-suite-shot { padding: 14px 0 0 14px; }
+  .lx-suite-all .lx-suite-meta { gap: 9px; padding: 11px 11px 13px; }
+  .lx-suite-all .lx-suite-ic { width: 32px; height: 32px; border-radius: 9px; }
+  .lx-suite-all .lx-suite-ic svg { width: 17px; height: 17px; }
+  .lx-suite-all .lx-suite-name strong { font-size: 13.5px; }
+  .lx-suite-all .lx-suite-name span { font-size: 12px; }
 }
