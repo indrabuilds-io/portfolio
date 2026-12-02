@@ -572,25 +572,6 @@ html { scroll-padding-top: 84px; }
 .lx-iphone::before { content: ""; position: absolute; z-index: 1; top: 9px; left: 50%; width: 30%; height: 18px; transform: translateX(-50%); border-radius: 12px; background: #000; }
 .lx-iphone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-/* More apps: an iPhone home screen on a frosted panel. */
-.lx-apps {
-  list-style: none; margin: 0 auto; padding: 44px 40px; max-width: 920px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 18px;
-  border-radius: 40px; border: 1px solid color-mix(in oklab, var(--accent) 12%, var(--line));
-  background:
-    radial-gradient(70% 90% at 0% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(70% 90% at 100% 100%, color-mix(in oklab, var(--accent-2, var(--accent)) 16%, transparent), transparent 70%),
-    var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.lx-app { display: grid; justify-items: center; gap: 10px; text-align: center; color: var(--text); font-size: 13.5px; font-weight: 500; letter-spacing: -0.005em; line-height: 1.25; border-radius: 22px; outline-offset: 6px; }
-.lx-app-ic {
-  width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px; color: #fff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 12px 24px -12px rgb(0 0 0 / 0.5);
-  transition: transform 0.55s var(--ease-spring), box-shadow 0.55s var(--ease-spring);
-}
-.lx-app-ic svg { width: 32px; height: 32px; }
-.lx-app:hover .lx-app-ic { transform: translateY(-4px) scale(1.06); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 18px 30px -12px rgb(0 0 0 / 0.5); }
-.lx-app:active .lx-app-ic { transform: scale(0.94); }
 
 /* Smooth, iOS-like scroll reveal: rise, settle and sharpen. */
 @keyframes lx-in { from { opacity: 0; transform: translateY(28px) scale(0.98); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
@@ -608,10 +589,6 @@ html { scroll-padding-top: 84px; }
   .lx-laptop-base { height: 8px; }
   .lx-iphone { width: 26%; border-width: 4px; border-radius: 22px; padding-top: 12px; box-shadow: 0 0 0 1px #3a3a3c, 0 20px 40px -18px rgb(0 0 0 / 0.5); }
   .lx-iphone::before { top: 3px; height: 6px; }
-  .lx-apps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 8px; padding: 28px 14px; border-radius: 30px; }
-  .lx-app { font-size: 11.5px; }
-  .lx-app-ic { width: 60px; height: 60px; border-radius: 17px; }
-  .lx-app-ic svg { width: 26px; height: 26px; }
 }
 
 
@@ -687,3 +664,48 @@ html { scroll-padding-top: 84px; }
 .lx-show[data-playing="true"] .lx-show-in:nth-of-type(3):checked ~ .lx-show-tabs .lx-show-tab:nth-child(3) .lx-show-bar::after { animation: lx-progress 6s linear both; }
 @keyframes lx-progress { to { transform: scaleX(1); } }
 @media (max-width: 900px) { .lx-show-bar { left: 14px; right: 14px; bottom: 5px; height: 2.5px; } }
+
+/* ===== Landing v2.6: "More apps like this" as App Store cards ===== */
+.lx-suite { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.lx-suite-card {
+  display: grid; overflow: hidden; height: 100%; border-radius: 26px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  transition: transform 0.55s var(--ease-spring), box-shadow 0.55s var(--ease-spring);
+}
+.lx-suite-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.lx-suite-card:active { transform: scale(0.98); }
+.lx-suite-card:focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
+/* The app's own colours behind a corner of its real screen. */
+.lx-suite-shot {
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; padding: 20px 0 0 20px;
+  background:
+    radial-gradient(90% 90% at 0% 0%, color-mix(in oklab, var(--a) 55%, transparent), transparent 70%),
+    radial-gradient(90% 90% at 100% 100%, color-mix(in oklab, var(--a2) 50%, transparent), transparent 70%),
+    color-mix(in oklab, var(--a) 18%, #fff);
+}
+.lx-suite-shot img {
+  display: block; width: 170%; max-width: none; height: auto; border-radius: 10px 0 0 0;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 16px 36px -14px rgb(0 0 0 / 0.35);
+  transform-origin: 0 0; transition: transform 0.9s var(--ease-spring);
+}
+.lx-suite-card:hover .lx-suite-shot img { transform: scale(1.05); }
+.lx-suite-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 11px; align-items: center; padding: 14px 14px 16px; }
+.lx-suite-ic {
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; color: #fff;
+  background: linear-gradient(140deg, var(--a), var(--a2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 6px 14px -8px rgb(0 0 0 / 0.45);
+}
+.lx-suite-name { display: grid; gap: 1px; min-width: 0; }
+.lx-suite-name strong { font-size: 15px; letter-spacing: -0.012em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lx-suite-name span { font-size: 12.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 1100px) { .lx-suite { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  /* Swipe sideways like an App Store row. */
+  .lx-suite {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 24px; margin: 0 -24px; padding: 4px 24px 18px; scrollbar-width: none;
+  }
+  .lx-suite::-webkit-scrollbar { display: none; }
+  .lx-suite > li { scroll-snap-align: start; }
+  .lx-suite-card { border-radius: 22px; }
+}

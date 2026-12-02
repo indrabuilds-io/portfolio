@@ -261,18 +261,18 @@ const firstSentence = (t: string) => { const m = /^(.+?[.!?])(\s|$)/.exec(t.trim
 
 export type TourItem = { src: string; title: string; text: string; /** The same page on a phone; defaults to <src>-phone.jpg. */ phone?: string };
 /** The 11 apps of the portfolio, for the "More apps" row (same order and colours as the portfolio home page). */
-const SUITE: { slug: string; name: string; icon: IconName; accent: string; accent2: string; port: number }[] = [
-  { slug: "docudesk", name: "DocuDesk", icon: "file", accent: "#2e6aff", accent2: "#7a5cff", port: 9801 },
-  { slug: "helpdesk", name: "HelpDesk Lite", icon: "chat", accent: "#0ea5e9", accent2: "#6366f1", port: 9802 },
-  { slug: "teamboard", name: "TeamBoard", icon: "grid", accent: "#8b5cf6", accent2: "#ec4899", port: 9803 },
-  { slug: "outreachos", name: "OutreachOS", icon: "briefcase", accent: "#0d9488", accent2: "#2563eb", port: 9811 },
-  { slug: "clientspace", name: "ClientSpace", icon: "users", accent: "#0f766e", accent2: "#22c55e", port: 9804 },
-  { slug: "bookflow", name: "BookFlow", icon: "clock", accent: "#f97316", accent2: "#ef4444", port: 9805 },
-  { slug: "stockpilot", name: "StockPilot", icon: "tag", accent: "#16a34a", accent2: "#0891b2", port: 9806 },
-  { slug: "dataclean", name: "DataClean Studio", icon: "bolt", accent: "#db2777", accent2: "#f59e0b", port: 9807 },
-  { slug: "invoiceflow", name: "InvoiceFlow", icon: "mail", accent: "#4f46e5", accent2: "#06b6d4", port: 9808 },
-  { slug: "bugboard", name: "BugBoard", icon: "bug", accent: "#dc2626", accent2: "#f97316", port: 9809 },
-  { slug: "formforge", name: "FormForge", icon: "list", accent: "#7c3aed", accent2: "#2563eb", port: 9810 },
+const SUITE: { slug: string; name: string; category: string; icon: IconName; accent: string; accent2: string; port: number }[] = [
+  { slug: "docudesk", category: "Documents", name: "DocuDesk", icon: "file", accent: "#2e6aff", accent2: "#7a5cff", port: 9801 },
+  { slug: "helpdesk", category: "Customer support", name: "HelpDesk Lite", icon: "chat", accent: "#0ea5e9", accent2: "#6366f1", port: 9802 },
+  { slug: "teamboard", category: "Projects", name: "TeamBoard", icon: "grid", accent: "#8b5cf6", accent2: "#ec4899", port: 9803 },
+  { slug: "outreachos", category: "Job search", name: "OutreachOS", icon: "briefcase", accent: "#0d9488", accent2: "#2563eb", port: 9811 },
+  { slug: "clientspace", category: "Client portal", name: "ClientSpace", icon: "users", accent: "#0f766e", accent2: "#22c55e", port: 9804 },
+  { slug: "bookflow", category: "Bookings", name: "BookFlow", icon: "clock", accent: "#f97316", accent2: "#ef4444", port: 9805 },
+  { slug: "stockpilot", category: "Inventory", name: "StockPilot", icon: "tag", accent: "#16a34a", accent2: "#0891b2", port: 9806 },
+  { slug: "dataclean", category: "Data cleaning", name: "DataClean Studio", icon: "bolt", accent: "#db2777", accent2: "#f59e0b", port: 9807 },
+  { slug: "invoiceflow", category: "Invoicing", name: "InvoiceFlow", icon: "mail", accent: "#4f46e5", accent2: "#06b6d4", port: 9808 },
+  { slug: "bugboard", category: "Bug tracking", name: "BugBoard", icon: "bug", accent: "#dc2626", accent2: "#f97316", port: 9809 },
+  { slug: "formforge", category: "Forms", name: "FormForge", icon: "list", accent: "#7c3aed", accent2: "#2563eb", port: 9810 },
 ];
 /** Another app's address: its own env var, else <slug>.<portfolio domain> when live, else its local port. */
 function siblingUrl(slug: string, port: number) {
@@ -568,15 +568,25 @@ export function Landing({
         <section className="lx-section l-wrap" aria-labelledby="more-h">
           <p className="lx-eyebrow">The suite</p>
           <h2 id="more-h" className="lx-title">More apps like this.</h2>
-          <ul className="lx-apps reveal">
-            {SUITE.filter((a) => a.name !== brand.name).map((a) => (
-              <li key={a.slug}>
-                <a href={siblingUrl(a.slug, a.port)} className="lx-app">
-                  <span className="lx-app-ic" style={{ background: `linear-gradient(140deg, ${a.accent}, ${a.accent2})` }}><Icon name={a.icon} size={24} /></span>
-                  <span>{a.name}</span>
-                </a>
-              </li>
-            ))}
+          {/* App Store style: a preview of each app on its own colours, then icon, name and what it is for. */}
+          <ul className="lx-suite">
+            {SUITE.filter((a) => a.name !== brand.name).map((a) => {
+              const url = siblingUrl(a.slug, a.port);
+              return (
+                <li key={a.slug} className="reveal">
+                  <a href={url} className="lx-suite-card" style={{ "--a": a.accent, "--a2": a.accent2 } as CSSProperties}>
+                    <span className="lx-suite-shot" aria-hidden="true">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/suite/${a.slug}.webp`} alt="" width={720} height={476} loading="lazy" />
+                    </span>
+                    <span className="lx-suite-meta">
+                      <span className="lx-suite-ic"><Icon name={a.icon} size={20} /></span>
+                      <span className="lx-suite-name"><strong>{a.name}</strong><span>{a.category}</span></span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
