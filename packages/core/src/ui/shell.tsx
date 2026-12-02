@@ -473,13 +473,15 @@ export function Landing({
               <div className="lx-show-tabs">
                 {tour.slice(0, 3).map((t, n) => (
                   <label key={t.src} htmlFor={`lx-show-${n}`} className="lx-show-tab">
-                    <span className="lx-show-n">{String(n + 1).padStart(2, "0")}</span>
                     <strong>{t.title}</strong>
-                    <span className="lx-show-text">{t.text}</span>
                     <span className="lx-show-bar" aria-hidden="true" />
                   </label>
                 ))}
               </div>
+              {/* One short line for the chosen tab, like an iOS caption. */}
+              <p className="lx-show-cap">
+                {tour.slice(0, 3).map((t) => <span key={t.src}>{t.text}</span>)}
+              </p>
               <div className="lx-show-stage">
                 <div className="lx-show-window">
                   {tour.slice(0, 3).map((t, n) => (

@@ -592,20 +592,60 @@ html { scroll-padding-top: 84px; }
 }
 
 
-/* ===== Landing v2.5: "A closer look" as one large showcase with iOS segmented tabs ===== */
-.lx-show { position: relative; display: grid; gap: 22px; }
+/* ===== Landing v2.7: "A closer look": compact iOS segmented control, one caption line, the screen below ===== */
+.lx-show { position: relative; display: grid; justify-items: center; gap: 0; }
 .lx-show-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* iOS segmented control: small grey capsule, the chosen segment a white pill. */
+.lx-show-tabs {
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; border-radius: 999px;
+  background: light-dark(rgb(118 118 128 / 0.12), rgb(118 118 128 / 0.24));
+}
+.lx-show-tab {
+  position: relative; display: grid; place-items: center; padding: 9px 22px; border-radius: 999px; cursor: pointer;
+  color: var(--text-2); white-space: nowrap; text-align: center;
+  transition: background 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring), color 0.25s ease, transform 0.4s var(--ease-spring);
+}
+.lx-show-tab strong { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+.lx-show-tab:hover { color: var(--text); }
+.lx-show-tab:active { transform: scale(0.97); }
+.lx-show-in:nth-of-type(1):checked ~ .lx-show-tabs .lx-show-tab:nth-child(1),
+.lx-show-in:nth-of-type(2):checked ~ .lx-show-tabs .lx-show-tab:nth-child(2),
+.lx-show-in:nth-of-type(3):checked ~ .lx-show-tabs .lx-show-tab:nth-child(3) {
+  color: var(--text); background: light-dark(#fff, #636366);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+}
+.lx-show-in:nth-of-type(1):focus-visible ~ .lx-show-tabs .lx-show-tab:nth-child(1),
+.lx-show-in:nth-of-type(2):focus-visible ~ .lx-show-tabs .lx-show-tab:nth-child(2),
+.lx-show-in:nth-of-type(3):focus-visible ~ .lx-show-tabs .lx-show-tab:nth-child(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Autoplay progress: a hairline inside the chosen pill. */
+.lx-show-bar { position: absolute; left: 18px; right: 18px; bottom: 3px; height: 2px; border-radius: 2px; overflow: hidden; }
+.lx-show-bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.lx-show[data-playing="true"] .lx-show-in:nth-of-type(1):checked ~ .lx-show-tabs .lx-show-tab:nth-child(1) .lx-show-bar::after,
+.lx-show[data-playing="true"] .lx-show-in:nth-of-type(2):checked ~ .lx-show-tabs .lx-show-tab:nth-child(2) .lx-show-bar::after,
+.lx-show[data-playing="true"] .lx-show-in:nth-of-type(3):checked ~ .lx-show-tabs .lx-show-tab:nth-child(3) .lx-show-bar::after { animation: lx-progress 6s linear both; }
+@keyframes lx-progress { to { transform: scaleX(1); } }
+
+/* The chosen tab's one line, fading in place. */
+.lx-show-cap { display: grid; margin: 16px 0 30px; text-align: center; color: var(--text-3); font-size: 15px; line-height: 1.45; }
+.lx-show-cap > span { grid-area: 1 / 1; opacity: 0; transform: translateY(4px); transition: opacity 0.5s ease, transform 0.6s var(--ease-spring); }
+.lx-show-in:nth-of-type(1):checked ~ .lx-show-cap > span:nth-child(1),
+.lx-show-in:nth-of-type(2):checked ~ .lx-show-cap > span:nth-child(2),
+.lx-show-in:nth-of-type(3):checked ~ .lx-show-cap > span:nth-child(3) { opacity: 1; transform: none; }
+
+/* The screen: a calm glass stage, not full width. */
 .lx-show-stage {
-  position: relative; overflow: hidden; padding: 60px 64px 0; border-radius: 40px;
+  position: relative; width: 100%; max-width: 1040px; overflow: hidden; padding: 44px 48px 0; border-radius: 32px;
   border: 1px solid color-mix(in oklab, var(--accent) 10%, var(--line));
   background:
-    radial-gradient(70% 90% at 12% 0%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 70%),
-    radial-gradient(70% 90% at 100% 100%, color-mix(in oklab, var(--accent-2, var(--accent)) 18%, transparent), transparent 70%),
+    radial-gradient(70% 90% at 12% 0%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%),
+    radial-gradient(70% 90% at 100% 100%, color-mix(in oklab, var(--accent-2, var(--accent)) 16%, transparent), transparent 70%),
     color-mix(in oklab, var(--accent) 4%, var(--surface));
 }
 .lx-show-window {
-  display: grid; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 18px 18px 0 0; background: var(--surface);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 30px 80px -30px rgb(0 0 0 / 0.38);
+  display: grid; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px 14px 0 0; background: var(--surface);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 26px 70px -30px rgb(0 0 0 / 0.36);
 }
 /* Zoomed past the app's sidebar so the content itself is large and clear. */
 .lx-show-img {
@@ -617,53 +657,15 @@ html { scroll-padding-top: 84px; }
 .lx-show-in:nth-of-type(3):checked ~ .lx-show-stage .lx-show-img:nth-child(3) { opacity: 1; animation: lx-kb 9s ease-out both; }
 @keyframes lx-kb { from { transform: scale(1); } to { transform: scale(1.035); } }
 
-/* iOS segmented control: a soft grey track, the chosen tab lifts out in white. */
-.lx-show-tabs {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 28px;
-  background: light-dark(rgb(118 118 128 / 0.1), rgb(118 118 128 / 0.22));
-}
-.lx-show-tab {
-  position: relative; display: grid; gap: 4px; align-content: start; padding: 18px 22px; border-radius: 22px; cursor: pointer; color: var(--text-2);
-  transition: background 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-spring), transform 0.45s var(--ease-spring);
-}
-.lx-show-tab:hover { background: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.05)); }
-.lx-show-tab:active { transform: scale(0.98); }
-.lx-show-n { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--text-3); transition: color 0.3s ease; }
-.lx-show-tab strong { font-size: 17px; letter-spacing: -0.015em; color: var(--text); }
-.lx-show-text { font-size: 14px; line-height: 1.4; }
-.lx-show-in:nth-of-type(1):checked ~ .lx-show-tabs .lx-show-tab:nth-child(1),
-.lx-show-in:nth-of-type(2):checked ~ .lx-show-tabs .lx-show-tab:nth-child(2),
-.lx-show-in:nth-of-type(3):checked ~ .lx-show-tabs .lx-show-tab:nth-child(3) {
-  background: light-dark(#fff, #3a3a3c); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 22px -10px rgb(0 0 0 / 0.22);
-}
-.lx-show-in:nth-of-type(1):checked ~ .lx-show-tabs .lx-show-tab:nth-child(1) .lx-show-n,
-.lx-show-in:nth-of-type(2):checked ~ .lx-show-tabs .lx-show-tab:nth-child(2) .lx-show-n,
-.lx-show-in:nth-of-type(3):checked ~ .lx-show-tabs .lx-show-tab:nth-child(3) .lx-show-n { color: var(--accent-text); }
-.lx-show-in:nth-of-type(1):focus-visible ~ .lx-show-tabs .lx-show-tab:nth-child(1),
-.lx-show-in:nth-of-type(2):focus-visible ~ .lx-show-tabs .lx-show-tab:nth-child(2),
-.lx-show-in:nth-of-type(3):focus-visible ~ .lx-show-tabs .lx-show-tab:nth-child(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
-
 @media (max-width: 900px) {
-  .lx-show { gap: 14px; }
-  .lx-show-stage { padding: 22px 22px 0; border-radius: 26px; }
-  .lx-show-window { border-radius: 10px 10px 0 0; }
-  .lx-show-tabs { gap: 4px; padding: 4px; border-radius: 18px; }
-  .lx-show-tab { padding: 10px 8px; border-radius: 14px; text-align: center; justify-items: center; }
-  .lx-show-tab strong { font-size: 13px; line-height: 1.25; }
-  .lx-show-text { display: none; }
+  .lx-show-tabs { display: grid; width: 100%; }
+  .lx-show-tab { padding: 8px 6px; white-space: normal; }
+  .lx-show-tab strong { font-size: 12.5px; line-height: 1.2; }
+  .lx-show-bar { left: 12px; right: 12px; }
+  .lx-show-cap { font-size: 14px; margin: 12px 0 20px; }
+  .lx-show-stage { padding: 22px 22px 0; border-radius: 24px; }
+  .lx-show-window { border-radius: 9px 9px 0 0; }
 }
-
-/* Autoplay progress line under the chosen tab (only while the showcase plays). */
-.lx-show-bar { position: absolute; left: 22px; right: 22px; bottom: 9px; height: 3px; border-radius: 3px; overflow: hidden; background: transparent; }
-.lx-show-bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-.lx-show[data-playing="true"] .lx-show-in:nth-of-type(1):checked ~ .lx-show-tabs .lx-show-tab:nth-child(1) .lx-show-bar,
-.lx-show[data-playing="true"] .lx-show-in:nth-of-type(2):checked ~ .lx-show-tabs .lx-show-tab:nth-child(2) .lx-show-bar,
-.lx-show[data-playing="true"] .lx-show-in:nth-of-type(3):checked ~ .lx-show-tabs .lx-show-tab:nth-child(3) .lx-show-bar { background: color-mix(in oklab, var(--accent) 16%, transparent); }
-.lx-show[data-playing="true"] .lx-show-in:nth-of-type(1):checked ~ .lx-show-tabs .lx-show-tab:nth-child(1) .lx-show-bar::after,
-.lx-show[data-playing="true"] .lx-show-in:nth-of-type(2):checked ~ .lx-show-tabs .lx-show-tab:nth-child(2) .lx-show-bar::after,
-.lx-show[data-playing="true"] .lx-show-in:nth-of-type(3):checked ~ .lx-show-tabs .lx-show-tab:nth-child(3) .lx-show-bar::after { animation: lx-progress 6s linear both; }
-@keyframes lx-progress { to { transform: scaleX(1); } }
-@media (max-width: 900px) { .lx-show-bar { left: 14px; right: 14px; bottom: 5px; height: 2.5px; } }
 
 /* ===== Landing v2.6: "More apps like this" as App Store cards ===== */
 .lx-suite { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
