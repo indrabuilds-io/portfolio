@@ -31,6 +31,8 @@ async function settle(page) {
   await page.waitForLoadState("networkidle").catch(() => {});
   const skip = page.getByRole("button", { name: "Skip for now" });
   if (await skip.count()) { await skip.click(); await skip.waitFor({ state: "detached" }).catch(() => {}); await page.waitForLoadState("networkidle").catch(() => {}); }
+  // The pictures show the product only: hide the "Private demo" notice bar.
+  await page.addStyleTag({ content: ".demo-bar { display: none !important; }" }).catch(() => {});
   await page.waitForTimeout(900);
 }
 
@@ -64,14 +66,25 @@ for (const [app, cfg] of Object.entries(TOUR)) {
   await page.waitForURL(/\/app$/, { timeout: 120000 });
   await settle(page);
   let n = 0;
+  const urls = [];
   for (const step of cfg.steps) {
     if (step.startsWith("first:")) { await page.goto(`${base}/app`); await settle(page); }
     const url = await resolve(page, base, step);
     await page.goto(base + url);
     await settle(page);
     await page.screenshot({ path: out(`tour-${++n}.jpg`), type: "jpeg", quality: 84, caret: "initial" });
+    urls.push(url);
     console.log(app, n, url);
   }
+  // The same tour pages on an iPhone (shown beside the desktop picture).
+  const tp = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: "light", isMobile: true, hasTouch: true, storageState: await ctx.storageState() });
+  const tpp = await tp.newPage();
+  for (const [i, url] of urls.entries()) {
+    await tpp.goto(base + url);
+    await settle(tpp);
+    await tpp.screenshot({ path: out(`tour-${i + 1}-phone.jpg`), type: "jpeg", quality: 84, caret: "initial" });
+  }
+  await tp.close();
   // Phone picture: same session cookies, iPhone-sized viewport.
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, colorScheme: "light", isMobile: true, hasTouch: true, storageState: await ctx.storageState() });
   const pp = await phone.newPage();

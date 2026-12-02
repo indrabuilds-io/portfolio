@@ -259,7 +259,7 @@ export type Faq = { q: string; a: string };
 /** Landing cards show one short sentence (5-second rule); the full text stays in the app's help and README. */
 const firstSentence = (t: string) => { const m = /^(.+?[.!?])(\s|$)/.exec(t.trim()); return m ? m[1]! : t; };
 
-export type TourItem = { src: string; title: string; text: string };
+export type TourItem = { src: string; title: string; text: string; /** The same page on a phone; defaults to <src>-phone.jpg. */ phone?: string };
 /** The 11 apps of the portfolio, for the "More apps" row (same order and colours as the portfolio home page). */
 const SUITE: { slug: string; name: string; icon: IconName; accent: string; accent2: string; port: number }[] = [
   { slug: "docudesk", name: "DocuDesk", icon: "file", accent: "#2e6aff", accent2: "#7a5cff", port: 9801 },
@@ -472,10 +472,16 @@ export function Landing({
                     <h3>{t.title}</h3>
                     <p>{t.text}</p>
                   </div>
-                  <div className="lx-stage" aria-hidden="true">
-                    <div className="lx-screen">
+                  <div className="lx-tour-media" aria-hidden="true">
+                    <div className="lx-stage">
+                      <div className="lx-screen">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={t.src} alt="" width={2160} height={1350} loading="lazy" />
+                      </div>
+                    </div>
+                    <div className="lx-tour-phone">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={t.src} alt="" width={2160} height={1350} loading="lazy" />
+                      <img src={t.phone ?? t.src.replace(/\.jpg$/, "-phone.jpg")} alt="" width={780} height={1688} loading="lazy" />
                     </div>
                   </div>
                 </article>
