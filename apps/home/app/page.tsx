@@ -23,15 +23,18 @@ const CAP_GROUPS = [
 ];
 const vars = (p: Product) => ({ "--ca": p.accent, "--cb": p.accent2 }) as CSSProperties;
 
-function Links({ p }: { p: Product }) {
+/** part: "demo" = only the Live demo button, "more" = everything else (Case study, Code, video), omitted = all. */
+function Links({ p, part }: { p: Product; part?: "demo" | "more" }) {
   const repo = repoUrl(p.slug);
   const video = p.featured ? demoVideo(p.slug) : null;
   return (
-    <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
-      <a href={appUrl(p.slug, p.port)} className="btn btn-primary btn-sm">Live demo <Icon name="external" size={14} /></a>
+    <div className={`row${part ? ` links-${part}` : ""}`} style={{ gap: 8, flexWrap: "wrap" }}>
+      {part !== "more" && <a href={appUrl(p.slug, p.port)} className="btn btn-primary btn-sm">Live demo <Icon name="external" size={14} /></a>}
+      {part === "demo" ? null : <>
       {video && <a href={video.href} className="btn btn-sm">Watch the demo video <Icon name="external" size={14} /></a>}
       {p.caseStudy && <Link href={`/case-studies/${p.slug}`} className="btn btn-sm">Case study <Icon name="arrowRight" size={14} /></Link>}
       {repo ? <a href={repo} className="btn btn-sm"><Icon name="github" size={14} /> Code</a> : <span className="faint repo-note">Code on GitHub at launch</span>}
+      </>}
     </div>
   );
 }
@@ -199,9 +202,10 @@ export default function Home() {
                     </div>
                     <p className="prod-short">{p.short}</p>
                     <p className="sig"><Icon name="sparkles" size={13} /> <strong>{p.signature.name}</strong></p>
-                    <Links p={p} />
+                    <Links p={p} part="demo" />
                     <details className="more">
                       <summary>Details <Icon name="chevronDown" size={14} /></summary>
+                      <Links p={p} part="more" />
                       <p className="sig-text">{p.signature.text}</p>
                       <p className="alt"><span>Instead of:</span> {p.alternatives}</p>
                       <p className="prod-facts faint">{f.tables.length} tables · {f.pages.length} screens · {f.e2e + f.unit} automated tests</p>

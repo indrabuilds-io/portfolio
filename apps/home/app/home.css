@@ -1056,3 +1056,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   #products .dock { margin-bottom: 40px; }
   #products .all-grid { gap: 20px; }
 }
+/* Only "Live demo" on the card; Case study and Code sit inside Details (owner request). */
+.all-grid .links-more { margin: 2px 0 14px; }
+.all-grid .prod .links-more > .btn-sm:not(.btn-primary):last-child:nth-child(2) { grid-column: auto; }
+.all-grid .prod .links-more > .btn-sm:only-child { grid-column: 1 / -1; }
+/* Opening Details grows only that card; the rest of the row keeps its shape. */
+#products .all-grid { align-items: flex-start; }
