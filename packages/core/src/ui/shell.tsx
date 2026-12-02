@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import type { CSSProperties, ReactNode } from "react";
 import type { Session } from "../auth.ts";
-import { AuthForm, NavLinks, ScrollRegions, ShowcaseAutoplay, SubmitButton, ThemeToggle, type NavItem } from "./client.tsx";
+import { AuthForm, NavLinks, ScrollRegions, ShowcaseAutoplay, SideToggle, SubmitButton, ThemeToggle, type NavItem } from "./client.tsx";
 import { CommandButton, CommandCentre, type CommandProps } from "./command.tsx";
 import { formatWhen } from "../prefs-rules.ts";
 import { Icon, type IconName } from "./icons.tsx";
@@ -37,7 +37,7 @@ export function BrandMark({ brand, size = 32 }: { brand: Brand; size?: number })
 const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join("");
 
-export function AppShell({
+export async function AppShell({
   brand,
   nav,
   session,
@@ -57,6 +57,8 @@ export function AppShell({
   children: ReactNode;
 }) {
   const bellLabel = (n: number) => (n ? `Notifications, ${n} unread` : "Notifications");
+  // The side menu can be hidden on desktop; the choice is a cookie so the page renders right with no flash.
+  const sideClosed = (await cookies()).get("side")?.value === "closed";
   return (
     <>
       <div className="mobile-top">
@@ -83,12 +85,16 @@ export function AppShell({
       <nav className="mobile-nav" aria-label="Sections">
         <NavLinks items={nav} />
       </nav>
-      <div className="shell">
-        <aside className="side">
-          <Link href="/app" className="brand">
-            <BrandMark brand={brand} />
-            {brand.name}
-          </Link>
+      <div className="shell" data-side={sideClosed ? "closed" : undefined}>
+        <SideToggle mode="open" />
+        <aside className="side" id="side-menu" inert={sideClosed || undefined}>
+          <div className="side-head">
+            <Link href="/app" className="brand">
+              <BrandMark brand={brand} />
+              {brand.name}
+            </Link>
+            <SideToggle mode="close" />
+          </div>
           {command && <CommandCentre {...command} nav={nav} />}
           <nav aria-label="Main" className="stack" style={{ gap: 2 }}>
             <NavLinks items={nav} />

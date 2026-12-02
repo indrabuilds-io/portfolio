@@ -753,3 +753,35 @@ body:has(.nav-pending[data-pending])::before {
 }
 @keyframes nav-load { from { transform: scaleX(0); } to { transform: scaleX(0.85); } }
 @media (prefers-reduced-motion: reduce) { body:has(.nav-pending[data-pending])::before { animation: none; transform: scaleX(0.6); } }
+
+/* ---------- Hide / show the side menu (desktop, iPadOS style) ---------- */
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.side-head .brand { min-width: 0; padding-bottom: 4px; }
+.side-head { margin-bottom: 14px; }
+.side-toggle {
+  flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; cursor: pointer;
+  color: var(--text-2); background: transparent; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform .3s var(--ease-spring, ease);
+}
+.side-toggle:hover { color: var(--text); background: var(--surface-2); }
+.side-toggle:active { transform: scale(0.92); }
+/* The "show" button floats top-left as a small frosted glass button, only while the menu is hidden. */
+.side-toggle-open {
+  position: fixed; top: 16px; left: 16px; z-index: 30; width: 42px; height: 42px; border-radius: 14px;
+  background: var(--surface-glass); color: var(--text);
+  box-shadow: 0 0 0 1px var(--line), 0 10px 24px -12px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+  opacity: 0; visibility: hidden; transform: scale(0.85);
+  transition: opacity .3s var(--ease), transform .45s var(--ease-spring, ease), visibility 0s linear .3s, background var(--dur-fast) var(--ease);
+}
+.side-toggle-open:hover { background: var(--surface); }
+@media (min-width: 901px) {
+  .shell { transition: grid-template-columns .5s var(--ease-spring, ease); }
+  .side { overflow: hidden; transition: opacity .3s var(--ease), padding .5s var(--ease-spring, ease), border-color .3s var(--ease); }
+  .side > * { min-width: 220px; } /* the menu slides away whole instead of squeezing its text */
+  .shell[data-side="closed"] { grid-template-columns: 0px minmax(0, 1fr); }
+  .shell[data-side="closed"] .side { opacity: 0; padding-left: 0; padding-right: 0; border-right-width: 0; }
+  .shell[data-side="closed"] .side-toggle-open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease) .15s, transform .45s var(--ease-spring, ease) .15s, visibility 0s, background var(--dur-fast) var(--ease); }
+  .shell[data-side="closed"] .main { padding-left: 76px; }
+  .main { transition: padding .5s var(--ease-spring, ease); }
+}
+@media (max-width: 900px) { .side-toggle { display: none; } }

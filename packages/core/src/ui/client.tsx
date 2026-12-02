@@ -220,3 +220,29 @@ export function ShowcaseAutoplay({ name, ms = 6000 }: { name: string; ms?: numbe
   }, [name, ms]);
   return null;
 }
+
+/**
+ * Hide / show the desktop side menu (owner request, iPadOS style). "close" sits in the menu's header; "open" floats at
+ * the top left while the menu is hidden. The choice is kept in a cookie so the server renders the same layout next time.
+ */
+export function SideToggle({ mode }: { mode: "open" | "close" }) {
+  function toggle() {
+    const shell = document.querySelector<HTMLElement>(".shell");
+    const side = document.getElementById("side-menu");
+    if (!shell || !side) return;
+    const closing = mode === "close";
+    if (closing) shell.dataset.side = "closed";
+    else delete shell.dataset.side;
+    side.inert = closing;
+    document.cookie = `side=${closing ? "closed" : "open"}; path=/; max-age=31536000; samesite=lax`;
+    // Keep keyboard focus on the button that is now visible.
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`.side-toggle-${closing ? "open" : "close"}`)?.focus());
+  }
+  const label = mode === "close" ? "Hide side menu" : "Show side menu";
+  return (
+    <button type="button" className={`side-toggle side-toggle-${mode}`} onClick={toggle} aria-label={label} title={label}
+      aria-controls="side-menu" aria-expanded={mode === "close"}>
+      <Icon name="sidebar" size={19} />
+    </button>
+  );
+}
