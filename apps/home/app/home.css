@@ -1160,3 +1160,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .tour-stage { display: grid; width: 100%; }
 .tour-stage > .tour-panel { grid-area: 1 / 1; }
 .tour-ghost { visibility: hidden; }
+/* Tour heading bigger; the description on one line (owner request). */
+.tour-dark .h-title { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.035em; }
+.tour-dark .h-sub { max-width: none; font-size: clamp(17px, 1.5vw, 21px); }
+@media (min-width: 900px) { .tour-dark .h-sub { white-space: nowrap; } }
