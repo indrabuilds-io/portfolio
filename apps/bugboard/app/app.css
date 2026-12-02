@@ -49,7 +49,7 @@
 
 /* Bug page */
 .bug-head { display: grid; gap: 10px; margin-bottom: 22px; }
-.bug-head .page-title { font-size: 26px; }
+.bug-head .page-title { font-size: 32px; }
 .flow { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 0; flex-wrap: wrap; }
 .flow li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); font-weight: 600; padding-right: 34px; position: relative; }
 .flow li:not(:last-child)::after { content: ""; position: absolute; right: 8px; top: 50%; width: 18px; height: 2px; background: var(--line); }
