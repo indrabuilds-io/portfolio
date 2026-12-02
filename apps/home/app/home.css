@@ -1131,3 +1131,32 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .tour-dark .tour-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 22px; overflow: visible; }
   .tour-dark .tour-tab { padding: 9px 8px; text-align: center; }
 }
+
+/* ===== Product tour v2: richer iOS details ===== */
+/* The signature feature: a glowing label above a calm sentence. */
+.tour-dark .tour-sig { display: grid; gap: 10px; }
+.tour-dark .tour-sig-name {
+  justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #d7d5ff; background: rgb(94 92 230 / 0.22); box-shadow: inset 0 0 0 1px rgb(165 163 255 / 0.25);
+}
+.tour-dark .tour-sig-name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a5a3ff; box-shadow: 0 0 10px #a5a3ff; }
+.tour-dark .tour-sig-text { color: #a1a1a6; }
+/* Steps: an iOS grouped inset list with hairlines between rows. */
+.tour-dark .tour-steps ol { gap: 0; border-radius: 18px; overflow: hidden; background: rgb(118 118 128 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.tour-dark .tour-steps li { position: relative; padding: 14px 16px; gap: 14px; font-size: 15.5px; }
+.tour-dark .tour-steps li + li::before { content: ""; position: absolute; top: 0; left: 60px; right: 0; height: 1px; background: rgb(255 255 255 / 0.08); }
+.tour-dark .tour-n { width: 30px; height: 30px; border-radius: 9px; font-size: 13.5px; }
+/* The screen in a Mac window. */
+.tour-dark .tour-win { border-radius: 14px 0 0 0; overflow: hidden; background: #f5f5f7; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 30px 60px -22px rgb(0 0 0 / 0.85); }
+.tour-dark .tour-win-bar { position: relative; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 13px; background: linear-gradient(#ececf0, #e2e2e7); border-bottom: 1px solid rgb(0 0 0 / 0.08); }
+.tour-dark .tour-win-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.tour-dark .tour-win-bar i:nth-child(2) { background: #febc2e; }
+.tour-dark .tour-win-bar i:nth-child(3) { background: #28c840; }
+.tour-dark .tour-win-bar span { position: absolute; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 600; color: #6e6e73; pointer-events: none; }
+.tour-dark .tour-shot img { display: block; border-radius: 0; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) { .tour-dark .tour-win { animation: rise .5s var(--ease-spring) both; } .tour-dark .tour-shot img { animation: none; } }
+@media (max-width: 640px) { .tour-dark .tour-steps li { padding: 12px 14px; font-size: 15px; } .tour-dark .tour-steps li + li::before { left: 58px; } }
+/* Tour: panels stacked in one cell (steady height while it autoplays). */
+.tour-stage { display: grid; width: 100%; }
+.tour-stage > .tour-panel { grid-area: 1 / 1; }
+.tour-ghost { visibility: hidden; }

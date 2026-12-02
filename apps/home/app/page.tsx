@@ -169,7 +169,7 @@ export default function Home() {
         <section id="tour" className="h-section l-wrap" aria-labelledby="tour-h">
           <div className="suite-panel tour-dark">
           <p className="h-kicker">See it work</p>
-          <h2 id="tour-h" className="h-title">A 30-second product tour</h2>
+          <h2 id="tour-h" className="h-title">A 30-second <span className="suite-grad">product tour.</span></h2>
           <p className="h-sub">Pick a product: its real screen and its main workflow, step by step.</p>
           <ProductTour items={featured.map((p) => ({ slug: p.slug, name: p.name, signature: `${p.signature.name}: ${p.signature.text}`, steps: p.workflow, demo: appUrl(p.slug, p.port) }))} />
           </div>
