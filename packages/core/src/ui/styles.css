@@ -546,37 +546,6 @@ html { scroll-padding-top: 84px; }
 }
 
 /* ===== Landing v2.2: product tour, devices, more apps (soft iOS look) ===== */
-/* Tour: each screen sits on a tinted stage and runs off its edge, zoomed past the sidebar so the content reads. */
-.lx-tour { display: grid; gap: 112px; }
-.lx-tour-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: center; }
-.lx-tour-row:nth-child(even) { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
-.lx-tour-row:nth-child(even) .lx-tour-text { order: 2; }
-.lx-tour-text { display: grid; gap: 14px; justify-items: start; }
-.lx-tour-n {
-  display: inline-grid; place-items: center; min-width: 44px; height: 30px; padding: 0 12px; border-radius: 999px;
-  font-size: 13px; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
-  color: var(--accent-text); background: color-mix(in oklab, var(--accent) 12%, var(--surface));
-}
-.lx-tour-text h3 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
-.lx-tour-text p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text-2); max-width: 28ch; }
-.lx-stage {
-  position: relative; overflow: hidden; padding: 60px 0 0 60px; border-radius: 34px;
-  background:
-    radial-gradient(90% 80% at 85% 10%, color-mix(in oklab, var(--accent-2, var(--accent)) 30%, transparent), transparent 70%),
-    radial-gradient(80% 90% at 10% 100%, color-mix(in oklab, var(--accent) 28%, transparent), transparent 70%),
-    color-mix(in oklab, var(--accent) 9%, var(--surface));
-  border: 1px solid color-mix(in oklab, var(--accent) 12%, var(--line));
-}
-.lx-tour-row:nth-child(even) .lx-stage { padding: 60px 60px 0 0; }
-.lx-screen {
-  overflow: hidden; aspect-ratio: 16 / 10; border-radius: 16px 0 0 0; background: var(--surface);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 24px 60px -20px rgb(0 0 0 / 0.28);
-  transition: transform 0.9s var(--ease-spring);
-}
-.lx-tour-row:nth-child(even) .lx-screen { border-radius: 0 16px 0 0; }
-.lx-screen img { display: block; width: 122%; max-width: none; height: auto; margin-left: -21%; }
-.lx-tour-row:hover .lx-screen { transform: translate(-6px, -6px); }
-.lx-tour-row:nth-child(even):hover .lx-screen { transform: translate(6px, -6px); }
 
 /* Devices: a soft glow, a slim laptop and a gently floating phone. */
 .lx-devices { position: relative; isolation: isolate; width: min(1000px, 100%); margin: 16px auto 0; padding-bottom: 7%; }
@@ -634,12 +603,6 @@ html { scroll-padding-top: 84px; }
 @keyframes lx-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 @media (max-width: 900px) {
-  .lx-tour { gap: 72px; }
-  .lx-tour-row, .lx-tour-row:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .lx-tour-row:nth-child(even) .lx-tour-text { order: 0; }
-  .lx-tour-text p { font-size: 16.5px; }
-  .lx-stage, .lx-tour-row:nth-child(even) .lx-stage { padding: 22px 0 0 22px; border-radius: 24px; }
-  .lx-screen, .lx-tour-row:nth-child(even) .lx-screen { border-radius: 12px 0 0 0; }
   .lx-laptop-screen { padding: 5px 5px 8px; border-radius: 12px 12px 3px 3px; }
   .lx-laptop-screen img { border-radius: 7px 7px 2px 2px; }
   .lx-laptop-base { height: 8px; }
@@ -651,27 +614,48 @@ html { scroll-padding-top: 84px; }
   .lx-app-ic svg { width: 26px; height: 26px; }
 }
 
-/* ===== Landing v2.3: an iPhone beside every tour screen ===== */
-.lx-tour { gap: 140px; }
-.lx-tour-media { position: relative; }
-.lx-tour-row .lx-stage { padding: 56px 0 0 30%; }
-.lx-tour-row:nth-child(even) .lx-stage { padding: 56px 30% 0 0; }
-.lx-tour-phone {
-  position: absolute; z-index: 1; left: 3%; bottom: -44px; width: 24%; aspect-ratio: 390 / 870; overflow: hidden; padding-top: 24px;
-  border: 7px solid #1c1c1e; border-radius: 40px; background: #f2f2f7;
-  box-shadow: 0 0 0 1.5px #3a3a3c, 0 34px 60px -22px rgb(0 0 0 / 0.5);
-  transition: transform 0.9s var(--ease-spring);
+
+/* ===== Landing v2.4: "A closer look" as iOS highlight cards ===== */
+.lx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.lx-card {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-height: 620px;
+  padding: 34px 30px 0; border-radius: 36px; border: 1px solid color-mix(in oklab, var(--accent) 10%, var(--line));
+  background:
+    radial-gradient(120% 70% at 50% 100%, color-mix(in oklab, var(--accent) 24%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--surface), color-mix(in oklab, var(--accent) 7%, var(--surface)));
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.6s var(--ease-spring), transform 0.6s var(--ease-spring);
 }
-.lx-tour-phone::before { content: ""; position: absolute; z-index: 1; top: 7px; left: 50%; width: 32%; height: 15px; transform: translateX(-50%); border-radius: 10px; background: #000; }
-.lx-tour-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.lx-tour-row:nth-child(even) .lx-tour-phone { left: auto; right: 3%; }
-.lx-tour-row:hover .lx-tour-phone { transform: translateY(-8px); }
+.lx-card:nth-child(2) { background: radial-gradient(120% 70% at 50% 100%, color-mix(in oklab, var(--accent-2, var(--accent)) 24%, transparent), transparent 70%), linear-gradient(180deg, var(--surface), color-mix(in oklab, var(--accent-2, var(--accent)) 7%, var(--surface))); }
+.lx-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.lx-card-text { display: grid; gap: 8px; justify-items: start; }
+.lx-card-n {
+  display: inline-grid; place-items: center; height: 26px; padding: 0 11px; margin-bottom: 6px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.03em; font-variant-numeric: tabular-nums;
+  color: var(--accent-text); background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+}
+.lx-card h3 { margin: 0; font-size: 27px; letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
+.lx-card p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--text-2); }
+.lx-card-phone {
+  align-self: end; justify-self: center; position: relative; width: 82%; aspect-ratio: 390 / 820; margin-top: 30px; margin-bottom: -16%;
+  overflow: hidden; padding-top: 26px; border: 8px solid #1c1c1e; border-bottom: 0; border-radius: 46px 46px 0 0; background: #f2f2f7;
+  box-shadow: 0 0 0 1.5px #3a3a3c, 0 -10px 50px -18px rgb(0 0 0 / 0.35);
+  transition: transform 0.8s var(--ease-spring);
+}
+.lx-card-phone::before { content: ""; position: absolute; z-index: 1; top: 8px; left: 50%; width: 32%; height: 17px; transform: translateX(-50%); border-radius: 10px; background: #000; }
+.lx-card-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.lx-card:hover .lx-card-phone { transform: translateY(-14px); }
+
 @media (max-width: 900px) {
-  .lx-tour { gap: 96px; }
-  .lx-tour-media { margin-top: 84px; }
-  .lx-tour-row .lx-stage { padding: 24px 0 0 32%; }
-  .lx-tour-row:nth-child(even) .lx-stage { padding: 24px 32% 0 0; }
-  .lx-tour-phone { width: 30%; bottom: -26px; left: 2%; border-width: 4px; border-radius: 22px; padding-top: 12px; box-shadow: 0 0 0 1px #3a3a3c, 0 20px 36px -16px rgb(0 0 0 / 0.5); }
-  .lx-tour-phone::before { top: 3px; height: 6px; }
-  .lx-tour-row:nth-child(even) .lx-tour-phone { right: 2%; }
+  /* Swipe sideways, one card at a time, with a peek of the next. */
+  .lx-cards {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 24px; margin: 0 -24px; padding: 4px 24px 18px; scrollbar-width: none;
+  }
+  .lx-cards::-webkit-scrollbar { display: none; }
+  .lx-card { min-height: 540px; padding: 28px 24px 0; border-radius: 30px; scroll-snap-align: start; }
+  .lx-card h3 { font-size: 24px; }
+  .lx-card p { font-size: 15px; }
+  .lx-card-phone { width: 76%; border-width: 6px; border-radius: 36px 36px 0 0; padding-top: 20px; }
+  .lx-card-phone::before { top: 6px; height: 13px; }
 }

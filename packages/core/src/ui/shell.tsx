@@ -464,25 +464,18 @@ export function Landing({
           <section id="tour" className="lx-section l-wrap" aria-labelledby="tour-h">
             <p className="lx-eyebrow">Take a look</p>
             <h2 id="tour-h" className="lx-title">A closer look.</h2>
-            <div className="lx-tour">
+            {/* iOS-style highlight cards: a tall tinted card per screen, the iPhone rising from its foot; swipe on phones. */}
+            <div className="lx-cards" role="list">
               {tour.map((t, n) => (
-                <article key={t.src} className="lx-tour-row reveal">
-                  <div className="lx-tour-text">
-                    <span className="lx-tour-n">{String(n + 1).padStart(2, "0")}</span>
+                <article key={t.src} className="lx-card reveal" role="listitem">
+                  <div className="lx-card-text">
+                    <span className="lx-card-n">{String(n + 1).padStart(2, "0")}</span>
                     <h3>{t.title}</h3>
                     <p>{t.text}</p>
                   </div>
-                  <div className="lx-tour-media" aria-hidden="true">
-                    <div className="lx-stage">
-                      <div className="lx-screen">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={t.src} alt="" width={2160} height={1350} loading="lazy" />
-                      </div>
-                    </div>
-                    <div className="lx-tour-phone">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={t.phone ?? t.src.replace(/\.jpg$/, "-phone.jpg")} alt="" width={780} height={1688} loading="lazy" />
-                    </div>
+                  <div className="lx-card-phone" aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.phone ?? t.src.replace(/\.jpg$/, "-phone.jpg")} alt="" width={780} height={1688} loading="lazy" />
                   </div>
                 </article>
               ))}
