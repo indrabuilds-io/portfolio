@@ -1041,3 +1041,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .all-grid .prod { display: flex; flex-direction: column; }
 .all-grid .prod-body { flex: 1; grid-template-rows: auto auto auto 1fr auto; }
 .all-grid .prod .row { align-self: end; }
+
+/* ===== All 11 products, v3: light, clean and airy (owner: keep it light, more space, clearer text) ===== */
+#products { padding-top: 120px; padding-bottom: 128px; }
+#products .h-sub { margin-bottom: 44px; }
+#products .dock { margin-bottom: 64px; }
+#products .all-grid { gap: 28px; }
+@media (min-width: 901px) { #products .all-grid > .prod { flex-basis: calc((100% - 3 * 28px) / 4); } }
+#products .prod-body { padding: 24px 24px 22px; gap: 16px; }
+#products .prod h3 { color: light-dark(#1d1d1f, #f5f5f7); }
+#products .prod-short { color: light-dark(#424245, #c7c7cc); }
+@media (max-width: 900px) {
+  #products { padding-top: 84px; padding-bottom: 88px; }
+  #products .dock { margin-bottom: 40px; }
+  #products .all-grid { gap: 20px; }
+}
