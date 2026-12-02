@@ -465,13 +465,18 @@ export function Landing({
             <p className="lx-eyebrow">Take a look</p>
             <h2 id="tour-h" className="lx-title">A closer look.</h2>
             <div className="lx-tour">
-              {tour.map((t) => (
+              {tour.map((t, n) => (
                 <article key={t.src} className="lx-tour-row reveal">
-                  <div className="lx-tour-text"><h3>{t.title}</h3><p>{t.text}</p></div>
-                  <div className="lx-frame" aria-hidden="true">
-                    <span className="lx-frame-bar"><i /><i /><i /></span>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.src} alt="" width={2160} height={1350} loading="lazy" />
+                  <div className="lx-tour-text">
+                    <span className="lx-tour-n">{String(n + 1).padStart(2, "0")}</span>
+                    <h3>{t.title}</h3>
+                    <p>{t.text}</p>
+                  </div>
+                  <div className="lx-stage" aria-hidden="true">
+                    <div className="lx-screen">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={t.src} alt="" width={2160} height={1350} loading="lazy" />
+                    </div>
                   </div>
                 </article>
               ))}
@@ -500,6 +505,7 @@ export function Landing({
             <h2 id="dev-h" className="lx-title">On every screen.</h2>
             <p className="lx-lead">Desk or phone, the same clean app.</p>
             <div className="lx-devices reveal" aria-hidden="true">
+              <span className="lx-devices-glow" />
               <div className="lx-laptop">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <div className="lx-laptop-screen"><img src={shot} alt="" width={2160} height={1350} loading="lazy" /></div>
@@ -554,9 +560,9 @@ export function Landing({
         <section className="lx-section l-wrap" aria-labelledby="more-h">
           <p className="lx-eyebrow">The suite</p>
           <h2 id="more-h" className="lx-title">More apps like this.</h2>
-          <ul className="lx-apps">
+          <ul className="lx-apps reveal">
             {SUITE.filter((a) => a.name !== brand.name).map((a) => (
-              <li key={a.slug} className="reveal">
+              <li key={a.slug}>
                 <a href={siblingUrl(a.slug, a.port)} className="lx-app">
                   <span className="lx-app-ic" style={{ background: `linear-gradient(140deg, ${a.accent}, ${a.accent2})` }}><Icon name={a.icon} size={24} /></span>
                   <span>{a.name}</span>
