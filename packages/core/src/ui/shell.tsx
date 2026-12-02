@@ -464,21 +464,28 @@ export function Landing({
           <section id="tour" className="lx-section l-wrap" aria-labelledby="tour-h">
             <p className="lx-eyebrow">Take a look</p>
             <h2 id="tour-h" className="lx-title">A closer look.</h2>
-            {/* iOS-style highlight cards: a tall tinted card per screen, the iPhone rising from its foot; swipe on phones. */}
-            <div className="lx-cards" role="list">
-              {tour.map((t, n) => (
-                <article key={t.src} className="lx-card reveal" role="listitem">
-                  <div className="lx-card-text">
-                    <span className="lx-card-n">{String(n + 1).padStart(2, "0")}</span>
-                    <h3>{t.title}</h3>
-                    <p>{t.text}</p>
-                  </div>
-                  <div className="lx-card-phone" aria-hidden="true">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.phone ?? t.src.replace(/\.jpg$/, "-phone.jpg")} alt="" width={780} height={1688} loading="lazy" />
-                  </div>
-                </article>
+            {/* One large showcase of the app; the three tabs below switch the picture (radio inputs, no script). */}
+            <div className="lx-show reveal">
+              {tour.slice(0, 3).map((t, n) => (
+                <input key={t.src} type="radio" name="lx-show" id={`lx-show-${n}`} className="lx-show-in" defaultChecked={n === 0} aria-label={t.title} />
               ))}
+              <div className="lx-show-stage">
+                <div className="lx-show-window">
+                  {tour.slice(0, 3).map((t, n) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={t.src} src={t.src} alt={`${brand.name}: ${t.title}`} width={2160} height={1350} loading={n === 0 ? "eager" : "lazy"} className="lx-show-img" />
+                  ))}
+                </div>
+              </div>
+              <div className="lx-show-tabs">
+                {tour.slice(0, 3).map((t, n) => (
+                  <label key={t.src} htmlFor={`lx-show-${n}`} className="lx-show-tab">
+                    <span className="lx-show-n">{String(n + 1).padStart(2, "0")}</span>
+                    <strong>{t.title}</strong>
+                    <span className="lx-show-text">{t.text}</span>
+                  </label>
+                ))}
+              </div>
             </div>
           </section>
         )}
