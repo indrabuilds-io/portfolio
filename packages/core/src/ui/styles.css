@@ -739,3 +739,14 @@ html { scroll-padding-top: 84px; }
   .lx-show-url svg { width: 8px; height: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .lx-show-img { filter: none; transform: none; transition: opacity 0.3s ease; } }
+
+/* ===== Instant click feedback in the app menu (while the next screen loads) ===== */
+.nav-pending { display: none; }
+.nav-item:has(.nav-pending[data-pending]) { background: var(--surface); color: var(--accent-text); box-shadow: var(--shadow-sm); }
+body:has(.nav-pending[data-pending])::before {
+  content: ""; position: fixed; z-index: 1000; top: 0; left: 0; height: 2.5px; width: 100%; pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2, var(--accent))); transform-origin: left;
+  animation: nav-load 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; box-shadow: 0 0 8px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+@keyframes nav-load { from { transform: scaleX(0); } to { transform: scaleX(0.85); } }
+@media (prefers-reduced-motion: reduce) { body:has(.nav-pending[data-pending])::before { animation: none; transform: scaleX(0.6); } }

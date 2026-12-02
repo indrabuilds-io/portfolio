@@ -3,6 +3,7 @@ import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from "no
 import { promisify } from "node:util";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { sql, type Sql } from "./db.ts";
 import { audit, auditFor } from "./audit.ts";
 import { ensureSchema, type Migration } from "./migrate.ts";
@@ -39,6 +40,9 @@ const MFA_MINUTES = 5;
 export const SIGN_IN_LIMIT = { perEmail: 8, perIp: 40, windowMs: 15 * 60_000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEMO_HOURS = 24;
+/** Ready-made demo workspaces kept waiting, and how long one stays fresh enough to hand out. */
+const DEMO_POOL = 2;
+const DEMO_POOL_FRESH_MIN = 90;
 
 export async function hashPassword(pw: string): Promise<string> {
   const salt = randomBytes(16);
@@ -232,11 +236,42 @@ export function createAuth(cfg: AppConfig) {
     jar.delete(cookieName);
   }
 
-  /** Every visitor gets their own private sample workspace for 24 hours. */
-  async function startDemo() {
-    await ready();
+  /** Builds one sample workspace (user + workspace + the app's sample data) under the given demo email. */
+  async function seedDemoWorkspace(email: string) {
+    return sql().begin(async (tx) => {
+      const [u] = await tx`insert into core_users (app, email, name, is_demo)
+        values (${cfg.app}, ${email}, 'Alex Morgan', true) returning id`;
+      const [w] = await tx`insert into core_workspaces (app, name, is_demo)
+        values (${cfg.app}, 'Northwind Studio', true) returning id`;
+      await tx`insert into core_members (workspace_id, user_id, role)
+        values (${w.id}, ${u.id}, 'owner')`;
+      const out = { userId: u.id as string, workspaceId: w.id as string };
+      await cfg.seedDemo(tx as unknown as Sql, out);
+      return out;
+    });
+  }
+
+  /**
+   * Takes a ready-made sample workspace from the pool, if a fresh one is waiting: two quick updates instead of
+   * building the whole sample. Pool users have a `pool-…@demo.local` email; taking one renames it, so two visitors
+   * can never get the same one (row lock + skip locked). The 24-hour clock starts now.
+   */
+  async function claimPooledDemo() {
     const db = sql();
-    // Remove expired demo workspaces; their app data cascades with them.
+    const [u] = await db`update core_users set email = ${`demo-${randomBytes(4).toString("hex")}@demo.local`}, created_at = now()
+      where id = (select id from core_users where app = ${cfg.app} and is_demo and email like 'pool-%'
+        and created_at > now() - make_interval(mins => ${DEMO_POOL_FRESH_MIN})
+        order by created_at limit 1 for update skip locked)
+      returning id`;
+    if (!u) return null;
+    const [m] = await db`update core_workspaces w set created_at = now() from core_members m
+      where m.user_id = ${u.id} and w.id = m.workspace_id returning w.id`;
+    return m ? { userId: u.id as string, workspaceId: m.id as string } : null;
+  }
+
+  /** Background work after a demo starts: drop expired demos, then top the pool back up for the next visitors. */
+  async function tidyAndRefillDemos() {
+    const db = sql();
     const expired = await db`select id from core_workspaces where app = ${cfg.app} and is_demo
       and created_at < now() - make_interval(hours => ${DEMO_HOURS})`;
     if (expired.length) {
@@ -246,19 +281,26 @@ export function createAuth(cfg: AppConfig) {
     }
     await db`delete from core_users where app = ${cfg.app} and is_demo
       and created_at < now() - make_interval(hours => ${DEMO_HOURS})`;
-    const ids = await db.begin(async (tx) => {
-      const tag = randomBytes(4).toString("hex");
-      const [u] = await tx`insert into core_users (app, email, name, is_demo)
-        values (${cfg.app}, ${`demo-${tag}@demo.local`}, 'Alex Morgan', true) returning id`;
-      const [w] = await tx`insert into core_workspaces (app, name, is_demo)
-        values (${cfg.app}, 'Northwind Studio', true) returning id`;
-      await tx`insert into core_members (workspace_id, user_id, role)
-        values (${w.id}, ${u.id}, 'owner')`;
-      const out = { userId: u.id as string, workspaceId: w.id as string };
-      await cfg.seedDemo(tx as unknown as Sql, out);
-      return out;
-    });
+    const [{ n }] = await db`select count(*)::int as n from core_users where app = ${cfg.app} and is_demo and email like 'pool-%'
+      and created_at > now() - make_interval(mins => ${DEMO_POOL_FRESH_MIN})`;
+    for (let i = Number(n); i < DEMO_POOL; i++) await seedDemoWorkspace(`pool-${randomBytes(6).toString("hex")}@demo.local`);
+  }
+
+  /**
+   * Every visitor gets their own private sample workspace for 24 hours. A ready-made one is handed out when the pool
+   * has one (fast); otherwise it is built now. Tidying and refilling the pool run after the response is sent.
+   */
+  async function startDemo() {
+    await ready();
+    const ids = (await claimPooledDemo()) ?? (await seedDemoWorkspace(`demo-${randomBytes(4).toString("hex")}@demo.local`));
     await startSession(ids.userId, ids.workspaceId, DEMO_HOURS);
+    after(() => tidyAndRefillDemos().catch((e) => console.error("demo pool refill failed", e)));
+  }
+
+  /** Fills the demo pool ahead of the first click (called when a visitor opens the landing page). */
+  async function warmDemo() {
+    await ready();
+    await tidyAndRefillDemos();
   }
 
   /**
@@ -503,7 +545,7 @@ export function createAuth(cfg: AppConfig) {
   }
 
   return {
-    app: cfg.app, ready, getSession, requireSession, requireEditor, signUp, signIn, signOut, startDemo, cookieName, exportAccount, deleteAccount, activity,
+    app: cfg.app, ready, getSession, requireSession, requireEditor, signUp, signIn, signOut, startDemo, warmDemo, cookieName, exportAccount, deleteAccount, activity,
     team, invite, revokeInvite, setRole, inviteInfo, acceptInvite, switchWorkspace,
     requestReset, resetValid, resetPassword, twoStepOn, twoStepStart, twoStepConfirm,
   };

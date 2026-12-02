@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { Landing } from "@p10/core/ui/shell.tsx";
 import { auth } from "@/lib/auth.ts";
 import { brand, help } from "@/lib/brand.ts";
@@ -5,6 +6,8 @@ import { demoAction } from "./actions.ts";
 
 export default async function Home() {
   const session = await auth.getSession().catch(() => null);
+  // Get a ready-made demo waiting while the visitor reads, so "Try the live demo" opens at once.
+  if (!session) after(() => auth.warmDemo().catch(() => {}));
   return (
     <Landing
       brand={brand}

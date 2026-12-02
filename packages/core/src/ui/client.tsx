@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
@@ -33,11 +33,18 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             <Icon name={it.icon} />
             {it.label}
             {it.count ? <span className="nav-count" aria-label={`${it.count} new`}>{it.count > 99 ? "99+" : it.count}</span> : null}
+            <NavPending />
           </Link>
         );
       })}
     </>
   );
+}
+
+/** Instant feedback the moment a menu item is clicked: the item lights up and a thin line runs along the top. */
+function NavPending() {
+  const { pending } = useLinkStatus();
+  return <span className="nav-pending" data-pending={pending ? "" : undefined} aria-hidden="true" />;
 }
 
 export function ThemeToggle() {
