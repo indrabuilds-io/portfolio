@@ -27,6 +27,12 @@ export default async function Home() {
         { icon: "download", title: "CSV export", text: "Open your stock list in Excel or Google Sheets any time." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "Every product, live", text: "On hand, incoming and available." },
+        { src: "/tour-2.jpg", title: "See demand coming", text: "Weekly sales for each product." },
+        { src: "/tour-3.jpg", title: "Orders in one list", text: "Every order and its status." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Stock ledger", "Window functions", "Vercel"]}
     />
   );

@@ -28,6 +28,12 @@ export default async function Home() {
         { icon: "sparkles", title: "AI summaries", text: "Turns hundreds of written answers into a few themes with counts and real quotes. CSV export too." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "Build forms visually", text: "Questions, logic and look in one editor." },
+        { src: "/tour-2.jpg", title: "Read every response", text: "Each answer, neatly laid out." },
+        { src: "/tour-3.jpg", title: "A form people enjoy", text: "Clean, quick and phone-friendly." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL JSONB", "Server-side validation", "Claude API", "Vitest", "Playwright", "Vercel"]}
     />
   );

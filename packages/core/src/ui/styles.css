@@ -544,3 +544,55 @@ html { scroll-padding-top: 84px; }
   .lx-cta { padding-top: 64px; border-radius: 28px; }
   .lx-cta-shot { height: 170px; }
 }
+
+/* ===== Landing v2.1: product tour, devices, more apps ===== */
+.lx-tour { display: grid; gap: 96px; }
+.lx-tour-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.lx-tour-row:nth-child(even) { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+.lx-tour-row:nth-child(even) .lx-tour-text { order: 2; }
+.lx-tour-text { display: grid; gap: 12px; }
+.lx-tour-text h3 { margin: 0; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.032em; line-height: 1.1; text-wrap: balance; }
+.lx-tour-text p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text-2); max-width: 30ch; }
+.lx-frame { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-lg); }
+.lx-frame-bar { display: flex; gap: 7px; align-items: center; height: 34px; padding: 0 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.lx-frame-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.lx-frame-bar i:nth-child(2) { background: #febc2e; }
+.lx-frame-bar i:nth-child(3) { background: #28c840; }
+.lx-frame img { display: block; width: 100%; height: auto; }
+
+.lx-devices { position: relative; width: min(980px, 100%); margin: 8px auto 0; padding-bottom: 6%; }
+.lx-laptop { width: 86%; }
+.lx-laptop-screen { overflow: hidden; aspect-ratio: 16 / 10; border: 12px solid #1d1d1f; border-bottom-width: 18px; border-radius: 22px 22px 0 0; background: #1d1d1f; box-shadow: var(--shadow-lg); }
+.lx-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 8px 8px 0 0; }
+.lx-laptop-base { position: relative; width: 112%; height: 16px; margin-left: -6%; border-radius: 0 0 16px 16px; background: linear-gradient(180deg, #e3e4e8, #a9abb3); box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.5); }
+.lx-laptop-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 6px; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #c4c6cc; }
+.lx-iphone {
+  position: absolute; right: 0; bottom: 0; width: 23%; aspect-ratio: 390 / 844; overflow: hidden;
+  border: 9px solid #1d1d1f; border-radius: 46px; padding-top: 30px; background: #f2f2f7; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.lx-iphone::before { content: ""; position: absolute; z-index: 1; top: 9px; left: 50%; width: 32%; height: 20px; transform: translateX(-50%); border-radius: 12px; background: #000; }
+.lx-iphone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+.lx-apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.lx-app {
+  display: grid; justify-items: center; gap: 12px; padding: 26px 12px 22px; text-align: center; border-radius: 24px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+  transition: transform 0.5s var(--ease-spring), box-shadow 0.5s var(--ease-spring);
+}
+.lx-app:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.lx-app-ic { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 17px; color: #fff; box-shadow: 0 10px 22px -12px rgb(0 0 0 / 0.45); }
+
+@media (max-width: 900px) {
+  .lx-tour { gap: 64px; }
+  .lx-tour-row, .lx-tour-row:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lx-tour-row:nth-child(even) .lx-tour-text { order: 0; }
+  .lx-tour-text p { font-size: 16.5px; }
+  .lx-frame { border-radius: 14px; }
+  .lx-frame-bar { height: 24px; gap: 5px; }
+  .lx-frame-bar i { width: 8px; height: 8px; }
+  .lx-laptop-screen { border-width: 6px; border-bottom-width: 10px; border-radius: 12px 12px 0 0; }
+  .lx-laptop-base { height: 9px; }
+  .lx-iphone { width: 26%; border-width: 4px; border-radius: 20px; padding-top: 12px; }
+  .lx-iphone::before { top: 3px; height: 6px; }
+  .lx-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

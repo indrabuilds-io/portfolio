@@ -259,6 +259,32 @@ export type Faq = { q: string; a: string };
 /** Landing cards show one short sentence (5-second rule); the full text stays in the app's help and README. */
 const firstSentence = (t: string) => { const m = /^(.+?[.!?])(\s|$)/.exec(t.trim()); return m ? m[1]! : t; };
 
+export type TourItem = { src: string; title: string; text: string };
+/** The 11 apps of the portfolio, for the "More apps" row (same order and colours as the portfolio home page). */
+const SUITE: { slug: string; name: string; icon: IconName; accent: string; accent2: string; port: number }[] = [
+  { slug: "docudesk", name: "DocuDesk", icon: "file", accent: "#2e6aff", accent2: "#7a5cff", port: 9801 },
+  { slug: "helpdesk", name: "HelpDesk Lite", icon: "chat", accent: "#0ea5e9", accent2: "#6366f1", port: 9802 },
+  { slug: "teamboard", name: "TeamBoard", icon: "grid", accent: "#8b5cf6", accent2: "#ec4899", port: 9803 },
+  { slug: "outreachos", name: "OutreachOS", icon: "briefcase", accent: "#0d9488", accent2: "#2563eb", port: 9811 },
+  { slug: "clientspace", name: "ClientSpace", icon: "users", accent: "#0f766e", accent2: "#22c55e", port: 9804 },
+  { slug: "bookflow", name: "BookFlow", icon: "clock", accent: "#f97316", accent2: "#ef4444", port: 9805 },
+  { slug: "stockpilot", name: "StockPilot", icon: "tag", accent: "#16a34a", accent2: "#0891b2", port: 9806 },
+  { slug: "dataclean", name: "DataClean Studio", icon: "bolt", accent: "#db2777", accent2: "#f59e0b", port: 9807 },
+  { slug: "invoiceflow", name: "InvoiceFlow", icon: "mail", accent: "#4f46e5", accent2: "#06b6d4", port: 9808 },
+  { slug: "bugboard", name: "BugBoard", icon: "bug", accent: "#dc2626", accent2: "#f97316", port: 9809 },
+  { slug: "formforge", name: "FormForge", icon: "list", accent: "#7c3aed", accent2: "#2563eb", port: 9810 },
+];
+/** Another app's address: its own env var, else <slug>.<portfolio domain> when live, else its local port. */
+function siblingUrl(slug: string, port: number) {
+  const own = process.env[`P10_URL_${slug.toUpperCase()}`];
+  if (own) return own;
+  try {
+    const u = new URL(portfolioUrl());
+    if (!/^(localhost|127\.)/.test(u.hostname)) return `${u.protocol}//${slug}.${u.hostname.replace(/^www\./, "")}`;
+  } catch {}
+  return `http://localhost:${port}`;
+}
+
 const NUMBER_WORDS: Record<number, string> = { 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six" };
 /** The privacy points every app shares, short enough to read at a glance. */
 const TRUST_SHARED: { icon: IconName; title: string; text: string }[] = [
@@ -288,6 +314,8 @@ export function Landing({
   trust = [],
   faq = [],
   photos = [],
+  tour = [],
+  phoneShot,
 }: {
   brand: Brand;
   headline: string;
@@ -309,6 +337,10 @@ export function Landing({
   faq?: Faq[];
   /** Real-life photos (in the app's public folder): the first fills the picture band, the second a features tile. */
   photos?: string[];
+  /** 2–3 more real app screens, each with a short title and one line. */
+  tour?: TourItem[];
+  /** The app on a phone (390 px wide screenshot). */
+  phoneShot?: string;
 }) {
   // The hero button keeps its name ("Try the live demo"); the closing one differs so each has a unique name.
   const demoButton = (label = "Try the live demo") => (
@@ -428,6 +460,25 @@ export function Landing({
           </div>
         </section>
 
+        {tour.length > 0 && (
+          <section id="tour" className="lx-section l-wrap" aria-labelledby="tour-h">
+            <p className="lx-eyebrow">Take a look</p>
+            <h2 id="tour-h" className="lx-title">A closer look.</h2>
+            <div className="lx-tour">
+              {tour.map((t) => (
+                <article key={t.src} className="lx-tour-row reveal">
+                  <div className="lx-tour-text"><h3>{t.title}</h3><p>{t.text}</p></div>
+                  <div className="lx-frame" aria-hidden="true">
+                    <span className="lx-frame-bar"><i /><i /><i /></span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.src} alt="" width={2160} height={1350} loading="lazy" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {ai && (
           <section className="lx-section l-wrap" aria-labelledby="ai-h">
             <div className="lx-ai reveal">
@@ -439,6 +490,23 @@ export function Landing({
                 <div><Icon name="check" size={22} /><h3>What stays with you</h3><p>{ai.you}</p></div>
               </div>
               <p className="lx-ai-note">Works without an AI key too: a built-in method is used, and it says so.</p>
+            </div>
+          </section>
+        )}
+
+        {shot && phoneShot && (
+          <section className="lx-section l-wrap" aria-labelledby="dev-h">
+            <p className="lx-eyebrow">Anywhere</p>
+            <h2 id="dev-h" className="lx-title">On every screen.</h2>
+            <p className="lx-lead">Desk or phone, the same clean app.</p>
+            <div className="lx-devices reveal" aria-hidden="true">
+              <div className="lx-laptop">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <div className="lx-laptop-screen"><img src={shot} alt="" width={2160} height={1350} loading="lazy" /></div>
+                <div className="lx-laptop-base" />
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <div className="lx-iphone"><img src={phoneShot} alt="" width={1170} height={2532} loading="lazy" /></div>
             </div>
           </section>
         )}
@@ -481,6 +549,21 @@ export function Landing({
               </div>
             )}
           </div>
+        </section>
+
+        <section className="lx-section l-wrap" aria-labelledby="more-h">
+          <p className="lx-eyebrow">The suite</p>
+          <h2 id="more-h" className="lx-title">More apps like this.</h2>
+          <ul className="lx-apps">
+            {SUITE.filter((a) => a.name !== brand.name).map((a) => (
+              <li key={a.slug} className="reveal">
+                <a href={siblingUrl(a.slug, a.port)} className="lx-app">
+                  <span className="lx-app-ic" style={{ background: `linear-gradient(140deg, ${a.accent}, ${a.accent2})` }}><Icon name={a.icon} size={24} /></span>
+                  <span>{a.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="lx-stack l-wrap" aria-labelledby="stack-h">

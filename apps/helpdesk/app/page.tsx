@@ -28,6 +28,12 @@ export default async function Home() {
         { icon: "grid", title: "Overview", text: "New vs solved per day, open tickets by priority and average first-reply time." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "The week at a glance", text: "Open tickets, reply times and ratings." },
+        { src: "/tour-2.jpg", title: "Answers before they ask", text: "A knowledge base customers can search." },
+        { src: "/tour-3.jpg", title: "Know every customer", text: "Tickets and history in one list." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Server actions", "Rate limiting", "Claude API", "Vercel"]}
     />
   );

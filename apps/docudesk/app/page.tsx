@@ -28,6 +28,12 @@ export default async function Home() {
         { icon: "clock", title: "Activity history", text: "See who uploaded, renamed, moved or deleted what, and when." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "Ask your docs", text: "Plain-English answers, with the page they came from." },
+        { src: "/tour-2.jpg", title: "Every detail, beside the file", text: "Summary, facts and versions in one view." },
+        { src: "/tour-3.jpg", title: "Nothing gets lost", text: "Every upload, rename and delete, recorded." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL full-text search", "Supabase Storage", "Claude API (optional)", "Vercel"]}
     />
   );

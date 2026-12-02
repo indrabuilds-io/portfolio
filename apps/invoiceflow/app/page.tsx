@@ -28,6 +28,12 @@ export default async function Home() {
         { icon: "grid", title: "Money overview", text: "Outstanding, overdue by age, six months of money in and out." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "Every invoice, clear", text: "Paid, due and overdue at a glance." },
+        { src: "/tour-2.jpg", title: "Clients in one place", text: "Balances and history for each client." },
+        { src: "/tour-3.jpg", title: "Match the bank", text: "Payments matched to the right invoice." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Own PDF writer", "Vitest", "Vercel"]}
     />
   );

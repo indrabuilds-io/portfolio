@@ -28,6 +28,12 @@ export default async function Home() {
         { icon: "download", title: "Export", text: "Download clean CSV or Excel. Formula injection is blocked in every export." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "A health score for your data", text: "Problems found, and fixed step by step." },
+        { src: "/tour-2.jpg", title: "A report you can share", text: "What changed, and why." },
+        { src: "/tour-3.jpg", title: "Compare two uploads", text: "See what is new, gone or different." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL JSONB", "Own CSV + XLSX parser", "Vitest", "Vercel"]}
     />
   );

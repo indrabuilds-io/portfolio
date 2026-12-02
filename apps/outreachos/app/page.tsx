@@ -28,6 +28,12 @@ export default async function Home() {
         { icon: "external", title: "Sources you checked", text: "Paste, CSV or a feed file, but feeds only from sources whose terms you read. No scraping." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "Your whole pipeline", text: "Every application, from saved to offer." },
+        { src: "/tour-2.jpg", title: "Companies you follow", text: "Notes and open roles in one list." },
+        { src: "/tour-3.jpg", title: "People who can help", text: "Contacts linked to companies and jobs." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Text parsing", "Playwright", "Vercel"]}
     />
   );

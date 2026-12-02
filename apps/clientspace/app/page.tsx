@@ -27,6 +27,12 @@ export default async function Home() {
         { icon: "clock", title: "Activity log", text: "Every upload, approval and comment is recorded with who and when." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "One space per client", text: "Files, milestones and messages together." },
+        { src: "/tour-2.jpg", title: "Approvals without email", text: "See what is waiting, and who signed off." },
+        { src: "/tour-3.jpg", title: "Your brand, everywhere", text: "Your logo and colours on every client page." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Supabase Storage", "Secure share links", "Vercel"]}
     />
   );

@@ -28,6 +28,12 @@ export default async function Home() {
         { icon: "clock", title: "Full history", text: "Every status change, assignment and comment is kept with who and when." },
       ]}
       photos={["/photo-1.webp", "/photo-2.webp"]}
+      tour={[
+        { src: "/tour-1.jpg", title: "The project's pulse", text: "Open bugs, priorities and trends." },
+        { src: "/tour-2.jpg", title: "Ship with confidence", text: "Every release and what is in it." },
+        { src: "/tour-3.jpg", title: "Projects, organised", text: "Each project with its own board." },
+      ]}
+      phoneShot="/shot-phone.jpg"
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Supabase Storage", "Row locking", "Claude API", "Playwright", "Vercel"]}
     />
   );
