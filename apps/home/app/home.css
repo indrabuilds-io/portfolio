@@ -863,3 +863,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   color: light-dark(oklch(from var(--ca, var(--accent)) min(l, 0.5) c h), oklch(from var(--ca, var(--accent)) max(l, 0.75) c h));
 }
 .cs-n { background: oklch(from var(--ca, var(--accent)) min(l, 0.5) c h); }
+
+/* Home: all 11 app cards, rows of 4 with the last row centred (4 + 4 + 3). */
+@media (min-width: 901px) {
+  .lx-suite-all { display: flex; flex-wrap: wrap; justify-content: center; }
+  .lx-suite-all > li { flex: 0 0 calc((100% - 3 * 18px) / 4); }
+}

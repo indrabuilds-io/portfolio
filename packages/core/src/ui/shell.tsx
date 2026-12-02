@@ -261,7 +261,7 @@ const firstSentence = (t: string) => { const m = /^(.+?[.!?])(\s|$)/.exec(t.trim
 
 export type TourItem = { src: string; title: string; text: string; /** The same page on a phone; defaults to <src>-phone.jpg. */ phone?: string };
 /** The 11 apps of the portfolio, for the "More apps" row (same order and colours as the portfolio home page). */
-const SUITE: { slug: string; name: string; category: string; icon: IconName; accent: string; accent2: string; port: number }[] = [
+export const SUITE: { slug: string; name: string; category: string; icon: IconName; accent: string; accent2: string; port: number }[] = [
   { slug: "docudesk", category: "Documents", name: "DocuDesk", icon: "file", accent: "#2e6aff", accent2: "#7a5cff", port: 9801 },
   { slug: "helpdesk", category: "Customer support", name: "HelpDesk Lite", icon: "chat", accent: "#0ea5e9", accent2: "#6366f1", port: 9802 },
   { slug: "teamboard", category: "Projects", name: "TeamBoard", icon: "grid", accent: "#8b5cf6", accent2: "#ec4899", port: 9803 },

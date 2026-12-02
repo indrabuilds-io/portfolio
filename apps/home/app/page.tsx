@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "@p10/core/ui/icons.tsx";
+import { SUITE } from "@p10/core/ui/shell.tsx";
 import { ContactForm } from "@/components/contact.tsx";
 import { FeedbackLink, demoVideo } from "@/components/extras.tsx";
 import { Footer, Nav } from "@/components/site.tsx";
@@ -303,6 +304,28 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* ---------- The suite: every app as an App Store card (same cards as the app landing pages) ---------- */}
+        <section id="suite" className="h-section l-wrap" aria-labelledby="suite-h">
+          <p className="h-kicker">The suite</p>
+          <h2 id="suite-h" className="h-title">All 11 apps, one tap away.</h2>
+          <ul className="lx-suite lx-suite-all">
+            {SUITE.map((a) => (
+              <li key={a.slug} className="reveal">
+                <a href={appUrl(a.slug, a.port)} className="lx-suite-card" style={{ "--a": a.accent, "--a2": a.accent2 } as CSSProperties}>
+                  <span className="lx-suite-shot" aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/suite/${a.slug}.webp`} alt="" width={720} height={476} loading="lazy" />
+                  </span>
+                  <span className="lx-suite-meta">
+                    <span className="lx-suite-ic"><Icon name={a.icon} size={20} /></span>
+                    <span className="lx-suite-name"><strong>{a.name}</strong><span>{a.category}</span></span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ---------- Technical proof ---------- */}

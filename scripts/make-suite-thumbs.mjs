@@ -1,6 +1,6 @@
 // Makes the small app previews for "More apps like this" on every landing page: one preview per app (its landing
 // picture, cropped past the sidebar and the demo notice), copied into apps/<app>/public/suite/<other>.webp of every
-// other app, because each app's Content Security Policy only allows its own images. Re-run after landing pictures change.
+// other app (and all of them into apps/home), because each app's Content Security Policy only allows its own images. Re-run after landing pictures change.
 // Usage: node scripts/make-suite-thumbs.mjs
 import sharp from "sharp";
 import { readdirSync, existsSync, mkdirSync, statSync, rmSync } from "node:fs";
@@ -19,7 +19,8 @@ for (const app of apps) {
   const h = Math.min(Math.round(w * 0.66), height - top);
   thumbs.set(app, await sharp(src).extract({ left, top, width: w, height: h }).resize(720).webp({ quality: 78 }).toBuffer());
 }
-for (const app of apps) {
+// The portfolio home page shows every app, so it gets all of them.
+for (const app of [...apps, "home"]) {
   const dir = path.join(root, "apps", app, "public", "suite");
   mkdirSync(dir, { recursive: true });
   for (const [other, buf] of thumbs) if (other !== app) await sharp(buf).toFile(path.join(dir, `${other}.webp`));
