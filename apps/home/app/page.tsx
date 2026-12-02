@@ -311,7 +311,8 @@ export default function Home() {
           {/* A dark iOS panel, so the suite stands apart from the light Proof section below it. */}
           <div className="suite-panel">
           <p className="h-kicker">The suite</p>
-          <h2 id="suite-h" className="h-title">All 11 apps, one tap away.</h2>
+          <h2 id="suite-h" className="h-title">All 11 apps, <span className="suite-grad">one tap away.</span></h2>
+          <p className="suite-sub">Each one opens with its own private sample data.</p>
           <ul className="lx-suite lx-suite-all">
             {SUITE.map((a) => (
               <li key={a.slug} className="reveal">
