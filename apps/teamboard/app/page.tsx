@@ -26,6 +26,7 @@ export default async function Home() {
         { icon: "chat", title: "Comments", text: "Discuss each task right where the work is." },
         { icon: "bolt", title: "Keyboard and touch", text: "Every card has a Move menu, so it works without a mouse too." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "HTML5 drag and drop", "Optimistic UI", "Vercel"]}
     />
   );

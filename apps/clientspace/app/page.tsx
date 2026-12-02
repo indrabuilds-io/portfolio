@@ -26,6 +26,7 @@ export default async function Home() {
         { icon: "shield", title: "Safe by design", text: "File types are checked from their bytes, links can be replaced at any time." },
         { icon: "clock", title: "Activity log", text: "Every upload, approval and comment is recorded with who and when." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Supabase Storage", "Secure share links", "Vercel"]}
     />
   );

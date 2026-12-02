@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "eye", title: "Warning signs", text: "Fees, crypto pay, chat-app-only contact and requests for bank details are flagged with the exact sentence." },
         { icon: "external", title: "Sources you checked", text: "Paste, CSV or a feed file, but feeds only from sources whose terms you read. No scraping." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Text parsing", "Playwright", "Vercel"]}
     />
   );

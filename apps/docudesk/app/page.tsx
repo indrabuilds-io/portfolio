@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "shield", title: "Private workspaces", text: "Every query is scoped to your workspace. Files are served only to signed-in members." },
         { icon: "clock", title: "Activity history", text: "See who uploaded, renamed, moved or deleted what, and when." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL full-text search", "Supabase Storage", "Claude API (optional)", "Vercel"]}
     />
   );

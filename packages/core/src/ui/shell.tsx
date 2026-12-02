@@ -259,6 +259,14 @@ export type Faq = { q: string; a: string };
 /** Landing cards show one short sentence (5-second rule); the full text stays in the app's help and README. */
 const firstSentence = (t: string) => { const m = /^(.+?[.!?])(\s|$)/.exec(t.trim()); return m ? m[1]! : t; };
 
+const NUMBER_WORDS: Record<number, string> = { 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six" };
+/** The privacy points every app shares, short enough to read at a glance. */
+const TRUST_SHARED: { icon: IconName; title: string; text: string }[] = [
+  { icon: "users", title: "Your own workspace", text: "Roles for owners, admins, members and viewers." },
+  { icon: "clock", title: "Activity history", text: "Important changes are recorded." },
+  { icon: "download", title: "Your data, your call", text: "Download it all, or delete your account." },
+];
+
 /**
  * Public landing page shared by all 11 apps (UI/UX plan part 4), short and point-to-point so it is understood in seconds:
  * hero → who it is for → how it works → features → AI with you in control → trust & privacy → honest pricing → FAQ → final CTA.
@@ -279,6 +287,7 @@ export function Landing({
   ai,
   trust = [],
   faq = [],
+  photos = [],
 }: {
   brand: Brand;
   headline: string;
@@ -298,6 +307,8 @@ export function Landing({
   /** App-specific privacy points (the shared ones are always shown). */
   trust?: string[];
   faq?: Faq[];
+  /** Real-life photos (in the app's public folder): the first fills the picture band, the second a features tile. */
+  photos?: string[];
 }) {
   // The hero button keeps its name ("Try the live demo"); the closing one differs so each has a unique name.
   const demoButton = (label = "Try the live demo") => (
@@ -307,12 +318,6 @@ export function Landing({
       </SubmitButton>
     </form>
   );
-  const trustAll = [
-    ...trust,
-    "Your own private workspace; roles for owners, admins, members and viewers.",
-    "Activity history of important changes.",
-    "Download all your data, or delete your account, from the Account page.",
-  ].slice(0, 5);
   return (
     <>
       <header className="l-nav">
@@ -361,56 +366,102 @@ export function Landing({
           )}
         </section>
 
+        {photos[0] && forWho.length > 0 && (
+          <section className="lx-band l-wrap" aria-label="Who it is made for">
+            <figure className="lx-photo reveal">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photos[0]} alt="" width={1600} height={900} loading="lazy" />
+              <figcaption><span>Made for</span><strong>{forWho.map((w) => <span key={w} className="lx-who">{w}</span>)}</strong></figcaption>
+            </figure>
+          </section>
+        )}
+
         {steps.length > 0 && (
-          <section id="how" className="section l-wrap" aria-labelledby="how-h">
-            <h2 id="how-h" className="section-title">How it works</h2>
-            <ol className="how-steps">
+          <section id="how" className="lx-section l-wrap" aria-labelledby="how-h">
+            <p className="lx-eyebrow">How it works</p>
+            <h2 id="how-h" className="lx-title">{NUMBER_WORDS[steps.length] ?? steps.length} simple steps.</h2>
+            <ol className="lx-steps">
               {steps.map((st, n) => (
-                <li key={st} className="card how-step"><span className="how-n">{n + 1}</span><span>{st}</span></li>
+                <li key={st} className="reveal"><span className="lx-num">{String(n + 1).padStart(2, "0")}</span><span className="lx-step">{st}</span></li>
               ))}
             </ol>
           </section>
         )}
 
-        <section id="features" className="section l-wrap" aria-labelledby="feat-h">
-          <h2 id="feat-h" className="section-title">What it does</h2>
-          <div className="grid cols-3">
-            {features.map((f) => (
-              <div key={f.title} className="card feature lift">
-                <span className="feature-icon"><Icon name={f.icon} size={22} /></span>
-                <h3>{f.title}</h3>
-                <p className="muted">{firstSentence(f.text)}</p>
-              </div>
-            ))}
+        <section id="features" className="lx-section l-wrap" aria-labelledby="feat-h">
+          <p className="lx-eyebrow">Features</p>
+          <h2 id="feat-h" className="lx-title">Everything you need. <span className="lx-dim">Nothing you don’t.</span></h2>
+          <div className="lx-bento">
+            {features.map((f, i) => {
+              if (i === 0 && shot) {
+                return (
+                  <article key={f.title} className="lx-tile lx-tile-shot reveal">
+                    <div className="lx-tile-text">
+                      <span className="lx-ic"><Icon name={f.icon} size={22} /></span>
+                      <h3>{f.title}</h3>
+                      <p>{firstSentence(f.text)}</p>
+                    </div>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <div className="lx-shot-crop"><img src={shot} alt="" width={2160} height={1350} loading="lazy" /></div>
+                  </article>
+                );
+              }
+              if (i === 1 && photos[1]) {
+                return (
+                  <article key={f.title} className="lx-tile lx-tile-photo reveal">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photos[1]} alt="" width={1200} height={900} loading="lazy" />
+                    <div className="lx-tile-cap"><h3>{f.title}</h3><p>{firstSentence(f.text)}</p></div>
+                  </article>
+                );
+              }
+              const rest = features.length - 2;
+              const span = i === 0 ? 8 : i === 1 ? 4 : rest > 0 && rest <= 4 && 12 % rest === 0 ? 12 / rest : 4;
+              return (
+                <article key={f.title} className="lx-tile reveal" style={{ gridColumn: `span ${span}` }}>
+                  <span className="lx-ic"><Icon name={f.icon} size={22} /></span>
+                  <h3>{f.title}</h3>
+                  <p>{firstSentence(f.text)}</p>
+                </article>
+              );
+            })}
           </div>
         </section>
 
         {ai && (
-          <section className="section l-wrap" aria-labelledby="ai-h">
-            <h2 id="ai-h" className="section-title">AI helps. You decide.</h2>
-            <div className="grid cols-2 ai-split">
-              <div className="card card-pad stack"><span className="feature-icon"><Icon name="sparkles" size={20} /></span><h3>What the AI does</h3><p className="muted">{ai.does}</p></div>
-              <div className="card card-pad stack"><span className="feature-icon"><Icon name="check" size={20} /></span><h3>What stays with you</h3><p className="muted">{ai.you}</p></div>
+          <section className="lx-section l-wrap" aria-labelledby="ai-h">
+            <div className="lx-ai reveal">
+              <span className="lx-ai-glow" aria-hidden="true" />
+              <p className="lx-eyebrow">Built-in AI</p>
+              <h2 id="ai-h" className="lx-title">AI helps. <span className="lx-grad">You decide.</span></h2>
+              <div className="lx-ai-cols">
+                <div><Icon name="sparkles" size={22} /><h3>What the AI does</h3><p>{ai.does}</p></div>
+                <div><Icon name="check" size={22} /><h3>What stays with you</h3><p>{ai.you}</p></div>
+              </div>
+              <p className="lx-ai-note">Works without an AI key too: a built-in method is used, and it says so.</p>
             </div>
-            <p className="faint" style={{ textAlign: "center", marginTop: 12 }}>Works without an AI key too: a built-in method is used, and it says so.</p>
           </section>
         )}
 
-        <section id="trust" className="section l-wrap" aria-labelledby="trust-h">
-          <h2 id="trust-h" className="section-title">Private by default</h2>
-          <ul className="trust-list card">
-            {trustAll.map((t) => <li key={t}><Icon name="shield" size={16} /> {t}</li>)}
-          </ul>
-          <div className="price-note card">
-            <strong>Free to try</strong>
-            <span className="muted">The live demo is free and needs no account. This is a portfolio product: it is not sold yet, so there are no paid plans.</span>
+        <section id="trust" className="lx-section l-wrap" aria-labelledby="trust-h">
+          <div className="lx-trust-head reveal">
+            <span className="lx-shield" aria-hidden="true"><Icon name="shield" size={30} /></span>
+            <h2 id="trust-h" className="lx-title">Private by default.</h2>
+            {trust.length > 0 && <p className="lx-lead">{trust.join(" ")}</p>}
           </div>
+          <ul className="lx-trust">
+            {TRUST_SHARED.map((t) => (
+              <li key={t.title} className="reveal"><span className="lx-trust-ic"><Icon name={t.icon} size={20} /></span><strong>{t.title}</strong><span>{t.text}</span></li>
+            ))}
+          </ul>
+          <p className="lx-free"><strong>Free to try.</strong> The demo needs no account. This is a portfolio product, so there are no paid plans.</p>
         </section>
 
         {faq.length > 0 && (
-          <section id="faq" className="section l-wrap" aria-labelledby="faq-h">
-            <h2 id="faq-h" className="section-title">Questions</h2>
-            <div className="faq card">
+          <section id="faq" className="lx-section l-wrap" aria-labelledby="faq-h">
+            <p className="lx-eyebrow">FAQ</p>
+            <h2 id="faq-h" className="lx-title">Questions? <span className="lx-dim">Answers.</span></h2>
+            <div className="faq lx-faq">
               {faq.slice(0, 6).map((f) => (
                 <details key={f.q}><summary>{f.q}</summary><p className="muted">{f.a}</p></details>
               ))}
@@ -418,19 +469,23 @@ export function Landing({
           </section>
         )}
 
-        <section className="section l-wrap" aria-label="Get started">
-          <div className="final-cta card">
+        <section className="lx-section l-wrap" aria-label="Get started">
+          <div className="lx-cta reveal">
             <h2>See {brand.name} with real sample data.</h2>
-            <p className="muted">One click. Your own private demo. Nothing to install.</p>
-            <div className="row" style={{ justifyContent: "center", flexWrap: "wrap" }}>{demoButton("Open the live demo")}</div>
+            <p>One click. Your own private demo.</p>
+            {demoButton("Open the live demo")}
+            {shot && (
+              <div className="lx-cta-shot">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={shot} alt="" width={2160} height={1350} loading="lazy" />
+              </div>
+            )}
           </div>
         </section>
 
-        <section className="section l-wrap" style={{ paddingTop: 8 }} aria-labelledby="stack-h">
-          <h2 id="stack-h" className="section-title" style={{ fontSize: 20 }}>Built with</h2>
-          <div className="chips">
-            {stack.map((x) => <span key={x} className="chip">{x}</span>)}
-          </div>
+        <section className="lx-stack l-wrap" aria-labelledby="stack-h">
+          <h2 id="stack-h">Built with</h2>
+          <p>{stack.join("  ·  ")}</p>
         </section>
       </main>
       <footer className="l-foot">

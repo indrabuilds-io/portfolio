@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "external", title: "Public report form", text: "Share a link per project. Customers report bugs with a screenshot, no account needed." },
         { icon: "clock", title: "Full history", text: "Every status change, assignment and comment is kept with who and when." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Supabase Storage", "Row locking", "Claude API", "Playwright", "Vercel"]}
     />
   );

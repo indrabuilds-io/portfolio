@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "settings", title: "Your rules", text: "Breaks between bookings, minimum notice, how far ahead and lunch breaks." },
         { icon: "download", title: "Calendar files", text: "Clients add the booking to Google, Apple or Outlook with one click, and can cancel." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Intl time zones", "Vitest", "Vercel"]}
     />
   );

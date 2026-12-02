@@ -26,6 +26,7 @@ export default async function Home() {
         { icon: "clock", title: "Full history", text: "Every change is a recorded movement, so the history always matches the total." },
         { icon: "download", title: "CSV export", text: "Open your stock list in Excel or Google Sheets any time." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Stock ledger", "Window functions", "Vercel"]}
     />
   );

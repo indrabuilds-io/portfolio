@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "tag", title: "Expenses", text: "Log what you spend by category and see profit for the month." },
         { icon: "grid", title: "Money overview", text: "Outstanding, overdue by age, six months of money in and out." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Own PDF writer", "Vitest", "Vercel"]}
     />
   );

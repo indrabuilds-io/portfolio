@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "grid", title: "Analytics", text: "Views, completion rate, answers per day, and a chart for every question." },
         { icon: "sparkles", title: "AI summaries", text: "Turns hundreds of written answers into a few themes with counts and real quotes. CSV export too." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL JSONB", "Server-side validation", "Claude API", "Vitest", "Playwright", "Vercel"]}
     />
   );

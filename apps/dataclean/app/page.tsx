@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "shield", title: "Quality score and report", text: "A score from filled, valid, unique and tidy cells, plus a processing report you can download." },
         { icon: "download", title: "Export", text: "Download clean CSV or Excel. Formula injection is blocked in every export." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL JSONB", "Own CSV + XLSX parser", "Vitest", "Vercel"]}
     />
   );

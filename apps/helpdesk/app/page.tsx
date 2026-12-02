@@ -27,6 +27,7 @@ export default async function Home() {
         { icon: "external", title: "Customer form", text: "A public support form and a private status page where customers can reply." },
         { icon: "grid", title: "Overview", text: "New vs solved per day, open tickets by priority and average first-reply time." },
       ]}
+      photos={["/photo-1.webp", "/photo-2.webp"]}
       stack={["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Server actions", "Rate limiting", "Claude API", "Vercel"]}
     />
   );
