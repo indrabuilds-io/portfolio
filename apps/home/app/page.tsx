@@ -308,6 +308,8 @@ export default function Home() {
 
         {/* ---------- The suite: every app as an App Store card (same cards as the app landing pages) ---------- */}
         <section id="suite" className="h-section l-wrap" aria-labelledby="suite-h">
+          {/* A dark iOS panel, so the suite stands apart from the light Proof section below it. */}
+          <div className="suite-panel">
           <p className="h-kicker">The suite</p>
           <h2 id="suite-h" className="h-title">All 11 apps, one tap away.</h2>
           <ul className="lx-suite lx-suite-all">
@@ -326,6 +328,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          </div>
         </section>
 
         {/* ---------- Technical proof ---------- */}

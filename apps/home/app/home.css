@@ -873,6 +873,39 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .lx-suite-all .lx-suite-meta { gap: 9px; padding: 11px 11px 13px; }
   .lx-suite-all .lx-suite-ic { width: 32px; height: 32px; border-radius: 9px; }
   .lx-suite-all .lx-suite-ic svg { width: 17px; height: 17px; }
-  .lx-suite-all .lx-suite-name strong { font-size: 13.5px; }
+  .lx-suite-all .lx-suite-name strong { font-size: 13.5px; line-height: 1.2; white-space: normal; text-wrap: balance; } /* long names wrap, never cut */
   .lx-suite-all .lx-suite-name span { font-size: 12px; }
+}
+
+/* Home suite on a dark iOS panel: deep black with soft colour glows, frosted dark cards. Explicit colours,
+   because light-dark() tokens do not follow a color-scheme set on a subtree. */
+.suite-panel {
+  position: relative; overflow: hidden; isolation: isolate; color-scheme: dark; padding: 72px 36px 48px; border-radius: 40px;
+  background:
+    radial-gradient(60% 80% at 8% 0%, rgb(94 92 230 / 0.34), transparent 65%),
+    radial-gradient(55% 75% at 100% 100%, rgb(10 132 255 / 0.26), transparent 65%),
+    radial-gradient(40% 50% at 60% 40%, rgb(191 90 242 / 0.12), transparent 70%),
+    #050507;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 40px 100px -40px rgb(10 10 40 / 0.55);
+}
+.suite-panel::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 1px; z-index: -1;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+}
+.suite-panel .h-kicker, .suite-panel .h-title { text-align: center; margin-left: auto; margin-right: auto; }
+.suite-panel .h-kicker { color: #a5a3ff; }
+.suite-panel .h-title { color: #f5f5f7; margin-bottom: 44px; }
+.suite-panel .lx-suite-card {
+  color: #f5f5f7; background: rgb(28 28 30 / 0.72); border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -22px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+.suite-panel .lx-suite-card:hover { background: rgb(44 44 46 / 0.82); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 26px 60px -24px rgb(0 0 0 / 0.9); }
+.suite-panel .lx-suite-name span { color: #98989f; }
+.suite-panel .lx-suite-shot img { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 36px -14px rgb(0 0 0 / 0.6); }
+@media (max-width: 900px) {
+  .suite-panel { padding: 44px 20px 32px; border-radius: 28px; }
+  .suite-panel .h-title { margin-bottom: 26px; }
+  .suite-panel .lx-suite { margin: 0 -20px; padding: 4px 20px 14px; scroll-padding: 0 20px; }
 }
