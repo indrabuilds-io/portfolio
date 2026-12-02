@@ -868,13 +868,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (min-width: 901px) {
   .lx-suite-all { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
   .lx-suite-all > li { flex: 0 0 calc((100% - 5 * 16px) / 6); }
-  .lx-suite-all .lx-suite-card { border-radius: 22px; }
-  .lx-suite-all .lx-suite-shot { padding: 14px 0 0 14px; }
-  .lx-suite-all .lx-suite-meta { gap: 9px; padding: 11px 11px 13px; }
-  .lx-suite-all .lx-suite-ic { width: 32px; height: 32px; border-radius: 9px; }
-  .lx-suite-all .lx-suite-ic svg { width: 17px; height: 17px; }
-  .lx-suite-all .lx-suite-name strong { font-size: 13.5px; line-height: 1.2; white-space: normal; text-wrap: balance; } /* long names wrap, never cut */
-  .lx-suite-all .lx-suite-name span { font-size: 12px; }
+  .lx-suite-all .lx-suite-card { border-radius: 24px; }
+  .lx-suite-all .lx-suite-shot { padding: 18px 0 0 18px; }
+  .lx-suite-all .lx-suite-meta { gap: 11px; padding: 14px 14px 16px; }
+  .lx-suite-all .lx-suite-ic { width: 38px; height: 38px; border-radius: 10.5px; }
+  .lx-suite-all .lx-suite-ic svg { width: 20px; height: 20px; }
+  .lx-suite-all .lx-suite-name strong { font-size: 15px; line-height: 1.2; white-space: normal; text-wrap: balance; } /* long names wrap, never cut */
+  .lx-suite-all .lx-suite-name span { font-size: 13px; }
 }
 
 /* Home suite on a dark Apple-style panel: pure black, a slow aurora of soft colour behind the cards, a gradient
@@ -932,3 +932,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .suite-panel .lx-suite { margin: 0 -20px; padding: 4px 20px 14px; scroll-padding: 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .suite-panel::before, .suite-panel::after { animation: none; } }
+
+/* Bigger cards on desktop: the dark panel breaks out wider than the page column (still 2 rows). */
+@media (min-width: 901px) {
+  .suite-panel { width: min(1440px, 100vw - 40px); margin-left: 50%; translate: -50% 0; padding-left: 40px; padding-right: 40px; }
+  .suite-panel .lx-suite-all { gap: 20px; }
+  .suite-panel .lx-suite-all > li { flex-basis: calc((100% - 5 * 20px) / 6); }
+}
