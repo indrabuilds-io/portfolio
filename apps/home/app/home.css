@@ -1062,3 +1062,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .all-grid .prod .links-more > .btn-sm:only-child { grid-column: 1 / -1; }
 /* Opening Details grows only that card; the rest of the row keeps its shape. */
 #products .all-grid { align-items: flex-start; }
+/* After a dock jump the chosen card glows softly once and fades back; no lasting border (owner request). */
+#products .all-grid .prod:target { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -28px rgb(0 0 0 / 0.3); animation: prod-found 1.8s ease-out both; }
+@keyframes prod-found {
+  0%, 25% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--ca) 22%, transparent), 0 30px 60px -28px color-mix(in oklab, var(--ca) 55%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent, 0 18px 40px -28px rgb(0 0 0 / 0.3); }
+}
+@media (prefers-reduced-motion: reduce) { #products .all-grid .prod:target { animation: none; } }
