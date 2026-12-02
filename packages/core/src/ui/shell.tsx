@@ -469,14 +469,7 @@ export function Landing({
               {tour.slice(0, 3).map((t, n) => (
                 <input key={t.src} type="radio" name="lx-show" id={`lx-show-${n}`} className="lx-show-in" defaultChecked={n === 0} aria-label={t.title} />
               ))}
-              <div className="lx-show-stage">
-                <div className="lx-show-window">
-                  {tour.slice(0, 3).map((t, n) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={t.src} src={t.src} alt={`${brand.name}: ${t.title}`} width={2160} height={1350} loading={n === 0 ? "eager" : "lazy"} className="lx-show-img" />
-                  ))}
-                </div>
-              </div>
+              {/* Tabs first, right under the heading; the chosen screen below them. */}
               <div className="lx-show-tabs">
                 {tour.slice(0, 3).map((t, n) => (
                   <label key={t.src} htmlFor={`lx-show-${n}`} className="lx-show-tab">
@@ -486,6 +479,14 @@ export function Landing({
                     <span className="lx-show-bar" aria-hidden="true" />
                   </label>
                 ))}
+              </div>
+              <div className="lx-show-stage">
+                <div className="lx-show-window">
+                  {tour.slice(0, 3).map((t, n) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={t.src} src={t.src} alt={`${brand.name}: ${t.title}`} width={2160} height={1350} loading={n === 0 ? "eager" : "lazy"} className="lx-show-img" />
+                  ))}
+                </div>
               </div>
               <ShowcaseAutoplay name="lx-show" />
             </div>
