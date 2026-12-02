@@ -170,19 +170,20 @@ export function ScrollRegions() {
 
 /**
  * Landing showcase autoplay, like Apple's galleries: every `ms` the next tab of the radio group `name` is chosen.
- * It runs only while the showcase is on screen and the tab is visible; it pauses while the pointer or focus is
- * inside, stops for good after the visitor picks a tab, and never runs with reduced motion.
- * `data-playing` on `.lx-show` drives the progress line under the chosen tab.
+ * It runs while the showcase is on screen and the browser tab is visible. Picking a tab shows it and the cycle carries
+ * on from there; only keyboard focus inside pauses it. With reduced motion it still changes, without the zoom.
+ * `data-playing` on `.lx-show` drives the progress line; `--lx-show-ms` gives the line its length.
  */
 export function ShowcaseAutoplay({ name, ms = 6000 }: { name: string; ms?: number }) {
   useEffect(() => {
     const inputs = () => [...document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
     const root = inputs()[0]?.closest<HTMLElement>(".lx-show");
-    if (!root || inputs().length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer = 0, onScreen = false, inside = false, stopped = false;
+    if (!root || inputs().length < 2) return;
+    root.style.setProperty("--lx-show-ms", `${ms}ms`);
+    let timer = 0, onScreen = false, keyboard = false;
     const schedule = () => {
       window.clearTimeout(timer);
-      const play = onScreen && !inside && !stopped && !document.hidden;
+      const play = onScreen && !keyboard && !document.hidden;
       root.dataset.playing = String(play);
       if (play) timer = window.setTimeout(next, ms);
     };
@@ -192,25 +193,20 @@ export function ShowcaseAutoplay({ name, ms = 6000 }: { name: string; ms?: numbe
       list[(i + 1) % list.length]!.checked = true; // setting .checked fires no change event
       schedule();
     };
-    const enter = () => { inside = true; schedule(); };
-    const leave = () => { inside = false; schedule(); };
-    const picked = () => { stopped = true; schedule(); };
+    const focusIn = (e: FocusEvent) => { keyboard = (e.target as HTMLElement).matches(":focus-visible"); schedule(); };
+    const focusOut = () => { keyboard = false; schedule(); };
     const io = new IntersectionObserver(([e]) => { onScreen = !!e?.isIntersecting; schedule(); }, { threshold: 0.35 });
     io.observe(root);
-    root.addEventListener("pointerenter", enter);
-    root.addEventListener("pointerleave", leave);
-    root.addEventListener("focusin", enter);
-    root.addEventListener("focusout", leave);
-    root.addEventListener("change", picked);
+    root.addEventListener("focusin", focusIn);
+    root.addEventListener("focusout", focusOut);
+    root.addEventListener("change", schedule); // a picked tab gets its full time, then the cycle goes on
     document.addEventListener("visibilitychange", schedule);
     return () => {
       window.clearTimeout(timer);
       io.disconnect();
-      root.removeEventListener("pointerenter", enter);
-      root.removeEventListener("pointerleave", leave);
-      root.removeEventListener("focusin", enter);
-      root.removeEventListener("focusout", leave);
-      root.removeEventListener("change", picked);
+      root.removeEventListener("focusin", focusIn);
+      root.removeEventListener("focusout", focusOut);
+      root.removeEventListener("change", schedule);
       document.removeEventListener("visibilitychange", schedule);
       delete root.dataset.playing;
     };

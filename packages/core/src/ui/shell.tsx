@@ -483,14 +483,21 @@ export function Landing({
                 {tour.slice(0, 3).map((t) => <span key={t.src}>{t.text}</span>)}
               </p>
               <div className="lx-show-stage">
+                {/* A Mac-style window: traffic lights and an address pill, then the app screen. */}
                 <div className="lx-show-window">
-                  {tour.slice(0, 3).map((t, n) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={t.src} src={t.src} alt={`${brand.name}: ${t.title}`} width={2160} height={1350} loading={n === 0 ? "eager" : "lazy"} className="lx-show-img" />
-                  ))}
+                  <div className="lx-show-chrome" aria-hidden="true">
+                    <span className="lx-show-dots"><i /><i /><i /></span>
+                    <span className="lx-show-url"><Icon name="shield" size={11} />{brand.name}</span>
+                  </div>
+                  <div className="lx-show-view">
+                    {tour.slice(0, 3).map((t, n) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={t.src} src={t.src} alt={`${brand.name}: ${t.title}`} width={2160} height={1350} loading={n === 0 ? "eager" : "lazy"} className="lx-show-img" />
+                    ))}
+                  </div>
                 </div>
               </div>
-              <ShowcaseAutoplay name="lx-show" />
+              <ShowcaseAutoplay name="lx-show" ms={2000} />
             </div>
           </section>
         )}
