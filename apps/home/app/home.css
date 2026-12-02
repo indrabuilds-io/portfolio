@@ -832,8 +832,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .step2-n { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
 .step2 strong { font-size: 18px; letter-spacing: -0.02em; }
 .step2-t { font-size: 14px; color: var(--text-2); line-height: 1.45; }
-.step2-ai { background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(135deg, #af52de, #007aff) border-box; border: 1.5px solid transparent; }
-.step2-ai .step2-n::after { content: " · signature"; color: #af52de; }
 /* thin line joining the steps in reading order (desktop) */
 @media (min-width: 1001px) { .step2:not(:nth-child(4n))::after { content: ""; position: absolute; top: 45px; right: -14px; width: 14px; height: 2px; background: var(--line); } }
 @media (max-width: 1000px) { .steps2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

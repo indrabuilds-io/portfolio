@@ -219,7 +219,7 @@ export default function Home() {
           <p className="h-sub">Eight calm steps, the same for every product.</p>
           <ol className="steps2" aria-label="How I build software">
             {buildSteps.map((s, i) => (
-              <li key={s.title} className={`step2 ${s.title === "Build with AI" ? "step2-ai" : ""}`} style={{ "--sc": STEP_TINT[i % STEP_TINT.length] } as CSSProperties}>
+              <li key={s.title} className="step2" style={{ "--sc": STEP_TINT[i % STEP_TINT.length] } as CSSProperties}>
                 <span className="step2-ic"><Icon name={s.icon} size={20} /></span>
                 <span className="step2-n">Step {i + 1}</span>
                 <strong>{s.title}</strong>
