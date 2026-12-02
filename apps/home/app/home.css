@@ -1012,3 +1012,32 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 /* Three capsules fit on one line: slightly tighter, arrows dropped (the labels already say where they go). */
 .all-grid .prod .btn-sm { padding: 0 14px; font-size: 13px; gap: 6px; }
 .all-grid .prod .btn-primary svg, .all-grid .prod a[href^="/case-studies"] svg { display: none; }
+
+/* ===== All 11 products, v2: four per row (4 + 4 + 3, last row centred), cleaner iOS cards ===== */
+@media (min-width: 901px) {
+  .all-grid { width: min(1360px, 100vw - 40px); margin-left: 50%; translate: -50% 0; gap: 20px; }
+  .all-grid > .prod { flex: 0 0 calc((100% - 3 * 20px) / 4); }
+}
+@media (min-width: 640px) and (max-width: 900px) {
+  .all-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.all-grid .prod { border-radius: 30px; }
+.all-grid .prod-shot { height: 180px; padding: 22px 0 0 22px; }
+.all-grid .prod-body { padding: 20px 20px 18px; gap: 12px; }
+.all-grid .prod-top { gap: 12px; }
+.all-grid .prod-top .app-icon { width: 44px; height: 44px; border-radius: 12px; }
+.all-grid .prod h3 { font-size: 19px; }
+.all-grid .prod-top .cat { font-size: 12.5px; }
+/* Calm, even cards: the description stays to three lines (the full text is one tap away in the app). */
+.all-grid .prod-short { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(3 * 1.5em); }
+.all-grid .sig { font-size: 12.5px; }
+/* Buttons: a full-width demo capsule, then Case study and Code side by side. */
+.all-grid .prod .row { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+.all-grid .prod .row > .btn-primary { grid-column: 1 / -1; height: 42px; font-size: 14.5px; justify-content: center; }
+.all-grid .prod .row > .btn-sm:not(.btn-primary) { justify-content: center; height: 36px; }
+.all-grid .prod .row > .btn-sm:not(.btn-primary):last-child:nth-child(2) { grid-column: 1 / -1; }
+.all-grid .prod .btn-primary svg { display: inline; }
+/* The card body is a column so the buttons and Details line up across a row. */
+.all-grid .prod { display: flex; flex-direction: column; }
+.all-grid .prod-body { flex: 1; grid-template-rows: auto auto auto 1fr auto; }
+.all-grid .prod .row { align-self: end; }
