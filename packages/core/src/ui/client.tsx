@@ -167,3 +167,53 @@ export function ScrollRegions() {
   }, [path]);
   return null;
 }
+
+/**
+ * Landing showcase autoplay, like Apple's galleries: every `ms` the next tab of the radio group `name` is chosen.
+ * It runs only while the showcase is on screen and the tab is visible; it pauses while the pointer or focus is
+ * inside, stops for good after the visitor picks a tab, and never runs with reduced motion.
+ * `data-playing` on `.lx-show` drives the progress line under the chosen tab.
+ */
+export function ShowcaseAutoplay({ name, ms = 6000 }: { name: string; ms?: number }) {
+  useEffect(() => {
+    const inputs = () => [...document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
+    const root = inputs()[0]?.closest<HTMLElement>(".lx-show");
+    if (!root || inputs().length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0, onScreen = false, inside = false, stopped = false;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      const play = onScreen && !inside && !stopped && !document.hidden;
+      root.dataset.playing = String(play);
+      if (play) timer = window.setTimeout(next, ms);
+    };
+    const next = () => {
+      const list = inputs();
+      const i = list.findIndex((x) => x.checked);
+      list[(i + 1) % list.length]!.checked = true; // setting .checked fires no change event
+      schedule();
+    };
+    const enter = () => { inside = true; schedule(); };
+    const leave = () => { inside = false; schedule(); };
+    const picked = () => { stopped = true; schedule(); };
+    const io = new IntersectionObserver(([e]) => { onScreen = !!e?.isIntersecting; schedule(); }, { threshold: 0.35 });
+    io.observe(root);
+    root.addEventListener("pointerenter", enter);
+    root.addEventListener("pointerleave", leave);
+    root.addEventListener("focusin", enter);
+    root.addEventListener("focusout", leave);
+    root.addEventListener("change", picked);
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      io.disconnect();
+      root.removeEventListener("pointerenter", enter);
+      root.removeEventListener("pointerleave", leave);
+      root.removeEventListener("focusin", enter);
+      root.removeEventListener("focusout", leave);
+      root.removeEventListener("change", picked);
+      document.removeEventListener("visibilitychange", schedule);
+      delete root.dataset.playing;
+    };
+  }, [name, ms]);
+  return null;
+}

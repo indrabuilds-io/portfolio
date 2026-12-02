@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import type { CSSProperties, ReactNode } from "react";
 import type { Session } from "../auth.ts";
-import { AuthForm, NavLinks, ScrollRegions, SubmitButton, ThemeToggle, type NavItem } from "./client.tsx";
+import { AuthForm, NavLinks, ScrollRegions, ShowcaseAutoplay, SubmitButton, ThemeToggle, type NavItem } from "./client.tsx";
 import { CommandButton, CommandCentre, type CommandProps } from "./command.tsx";
 import { formatWhen } from "../prefs-rules.ts";
 import { Icon, type IconName } from "./icons.tsx";
@@ -483,9 +483,11 @@ export function Landing({
                     <span className="lx-show-n">{String(n + 1).padStart(2, "0")}</span>
                     <strong>{t.title}</strong>
                     <span className="lx-show-text">{t.text}</span>
+                    <span className="lx-show-bar" aria-hidden="true" />
                   </label>
                 ))}
               </div>
+              <ShowcaseAutoplay name="lx-show" />
             </div>
           </section>
         )}
