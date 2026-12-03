@@ -28,18 +28,18 @@ team/roles, export/delete, error + 404 pages, focus-visible, skip link, reduced 
 
 ## Stages (suggested order — design system first, so every later stage uses it)
 
-### U1 Design system base ☐
+### U1 Design system base ☑ (2026-11-27: iOS palette, light default, shared components)
 Load Inter (self-hosted via next/font/local, no runtime network) + numeric typography; spacing / motion / breakpoint tokens;
 shared Toast, Tooltip, Drawer, Modal, Dropdown, Tabs (role=tablist), Skeleton components; loading.tsx skeletons where they
 do not remount client state (see the loading.tsx trap); light as default with dark toggle kept; second breakpoint (tablet)
 and a global overflow guard.
 
-### U2 Shared app shell ☐
+### U2 Shared app shell ☑ (2026-11-27; hide/show side menu added 2026-12-02)
 Collapsible sidebar (remembered), desktop top bar (product, search/Ctrl+K, notifications, help, profile, workspace picker),
 dashboard welcome strip (name + what changed), shared Recent-activity widget, Empty states with an action in every app,
 contextual AI slot (only where an app already has AI).
 
-### U3 Portfolio homepage ☐
+### U3 Portfolio homepage ☑ (2026-11-27; Apple redesign of tour, suite and products 2026-12-02)
 Nav: Home, Products, Engineering, Case Studies, About, GitHub, Resume, Contact + one primary CTA; real mobile menu.
 Hero: "One Domain. 11 Independent Products.", product preview composition (real screenshots), CTA "Explore My Work" +
 GitHub/Resume. Featured cards: add "who it helps". New "How I Build Software" section (8 steps). Interactive product
@@ -47,7 +47,7 @@ walkthroughs (screenshot step-through, no video needed). Case studies: SVG archi
 "Technical proof" section (repo docs: README, SECURITY, OPERATIONS, decisions, test counts from facts.json). Brand name
 from one setting.
 
-### U4 Product landing pages (all 11, one component + per-app content) ☐
+### U4 Product landing pages (all 11, one component + per-app content) ☑ (2026-11-27; Apple sections + showcase 2026-12-02)
 Extend the shared Landing to the 15-section sequence: section nav (Features, How it works, Use cases, Integrations,
 Pricing, Sign in, Get started); hero "who it is for"; S3 step-through demo of the main workflow; S4 How it works
 (Input → Intelligence → Workflow → Action → Result); S5 screenshot gallery; S6 problems; S7 benefits (no numbers);
@@ -55,7 +55,7 @@ S8 grouped capabilities; S9 AI & where you stay in control; S10 why this product
 planned ones labelled); S12 trust & security (from each app's real features); S13 "free live demo — not sold yet"
 (honest pricing block); S14 FAQ (reuse each app's help FAQ); S15 final CTA. Content per app in `apps/<app>/lib/landing.ts`.
 
-### U5 Product dashboards ☐ (each app's own hierarchy, missing priorities from plan part 6)
+### U5 Product dashboards ☑ (2026-11-27, all 11, each app e2e green) (each app's own hierarchy, missing priorities from plan part 6)
 - DataClean (2/8): quality overview, processing history, duplicates, validation issues, export history, Safe Preview entry.
 - FormForge (4/8): submission trends, response management (pipeline counts), approvals waiting, export.
 - OutreachOS (4/8): follow-ups, interviews, missing skills, portfolio evidence matches.
