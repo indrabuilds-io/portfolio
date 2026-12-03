@@ -19,6 +19,9 @@ const dir = path.join(os.homedir(), "AppData", "Local", "ms-playwright");
 const build = existsSync(dir) && readdirSync(dir).filter((d) => d.startsWith("chromium_headless_shell-")).sort().pop();
 const exe = process.env.PW_CHROME ?? (build ? path.join(dir, build, "chrome-headless-shell-win64", "chrome-headless-shell.exe") : undefined);
 
+// WALK_PLAIN=1: no captions, no home page; prints "MARKS <start> <end>" (seconds into the raw video) so the
+// caller can cut the app part out and fit it to a voice-over (scripts/make-app-video.mjs).
+const PLAIN = process.env.WALK_PLAIN === "1";
 const W = 1920, H = 1080;
 const videoDir = mkdtempSync(path.join(os.tmpdir(), "walk-"));
 const browser = await chromium.launch({ executablePath: exe });
@@ -70,8 +73,12 @@ await ctx.addInitScript(() => {
 });
 
 const page = await ctx.newPage();
-const wait = (ms) => page.waitForTimeout(ms);
-const cap = (title, sub) => page.evaluate(([t, s]) => window.__cap?.(t, s), [title, sub]).catch(() => {});
+const t0 = Date.now();
+const marks = [];
+// WALK_PACE (default 1) shortens or lengthens every pause and scroll, e.g. 0.65 to fit a short voice-over.
+const PACE = Number(process.env.WALK_PACE ?? 1);
+const wait = (ms) => page.waitForTimeout(ms * PACE);
+const cap = (title, sub) => PLAIN ? Promise.resolve() : page.evaluate(([t, s]) => window.__cap?.(t, s), [title, sub]).catch(() => {});
 let mouse = [W / 2, H / 2];
 async function moveTo(x, y, steps = 35) { await page.mouse.move(x, y, { steps }); mouse = [x, y]; }
 
@@ -85,8 +92,8 @@ async function settle() {
 // Slow, even scroll of whatever sits under (x, y): works for the page and for app scroll panes.
 async function scroll(px, ms, x = W * 0.6, y = H * 0.55) {
   await moveTo(x, y, 20);
-  const steps = Math.max(1, Math.round(ms / 30));
-  for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, px / steps); await wait(30); }
+  const steps = Math.max(1, Math.round((ms * PACE) / 30));
+  for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, px / steps); await page.waitForTimeout(30); }
 }
 
 async function click(locator) {
@@ -105,6 +112,7 @@ async function heading() {
 }
 
 // ---- 1. Home page
+if (!PLAIN) {
 await page.goto(HOME, { waitUntil: "domcontentloaded" });
 await settle();
 await moveTo(W * 0.62, H * 0.5, 10);
@@ -119,6 +127,7 @@ await wait(3000);
 await cap();
 await scroll(1400, 4500);
 await wait(2500);
+}
 
 // ---- 2. Each app
 const products = PRODUCTS;
@@ -128,6 +137,7 @@ for (const slug of apps) {
   const base = appUrl(slug);
   await page.goto(base, { waitUntil: "domcontentloaded" });
   await settle();
+  if (!marks.length) marks.push((Date.now() - t0) / 1000);
   await cap(p.name, p.short);
   await moveTo(W * 0.55, H * 0.45, 15);
   await wait(4500);
@@ -172,10 +182,16 @@ for (const slug of apps) {
 }
 
 // ---- 3. Close on the home page
-await page.goto(HOME, { waitUntil: "domcontentloaded" });
-await settle();
-await cap("See all 11 apps live", "indrabuilds.com — built by Indra");
-await wait(5000);
+if (PLAIN) {
+  await wait(1500);
+  marks.push((Date.now() - t0) / 1000);
+  console.log("MARKS", ...marks);
+} else {
+  await page.goto(HOME, { waitUntil: "domcontentloaded" });
+  await settle();
+  await cap("See all 11 apps live", "indrabuilds.com — built by Indra");
+  await wait(5000);
+}
 
 const video = page.video();
 await ctx.close();
