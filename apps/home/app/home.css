@@ -1281,3 +1281,6 @@ html[data-theme="dark"] .kpi:hover { background-color: color-mix(in oklab, var(-
 /* v9 (owner 2026-12-07): ONE colour for every stat on hover, the site indigo, soft iOS fill */
 .kpi { --tint: var(--accent); }
 html[data-theme="dark"] .kpi:hover b { color: color-mix(in oklab, var(--accent) 55%, #fff); }
+/* v10 (owner 2026-12-07): no background on hover at all; only the number takes the site colour */
+.kpi:hover, html[data-theme="dark"] .kpi:hover { background-color: transparent; box-shadow: none; }
+.kpi:hover::before, .kpi:hover + .kpi::before { opacity: 1; }
