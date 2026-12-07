@@ -1305,3 +1305,17 @@ html[data-theme="dark"] #featured .feat:is(:hover, :focus-within) { box-shadow: 
   #featured .feat, #featured .feat-shot img { transition: none; }
   #featured .feat:is(:hover, :focus-within), #featured .feat:is(:hover, :focus-within) .feat-shot img { transform: none; }
 }
+
+/* ===== Engineering steps: same iOS hover as the featured cards (2026-12-07). Only the step under the pointer reacts ===== */
+.step2 { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+.step2-ic, .step2-n { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease, color .3s ease; }
+.step2:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--sc) 35%, var(--line)), 0 26px 50px -28px color-mix(in oklab, var(--sc) 55%, rgb(0 0 0 / .5)), 0 10px 20px -14px rgb(0 0 0 / .16);
+}
+.step2:hover .step2-ic { transform: scale(1.08); box-shadow: 0 12px 24px -10px var(--sc), inset 0 1px 0 rgb(255 255 255 / .25); }
+.step2:hover .step2-n { color: color-mix(in oklab, var(--sc) 75%, #000); }
+html[data-theme="dark"] .step2:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--sc) 45%, transparent), 0 26px 50px -26px color-mix(in oklab, var(--sc) 60%, #000); }
+html[data-theme="dark"] .step2:hover .step2-n { color: color-mix(in oklab, var(--sc) 60%, #fff); }
+@media (hover: none) { .step2:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .step2, .step2-ic { transition: none; } .step2:hover, .step2:hover .step2-ic { transform: none; } }
