@@ -88,7 +88,7 @@ export default function Home() {
           </div>
         </section>
         <section className="l-wrap" aria-label="Portfolio in numbers">
-          {/* iOS widget tiles: one frosted tile per number, each with its own system colour */}
+          {/* One dark iOS glass panel: 4 numbers, each with its own system-colour icon */}
           <div className="kpis">
             {([
               ["grid", "#0a84ff", 11, "independent products"],
