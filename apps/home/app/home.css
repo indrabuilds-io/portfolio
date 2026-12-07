@@ -1284,3 +1284,24 @@ html[data-theme="dark"] .kpi:hover b { color: color-mix(in oklab, var(--accent) 
 /* v10 (owner 2026-12-07): no background on hover at all; only the number takes the site colour */
 .kpi:hover, html[data-theme="dark"] .kpi:hover { background-color: transparent; box-shadow: none; }
 .kpi:hover::before, .kpi:hover + .kpi::before { opacity: 1; }
+
+/* ===== Featured cards: iOS App Store style hover (2026-12-07). Only the card under the pointer reacts ===== */
+#featured .feat {
+  transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease;
+  will-change: transform;
+}
+#featured .feat-shot { transition: background-color .45s ease; }
+#featured .feat-shot img { transition: transform .6s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .6s ease; transform-origin: top left; }
+#featured .feat-flip .feat-shot img { transform-origin: top right; }
+#featured .feat:is(:hover, :focus-within) {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ca) 35%, var(--line)), 0 30px 60px -30px color-mix(in oklab, var(--ca) 45%, rgb(0 0 0 / .5)), 0 12px 24px -16px rgb(0 0 0 / .18);
+}
+#featured .feat:is(:hover, :focus-within) .feat-shot { background-color: color-mix(in oklab, var(--ca) 12%, var(--surface-2)); }
+#featured .feat:is(:hover, :focus-within) .feat-shot img { transform: translateY(-8px) scale(1.025); box-shadow: 0 24px 50px -20px rgb(0 0 0 / .35); }
+html[data-theme="dark"] #featured .feat:is(:hover, :focus-within) { box-shadow: 0 0 0 1px color-mix(in oklab, var(--ca) 45%, transparent), 0 30px 60px -28px color-mix(in oklab, var(--ca) 55%, #000); }
+@media (hover: none) { #featured .feat:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #featured .feat, #featured .feat-shot img { transition: none; }
+  #featured .feat:is(:hover, :focus-within), #featured .feat:is(:hover, :focus-within) .feat-shot img { transform: none; }
+}
