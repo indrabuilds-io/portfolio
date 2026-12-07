@@ -1237,10 +1237,6 @@ section[aria-label="Portfolio in numbers"] { margin-top: 44px; }
 /* Dark mode: pure iOS black, no colour wash; only the hairline edge */
 html[data-theme="dark"] .kpis { background: #000; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .1); }
 html[data-theme="dark"] .kpis::before { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .kpis { background: #000; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .1); }
-  :root:not([data-theme="light"]) .kpis::before { display: none; }
-}
 @media (max-width: 900px) { .kpi:nth-child(n+3)::after { opacity: 1; background: rgb(255 255 255 / .1); inset: 0 10% auto; height: 1px; border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .kpi, .kpi .kpi-icon, .kpi::after { transition: none; } .kpi:hover, .kpi:hover .kpi-icon { transform: none; } }
 /* v5 (owner 2026-12-07): pure black in BOTH themes, like iOS dark; colour shows only on the icons and on hover */
@@ -1271,3 +1267,14 @@ html[data-theme="dark"] .kpi::after { background: radial-gradient(70% 120% at 50
 .kpi:hover b { color: var(--tint); }
 .kpi:hover b { color: color-mix(in oklab, var(--tint) 72%, #000); }
 html[data-theme="dark"] .kpi:hover b { color: var(--tint); }
+/* v8 (owner 2026-12-07): clean hover. Each stat fills with its own soft iOS tint; no glow layer, no lift, no ring */
+.kpi { background-color: transparent; background-image: none; transform: none; transition: background-color .25s ease, color .25s ease; }
+.kpi::after { display: none; }
+.kpi:hover { background-color: color-mix(in oklab, var(--tint) 12%, var(--surface)); background-image: none; transform: none; box-shadow: none; }
+html[data-theme="dark"] .kpi:hover { background-color: color-mix(in oklab, var(--tint) 32%, #000); box-shadow: none; }
+.kpi .kpi-text b { transition: color .25s ease; }
+@media (max-width: 900px) {
+  /* keep the line between the two rows on phones */
+  .kpi:nth-child(n+3)::after { display: block; content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: rgb(0 0 0 / .08); opacity: 1; }
+  html[data-theme="dark"] .kpi:nth-child(n+3)::after { background: rgb(255 255 255 / .1); }
+}
