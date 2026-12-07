@@ -1215,3 +1215,31 @@ section[aria-label="Portfolio in numbers"] { margin-top: 44px; }
   .kpi:nth-child(n+3)::after { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: rgb(255 255 255 / .1); }
 }
 @media (prefers-reduced-motion: reduce) { .kpi { transition: none; } }
+/* v4 (2026-12-07): a little bigger; full black in dark mode; the stat under the pointer lights up in its own colour */
+@media (min-width: 901px) {
+  .kpis { max-width: 1080px; padding: 10px; border-radius: 30px; }
+  .kpi { padding: 18px 22px; gap: 14px; border-radius: 22px; }
+  .kpi .kpi-icon { width: 44px; height: 44px; border-radius: 13px; }
+  .kpi .kpi-icon svg { width: 21px; height: 21px; }
+  .kpi b { font-size: 30px; }
+  .kpi .kpi-label { font-size: 13.5px; }
+}
+.kpi { transition: background .3s ease, transform .35s var(--ease-spring, ease), box-shadow .3s ease; }
+.kpi .kpi-icon { transition: transform .35s var(--ease-spring, ease), box-shadow .3s ease; }
+.kpi::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(80% 140% at 20% 50%, color-mix(in oklab, var(--tint) 30%, transparent), transparent 70%); }
+.kpi:hover { background: rgb(255 255 255 / .07); transform: translateY(-2px); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tint) 45%, transparent), 0 12px 30px -14px var(--tint); }
+.kpi:hover::after { opacity: 1; }
+.kpi:hover .kpi-icon { transform: scale(1.1); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 8px 22px -4px var(--tint); }
+.kpi:hover .kpi-label { color: rgb(235 235 245 / .85); }
+/* the dividers next to the lit stat step aside */
+.kpi:hover::before, .kpi:hover + .kpi::before { opacity: 0; }
+/* Dark mode: pure iOS black, no colour wash; only the hairline edge */
+html[data-theme="dark"] .kpis { background: #000; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .1); }
+html[data-theme="dark"] .kpis::before { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .kpis { background: #000; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .1); }
+  :root:not([data-theme="light"]) .kpis::before { display: none; }
+}
+@media (max-width: 900px) { .kpi:nth-child(n+3)::after { opacity: 1; background: rgb(255 255 255 / .1); inset: 0 10% auto; height: 1px; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .kpi, .kpi .kpi-icon, .kpi::after { transition: none; } .kpi:hover, .kpi:hover .kpi-icon { transform: none; } }
