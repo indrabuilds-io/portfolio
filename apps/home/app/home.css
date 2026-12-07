@@ -1353,3 +1353,26 @@ html[data-theme="dark"] #case-studies .cs-card:is(:hover, :focus-visible) { box-
   #case-studies .cs-card, #case-studies .cs-shot img, #case-studies .cs-text .app-icon, #case-studies .cs-more svg { transition: none; }
   #case-studies .cs-card:is(:hover, :focus-visible), #case-studies .cs-card:is(:hover, :focus-visible) :is(.cs-shot img, .app-icon, .cs-more svg) { transform: none; }
 }
+
+/* ===== About: iOS hover (2026-12-07). Photo card lifts like the other cards; each list row tints in its own icon colour ===== */
+#about .me-card { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+#about .me-card .me-avatar { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+#about .me-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 35%, var(--line)), 0 26px 50px -28px color-mix(in oklab, var(--accent) 55%, rgb(0 0 0 / .5)), 0 10px 20px -14px rgb(0 0 0 / .16);
+}
+#about .me-card:hover .me-avatar { transform: scale(1.06); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 18px 32px -12px color-mix(in oklab, var(--accent) 60%, rgb(0 0 0 / .4)); }
+html[data-theme="dark"] #about .me-card:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent), 0 26px 50px -26px color-mix(in oklab, var(--accent) 60%, #000); }
+#about .ios-row > summary { transition: background-color .3s ease; }
+#about .ios-row .ios-ic { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+#about .ios-row h3 { transition: color .3s ease; }
+#about .ios-row > summary:hover { background: color-mix(in oklab, var(--sc) 9%, transparent); }
+#about .ios-row > summary:hover .ios-ic { transform: scale(1.12); box-shadow: 0 8px 16px -6px var(--sc), inset 0 1px 0 rgb(255 255 255 / .25); }
+#about .ios-row > summary:hover h3 { color: color-mix(in oklab, var(--sc) 75%, #000); }
+html[data-theme="dark"] #about .ios-row > summary:hover { background: color-mix(in oklab, var(--sc) 16%, transparent); }
+html[data-theme="dark"] #about .ios-row > summary:hover h3 { color: color-mix(in oklab, var(--sc) 55%, #fff); }
+@media (hover: none) { #about .me-card:hover, #about .me-card:hover .me-avatar, #about .ios-row > summary:hover .ios-ic { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #about .me-card, #about .me-card .me-avatar, #about .ios-row .ios-ic { transition: none; }
+  #about .me-card:hover, #about .me-card:hover .me-avatar, #about .ios-row > summary:hover .ios-ic { transform: none; }
+}

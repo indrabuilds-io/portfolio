@@ -306,9 +306,9 @@ export default function Home() {
             </div>
             <div className="card ios-list">
               {about.map((x, i) => (
-                <details key={x.title} className="ios-row" open={i === 0}>
+                <details key={x.title} className="ios-row" open={i === 0} style={{ "--sc": ABOUT_TINT[i % ABOUT_TINT.length] } as CSSProperties}>
                   <summary>
-                    <span className="ios-ic" style={{ background: ABOUT_TINT[i % ABOUT_TINT.length] }}><Icon name={ABOUT_ICON[i % ABOUT_ICON.length]!} size={16} /></span>
+                    <span className="ios-ic" style={{ background: "var(--sc)" }}><Icon name={ABOUT_ICON[i % ABOUT_ICON.length]!} size={16} /></span>
                     <h3>{x.title}</h3>
                     <Icon name="chevronDown" size={16} />
                   </summary>
