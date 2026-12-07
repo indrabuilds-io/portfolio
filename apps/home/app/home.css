@@ -1331,3 +1331,25 @@ html[data-theme="dark"] .step2:hover .step2-n { color: color-mix(in oklab, var(-
 html[data-theme="dark"] .cap-group:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--sc) 45%, transparent), 0 26px 50px -26px color-mix(in oklab, var(--sc) 60%, #000); }
 @media (hover: none) { .cap-group:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cap-group, .cap-group-ic { transition: none; } .cap-group:hover, .cap-group:hover .cap-group-ic { transform: none; } }
+
+/* ===== Case studies: same iOS hover as the featured cards (2026-12-07). Only the card under the pointer reacts ===== */
+#case-studies .cs-card { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+#case-studies .cs-shot { transition: background-color .45s ease; }
+#case-studies .cs-shot img { transition: transform .6s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .6s ease; transform-origin: top left; }
+#case-studies .cs-text .app-icon { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+#case-studies .cs-more svg { transition: transform .35s var(--ease-spring, cubic-bezier(.2,.8,.2,1)); }
+#case-studies .cs-card:is(:hover, :focus-visible) {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--ca) 35%, var(--line)), 0 30px 60px -30px color-mix(in oklab, var(--ca) 45%, rgb(0 0 0 / .5)), 0 12px 24px -16px rgb(0 0 0 / .18);
+}
+#case-studies .cs-card:is(:hover, :focus-visible) .cs-shot { background-color: color-mix(in oklab, var(--ca) 14%, var(--surface-2)); }
+#case-studies .cs-card:is(:hover, :focus-visible) .cs-shot img { transform: translateY(-8px) scale(1.03); box-shadow: 0 24px 50px -20px rgb(0 0 0 / .35); }
+#case-studies .cs-card:is(:hover, :focus-visible) .app-icon { transform: scale(1.1); box-shadow: 0 10px 20px -8px var(--ca), inset 0 1px 0 rgb(255 255 255 / .25); }
+#case-studies .cs-card:is(:hover, :focus-visible) .cs-more svg { transform: translateX(4px); }
+#case-studies .cs-card:active { transform: translateY(-3px) scale(0.99); }
+html[data-theme="dark"] #case-studies .cs-card:is(:hover, :focus-visible) { box-shadow: 0 0 0 1px color-mix(in oklab, var(--ca) 45%, transparent), 0 30px 60px -28px color-mix(in oklab, var(--ca) 55%, #000); }
+@media (hover: none) { #case-studies .cs-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #case-studies .cs-card, #case-studies .cs-shot img, #case-studies .cs-text .app-icon, #case-studies .cs-more svg { transition: none; }
+  #case-studies .cs-card:is(:hover, :focus-visible), #case-studies .cs-card:is(:hover, :focus-visible) :is(.cs-shot img, .app-icon, .cs-more svg) { transform: none; }
+}
