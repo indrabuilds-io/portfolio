@@ -1278,3 +1278,6 @@ html[data-theme="dark"] .kpi:hover { background-color: color-mix(in oklab, var(-
   .kpi:nth-child(n+3)::after { display: block; content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: rgb(0 0 0 / .08); opacity: 1; }
   html[data-theme="dark"] .kpi:nth-child(n+3)::after { background: rgb(255 255 255 / .1); }
 }
+/* v9 (owner 2026-12-07): ONE colour for every stat on hover, the site indigo, soft iOS fill */
+.kpi { --tint: var(--accent); }
+html[data-theme="dark"] .kpi:hover b { color: color-mix(in oklab, var(--accent) 55%, #fff); }

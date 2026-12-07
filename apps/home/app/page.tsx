@@ -88,15 +88,15 @@ export default function Home() {
           </div>
         </section>
         <section className="l-wrap" aria-label="Portfolio in numbers">
-          {/* One iOS glass panel: 4 numbers, no icons; each lights up in its own colour on hover */}
+          {/* One iOS glass panel: 4 numbers; the one under the pointer fills with the site colour */}
           <div className="kpis">
             {([
-              ["#0a84ff", 11, "independent products"],
-              ["#5e5ce6", t.tables, "database tables"],
-              ["#ff9f0a", t.e2e, "browser test steps"],
-              ["#30d158", t.unit, "unit tests"],
-            ] as const).map(([tint, n, label]) => (
-              <div key={label} className="kpi" style={{ "--tint": tint } as CSSProperties}>
+              [11, "independent products"],
+              [t.tables, "database tables"],
+              [t.e2e, "browser test steps"],
+              [t.unit, "unit tests"],
+            ] as const).map(([n, label]) => (
+              <div key={label} className="kpi">
                 <span className="kpi-text"><b>{n}</b><span className="kpi-label">{label}</span></span>
               </div>
             ))}
