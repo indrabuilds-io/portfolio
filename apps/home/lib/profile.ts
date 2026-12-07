@@ -83,13 +83,13 @@ export const cv = {
   /** "Work With Me" box at the end of the CV (owner wording). The email is a PLACEHOLDER until the owner gives the real one. */
   workWithMe: {
     title: "Work With Me",
-    text: "Available worldwide for dedicated monthly retainers and custom AI web builds.",
+    text: "Available worldwide for full-time and part-time roles, dedicated monthly retainers, and custom AI web builds.",
     email: profile.email,
   },
   /** Highlighted line shown under the Profile paragraph (owner wants it there). */
   tagline: "AI-Native Full-Stack Product Engineer helping businesses and founders launch new web applications, integrate AI workflows, and ship continuous feature updates 5x to 10x faster with AI-assisted development.",
   summary:
-    "AI-Native Full-Stack Developer & Product Engineer helping businesses, founders, and product teams launch new web applications, and ship continuous AI & feature updates 5x to 10x faster. Whether launching a new software product from scratch or shipping continuous feature updates, AI integrations, and workflow upgrades to existing business apps, I deliver high-craft software without traditional hiring overhead. Solo-engineered 11 complete, live SaaS products backed by 570+ automated Playwright and unit tests (Next.js 16, React 19, TypeScript, PostgreSQL, Claude API). Available globally for dedicated monthly retainers and contract product engineering.",
+    "AI-Native Full-Stack Developer & Product Engineer helping businesses, founders, and product teams launch new web applications, and ship continuous AI & feature updates 5x to 10x faster. Whether launching a new software product from scratch or shipping continuous feature updates, AI integrations, and workflow upgrades to existing business apps, I deliver high-craft software without traditional hiring overhead. Solo-engineered 11 complete, live SaaS products backed by 570+ automated Playwright and unit tests (Next.js 16, React 19, TypeScript, PostgreSQL, Claude API). Available globally for full-time and part-time roles, dedicated monthly retainers, and contract product engineering.",
   experience: [] as { role: string; org: string; period: string; points: string[] }[],
   /** Real user or business results only, each one you could prove if asked (plan Part 16.4). Empty = section hidden. */
   impact: [] as string[],
