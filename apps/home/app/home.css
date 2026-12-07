@@ -1243,3 +1243,6 @@ html[data-theme="dark"] .kpis::before { display: none; }
 }
 @media (max-width: 900px) { .kpi:nth-child(n+3)::after { opacity: 1; background: rgb(255 255 255 / .1); inset: 0 10% auto; height: 1px; border-radius: 0; } }
 @media (prefers-reduced-motion: reduce) { .kpi, .kpi .kpi-icon, .kpi::after { transition: none; } .kpi:hover, .kpi:hover .kpi-icon { transform: none; } }
+/* v5 (owner 2026-12-07): pure black in BOTH themes, like iOS dark; colour shows only on the icons and on hover */
+.kpis { background: #000; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .08), 0 24px 50px -24px rgb(0 0 0 / .55); }
+.kpis::before { display: none; }
