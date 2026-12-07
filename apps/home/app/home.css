@@ -1164,3 +1164,31 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .tour-dark .h-title { font-size: clamp(40px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -0.035em; }
 .tour-dark .h-sub { max-width: none; font-size: clamp(17px, 1.5vw, 21px); }
 @media (min-width: 900px) { .tour-dark .h-sub { white-space: nowrap; } }
+
+/* ===== Numbers as iOS widget tiles (2026-12-07): 4 frosted tiles, system-colour icon, space below the hero images ===== */
+section[aria-label="Portfolio in numbers"] { margin-top: 44px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; background: none; border: 0; box-shadow: none; }
+.kpi {
+  position: relative; display: grid; align-content: start; justify-items: start; text-align: left; gap: 4px;
+  padding: 20px 22px 22px; border: 0; border-radius: 24px; overflow: hidden;
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .04), 0 18px 40px -26px rgb(0 0 0 / .35);
+  transition: transform var(--dur-slow, .4s) var(--ease-spring, ease), box-shadow var(--dur-slow, .4s) ease;
+}
+/* soft colour wash in the corner, like an iOS widget */
+.kpi::before { content: ""; position: absolute; inset: -40% -40% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--tint); opacity: .10; filter: blur(30px); pointer-events: none; }
+.kpi:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -26px rgb(0 0 0 / .4); }
+.kpi:first-child { border-left: 0; }
+.kpi .kpi-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff; background: var(--tint); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 4px 12px -4px var(--tint); margin-bottom: 10px; }
+.kpi b { font-size: 40px; line-height: 1.05; letter-spacing: -0.04em; }
+.kpi .kpi-label { color: var(--text-2); font-size: 14px; font-weight: 500; }
+.kpi-note { margin-top: 16px; }
+@media (max-width: 900px) {
+  section[aria-label="Portfolio in numbers"] { margin-top: 32px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; row-gap: 12px; }
+  .kpi { padding: 16px 16px 18px; border-radius: 22px; }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi b { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .kpi, .kpi:hover { transition: none; transform: none; } }

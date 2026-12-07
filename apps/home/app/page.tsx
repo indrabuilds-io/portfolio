@@ -88,11 +88,20 @@ export default function Home() {
           </div>
         </section>
         <section className="l-wrap" aria-label="Portfolio in numbers">
-          <div className="kpis card">
-            <div className="kpi"><b>11</b><span>independent products</span></div>
-            <div className="kpi"><b>{t.tables}</b><span>database tables</span></div>
-            <div className="kpi"><b>{t.e2e}</b><span>browser test steps</span></div>
-            <div className="kpi"><b>{t.unit}</b><span>unit tests</span></div>
+          {/* iOS widget tiles: one frosted tile per number, each with its own system colour */}
+          <div className="kpis">
+            {([
+              ["grid", "#0a84ff", 11, "independent products"],
+              ["list", "#5e5ce6", t.tables, "database tables"],
+              ["eye", "#ff9f0a", t.e2e, "browser test steps"],
+              ["check", "#30d158", t.unit, "unit tests"],
+            ] as const).map(([icon, tint, n, label]) => (
+              <div key={label} className="kpi" style={{ "--tint": tint } as CSSProperties}>
+                <span className="kpi-icon" aria-hidden="true"><Icon name={icon} size={18} /></span>
+                <b>{n}</b>
+                <span className="kpi-label">{label}</span>
+              </div>
+            ))}
           </div>
           <p className="faint kpi-note">Counted from the code on {factsDate}. Every product has its own sign-in, data and a one-click demo.</p>
         </section>
