@@ -3,6 +3,7 @@ import { claudeText } from "@p10/core/ai.ts";
 import { sql } from "@p10/core/db.ts";
 import { citesSources } from "./insight-rules.ts";
 import { seesRestricted } from "./docs.ts";
+import { unwrapLines } from "./unwrap.ts";
 
 export type Source = { n: number; documentId: string; title: string; page: number; body: string; quote?: string; score: number };
 export type Answer = { mode: "ai" | "passages"; text: string; sources: Source[]; note?: string; unverified?: boolean };
@@ -44,8 +45,9 @@ export async function findPassages(ws: string, question: string, limit = 5): Pro
 /** The sentence inside a passage that shares the most words with the question. */
 export function bestSentence(body: string, question: string): string {
   const terms = new Set(questionTerms(question).map((t) => t.slice(0, 5)));
-  // Lines are boundaries too, so a heading is never glued to the sentence below it.
-  const sentences = body.split(/\n+|(?<=[.!?])\s+/).map((x) => x.trim()).filter((x) => x.length > 3);
+  // Lines are boundaries too, so a heading is never glued to the sentence below it
+  // (lines a PDF wrapped mid-sentence are joined first).
+  const sentences = unwrapLines(body).split(/\n+|(?<=[.!?])\s+/).map((x) => x.trim()).filter((x) => x.length > 3);
   let best = sentences[0] ?? body;
   let bestScore = -1;
   for (const s of sentences) {

@@ -100,7 +100,8 @@ export function AskChat({ suggestions, aiOn, initial = "" }: { suggestions: stri
                           <strong>[{s.n}] {s.title}</strong>
                           <span className="faint">page {s.page}</span>
                         </span>
-                        <span className="muted" style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                        {/* The quote is one whole sentence: show all of it (a 2-line clamp cut it mid-sentence). */}
+                        <span className="muted" style={s.quote ? undefined : { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                           “{s.quote ?? s.body}”
                         </span>
                       </Link>
