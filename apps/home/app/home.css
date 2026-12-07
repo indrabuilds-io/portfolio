@@ -1246,3 +1246,20 @@ html[data-theme="dark"] .kpis::before { display: none; }
 /* v5 (owner 2026-12-07): pure black in BOTH themes, like iOS dark; colour shows only on the icons and on hover */
 .kpis { background: #000; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .08), 0 24px 50px -24px rgb(0 0 0 / .55); }
 .kpis::before { display: none; }
+/* v6 (owner 2026-12-07): light iOS panel on the light page; dark mode stays pure black */
+.kpis { background: color-mix(in oklab, var(--surface) 88%, transparent); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .04), 0 20px 44px -26px rgb(0 0 0 / .28); color: var(--text); }
+.kpi .kpi-text, .kpi b { color: var(--text); }
+.kpi .kpi-label, .kpi:hover .kpi-label { color: var(--text-3); }
+.kpi + .kpi::before { background: rgb(0 0 0 / .08); }
+.kpi:hover { background: color-mix(in oklab, var(--tint) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tint) 30%, transparent), 0 12px 28px -16px color-mix(in oklab, var(--tint) 70%, transparent); }
+.kpi::after { background: radial-gradient(80% 140% at 20% 50%, color-mix(in oklab, var(--tint) 14%, transparent), transparent 70%); }
+@media (max-width: 900px) { .kpi:nth-child(n+3)::after { background: rgb(0 0 0 / .08); } }
+html[data-theme="dark"] .kpis { background: #000; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 1px rgb(255 255 255 / .1); }
+html[data-theme="dark"] .kpi .kpi-text, html[data-theme="dark"] .kpi b { color: #fff; }
+html[data-theme="dark"] .kpi .kpi-label { color: rgb(235 235 245 / .62); }
+html[data-theme="dark"] .kpi:hover .kpi-label { color: rgb(235 235 245 / .85); }
+html[data-theme="dark"] .kpi + .kpi::before { background: rgb(255 255 255 / .1); }
+html[data-theme="dark"] .kpi:hover { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tint) 45%, transparent), 0 12px 30px -14px var(--tint); }
+html[data-theme="dark"] .kpi::after { background: radial-gradient(80% 140% at 20% 50%, color-mix(in oklab, var(--tint) 30%, transparent), transparent 70%); }
+@media (max-width: 900px) { html[data-theme="dark"] .kpi:nth-child(n+3)::after { background: rgb(255 255 255 / .1); } }
