@@ -1165,30 +1165,36 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .tour-dark .h-sub { max-width: none; font-size: clamp(17px, 1.5vw, 21px); }
 @media (min-width: 900px) { .tour-dark .h-sub { white-space: nowrap; } }
 
-/* ===== Numbers as iOS widget tiles (2026-12-07): 4 frosted tiles, system-colour icon, space below the hero images ===== */
+/* ===== Numbers as compact iOS 26 glass tiles (2026-12-07, v2): icon left, number + label right ===== */
 section[aria-label="Portfolio in numbers"] { margin-top: 44px; }
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; background: none; border: 0; box-shadow: none; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 980px; margin: 0 auto; padding: 0; background: none; border: 0; box-shadow: none; }
 .kpi {
-  position: relative; display: grid; align-content: start; justify-items: start; text-align: left; gap: 4px;
-  padding: 20px 22px 22px; border: 0; border-radius: 24px; overflow: hidden;
-  background: color-mix(in oklab, var(--surface) 78%, transparent);
-  backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / .04), 0 18px 40px -26px rgb(0 0 0 / .35);
-  transition: transform var(--dur-slow, .4s) var(--ease-spring, ease), box-shadow var(--dur-slow, .4s) ease;
+  position: relative; display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 12px 16px 12px 12px; border: 0; border-radius: 20px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 86%, transparent), color-mix(in oklab, var(--surface) 66%, transparent));
+  backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  /* glass edge: bright top highlight, hairline, soft floating shadow */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 0 0 .5px var(--line), 0 1px 2px rgb(0 0 0 / .04), 0 10px 28px -18px rgb(0 0 0 / .3);
+  transition: transform .35s var(--ease-spring, ease), box-shadow .35s ease;
 }
-/* soft colour wash in the corner, like an iOS widget */
-.kpi::before { content: ""; position: absolute; inset: -40% -40% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: var(--tint); opacity: .10; filter: blur(30px); pointer-events: none; }
-.kpi:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -26px rgb(0 0 0 / .4); }
+.kpi:hover { transform: translateY(-2px) scale(1.01); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 0 0 .5px var(--line), 0 16px 34px -18px rgb(0 0 0 / .34); }
 .kpi:first-child { border-left: 0; }
-.kpi .kpi-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff; background: var(--tint); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 4px 12px -4px var(--tint); margin-bottom: 10px; }
-.kpi b { font-size: 40px; line-height: 1.05; letter-spacing: -0.04em; }
-.kpi .kpi-label { color: var(--text-2); font-size: 14px; font-weight: 500; }
-.kpi-note { margin-top: 16px; }
+.kpi .kpi-icon {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: #fff;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--tint) 78%, #fff), var(--tint));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 6px 14px -6px var(--tint);
+}
+.kpi .kpi-text { display: grid; gap: 1px; min-width: 0; color: var(--text); font-size: inherit; }
+.kpi b { font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; }
+.kpi .kpi-label { color: var(--text-3); font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-note { margin-top: 14px; }
+html[data-theme="dark"] .kpi { box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 0 0 .5px var(--line), 0 10px 28px -18px rgb(0 0 0 / .6); }
 @media (max-width: 900px) {
-  section[aria-label="Portfolio in numbers"] { margin-top: 32px; }
-  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; row-gap: 12px; }
-  .kpi { padding: 16px 16px 18px; border-radius: 22px; }
-  .kpi:nth-child(3) { border-left: 0; }
-  .kpi b { font-size: 32px; }
+  section[aria-label="Portfolio in numbers"] { margin-top: 28px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 10px 12px 10px 10px; border-radius: 18px; gap: 10px; }
+  .kpi .kpi-icon { width: 32px; height: 32px; border-radius: 10px; }
+  .kpi b { font-size: 21px; }
+  .kpi .kpi-label { white-space: normal; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .kpi, .kpi:hover { transition: none; transform: none; } }

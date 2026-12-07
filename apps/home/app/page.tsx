@@ -98,8 +98,7 @@ export default function Home() {
             ] as const).map(([icon, tint, n, label]) => (
               <div key={label} className="kpi" style={{ "--tint": tint } as CSSProperties}>
                 <span className="kpi-icon" aria-hidden="true"><Icon name={icon} size={18} /></span>
-                <b>{n}</b>
-                <span className="kpi-label">{label}</span>
+                <span className="kpi-text"><b>{n}</b><span className="kpi-label">{label}</span></span>
               </div>
             ))}
           </div>
