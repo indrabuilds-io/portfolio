@@ -10,7 +10,7 @@ type Item = { slug: string; name: string; signature: string; steps: string[]; de
  */
 export function ProductTour({ items }: { items: Item[] }) {
   const [at, setAt] = useState(0);
-  // Autoplay (owner request): the next product every 1 s while the tour is on screen; pauses while the pointer or
+  // Autoplay (owner request): the next product every 2 s while the tour is on screen; pauses while the pointer or
   // keyboard focus is inside it, and never runs for people who ask for reduced motion.
   const box = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
@@ -24,7 +24,7 @@ export function ProductTour({ items }: { items: Item[] }) {
   }, []);
   useEffect(() => {
     if (paused || !seen || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => setAt((a) => (a + 1) % items.length), 1000);
+    const t = setTimeout(() => setAt((a) => (a + 1) % items.length), 2000);
     return () => clearTimeout(t);
   }, [at, paused, seen, items.length]);
   const key = (e: React.KeyboardEvent, i: number) => {
