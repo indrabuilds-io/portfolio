@@ -1319,3 +1319,15 @@ html[data-theme="dark"] .step2:hover { box-shadow: 0 0 0 1px color-mix(in oklab,
 html[data-theme="dark"] .step2:hover .step2-n { color: color-mix(in oklab, var(--sc) 60%, #fff); }
 @media (hover: none) { .step2:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .step2, .step2-ic { transition: none; } .step2:hover, .step2:hover .step2-ic { transform: none; } }
+
+/* ===== Engineering capabilities: same iOS hover as the steps (2026-12-07). Only the box under the pointer reacts ===== */
+.cap-group { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+.cap-group-ic { transition: transform .45s var(--ease-spring, cubic-bezier(.2,.8,.2,1)), box-shadow .45s ease; }
+.cap-group:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--sc) 35%, var(--line)), 0 26px 50px -28px color-mix(in oklab, var(--sc) 55%, rgb(0 0 0 / .5)), 0 10px 20px -14px rgb(0 0 0 / .16);
+}
+.cap-group:hover .cap-group-ic { transform: scale(1.1); box-shadow: 0 10px 20px -8px var(--sc), inset 0 1px 0 rgb(255 255 255 / .25); }
+html[data-theme="dark"] .cap-group:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--sc) 45%, transparent), 0 26px 50px -26px color-mix(in oklab, var(--sc) 60%, #000); }
+@media (hover: none) { .cap-group:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cap-group, .cap-group-ic { transition: none; } .cap-group:hover, .cap-group:hover .cap-group-ic { transform: none; } }
